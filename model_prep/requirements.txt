@@ -1,0 +1,13 @@
+tensorflow==2.15.1
+torch==2.1.2
+ultralytics==8.2.103
+transformers==4.43.4
+sentence-transformers==3.0.1
+optimum==1.21.4
+onnx==1.16.2
+onnxruntime==1.18.1
+numpy==1.26.4
+Pillow==10.4.0
+tqdm==4.66.5
+soundfile==0.12.1
+librosa==0.10.2.post1

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "bearing-overheat-001",
+    "title": "Bearing overheating inspection",
+    "source": "seed-maintenance-guide",
+    "text": "If a bearing is hot, check lubrication level, contamination, misalignment, excessive load, and abnormal vibration before continued operation."
+  },
+  {
+    "id": "gear-wear-001",
+    "title": "Gear tooth wear inspection",
+    "source": "seed-maintenance-guide",
+    "text": "For visible gear wear, inspect tooth pitting, backlash, lubrication quality, shaft alignment, and signs of foreign particle contamination."
+  }
+]

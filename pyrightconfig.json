@@ -1,0 +1,12 @@
+{
+  "include": [
+    "model_prep",
+    "audio_model",
+    "llm_rag"
+  ],
+  "extraPaths": [
+    "model_prep"
+  ],
+  "reportMissingImports": "warning",
+  "reportMissingModuleSource": "warning"
+}

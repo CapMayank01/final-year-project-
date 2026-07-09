@@ -1,0 +1,7 @@
+<resources>
+    <color name="am_background">#101418</color>
+    <color name="am_surface">#182026</color>
+    <color name="am_primary">#38BDF8</color>
+    <color name="am_secondary">#A3E635</color>
+    <color name="am_text">#F8FAFC</color>
+</resources>

@@ -1,0 +1,13 @@
+# Pre-commit hooks for AuraMachina Python code.
+# Install: pip install pre-commit && pre-commit install
+
+repos:
+  # ── Ruff: fast Python linter ───────────────────────────────────────────────
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.13
+    hooks:
+      # Lint — block blanket "type: ignore" (PGH003) to prevent Pyrefly
+      # virtual-file cascades and ensure all type suppressions are scoped.
+      - id: ruff
+        args: [--select, "PGH003"]
+        types_or: [python, pyi]

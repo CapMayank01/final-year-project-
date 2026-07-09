@@ -1,0 +1,227 @@
+package com.auramachina.presentation
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.auramachina.data.config.ModelConfig
+import com.auramachina.domain.model.VisualContext
+import com.auramachina.domain.repository.EmbeddingModule
+import com.auramachina.domain.repository.KnowledgeBase
+import com.auramachina.domain.repository.LlmEngine
+import com.auramachina.domain.repository.MultimodalFusion
+import com.auramachina.domain.repository.AudioProcessor
+import com.auramachina.domain.repository.OcrModule
+import com.auramachina.domain.repository.SpeechToTextModule
+import com.auramachina.domain.repository.VisionModule
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class AuraViewModel @Inject constructor(
+    private val visionModule: VisionModule,
+    private val embeddingModule: EmbeddingModule,
+    private val knowledgeBase: KnowledgeBase,
+    private val fusion: MultimodalFusion,
+    private val llmEngine: LlmEngine,
+    private val speechToTextModule: SpeechToTextModule,
+    private val audioProcessor: AudioProcessor,
+    private val ocrModule: OcrModule,
+    private val config: ModelConfig
+) : ViewModel() {
+    private val _uiState = MutableStateFlow<AuraUiState>(AuraUiState.Loading)
+    val uiState: StateFlow<AuraUiState> = _uiState.asStateFlow()
+
+    private var latestVisualContext = VisualContext(emptyList(), 0L)
+    private var recordingJob: kotlinx.coroutines.Job? = null
+    private val audioChunks = mutableListOf<FloatArray>()
+
+    fun initialize() {
+        viewModelScope.launch {
+            runCatching {
+                visionModule.initialize()
+                knowledgeBase.load()
+                llmEngine.initialize()
+            }.onSuccess {
+                _uiState.value = AuraUiState.Ready()
+            }.onFailure { error ->
+                _uiState.value = AuraUiState.Error(error.message ?: "Initialization failed")
+            }
+        }
+    }
+
+    fun startListening() {
+        viewModelScope.launch {
+            val ready = (_uiState.value as? AuraUiState.Ready) ?: AuraUiState.Ready()
+            _uiState.value = ready.copy(isListening = true, transcript = "Initializing microphone...")
+            
+            // 1. Lazy load the model file from config
+            val loaded = speechToTextModule.loadModel(config.whisperModelAsset)
+            if (!loaded) {
+                _uiState.value = ready.copy(isListening = false, response = "Failed to load speech model")
+                return@launch
+            }
+            
+            _uiState.value = ready.copy(isListening = true, transcript = "Listening...")
+            audioChunks.clear()
+            
+            // 2. Start capturing audio chunks
+            recordingJob = launch {
+                try {
+                    audioProcessor.record().collect { chunk ->
+                        audioChunks.add(chunk)
+                    }
+                } catch (e: Exception) {
+                    val current = (_uiState.value as? AuraUiState.Ready) ?: AuraUiState.Ready()
+                    _uiState.value = current.copy(isListening = false, response = "Recording error: ${e.message}")
+                }
+            }
+        }
+    }
+
+    fun stopListening() {
+        viewModelScope.launch {
+            val ready = (_uiState.value as? AuraUiState.Ready) ?: AuraUiState.Ready()
+            _uiState.value = ready.copy(isListening = false, transcript = "Processing speech...")
+            
+            // 1. Stop recording audio
+            recordingJob?.cancel()
+            recordingJob = null
+            audioProcessor.stop()
+            
+            // 2. Flatten accumulated float array chunks
+            val totalSize = audioChunks.sumOf { it.size }
+            if (totalSize == 0) {
+                _uiState.value = ready.copy(transcript = "", response = "No speech detected")
+                speechToTextModule.unloadModel()
+                return@launch
+            }
+            val flatSamples = FloatArray(totalSize)
+            var offset = 0
+            for (chunk in audioChunks) {
+                chunk.copyInto(flatSamples, offset)
+                offset += chunk.size
+            }
+            audioChunks.clear()
+            
+            // 3. Transcribe audio
+            runCatching {
+                speechToTextModule.transcribe(flatSamples)
+            }.onSuccess { text ->
+                // 4. Immediately unload model to free ~270MB RAM before generating LLM response
+                speechToTextModule.unloadModel()
+                if (text.isNotBlank()) {
+                    submitQuestion(text)
+                } else {
+                    _uiState.value = ready.copy(transcript = "", response = "Could not understand speech")
+                }
+            }.onFailure { error ->
+                speechToTextModule.unloadModel()
+                _uiState.value = ready.copy(transcript = "", response = "Transcription failed: ${error.message}")
+            }
+        }
+    }
+
+    fun submitQuestion(question: String, bitmap: android.graphics.Bitmap? = null) {
+        viewModelScope.launch {
+            val ready = (_uiState.value as? AuraUiState.Ready) ?: AuraUiState.Ready()
+            _uiState.value = ready.copy(transcript = question, response = "", isGenerating = true)
+            runCatching {
+                // 1. Perform OCR extraction if a frame bitmap is provided
+                val ocrTexts = if (bitmap != null) {
+                    val loaded = ocrModule.loadModel()
+                    if (loaded) {
+                        val results = ocrModule.runOcr(bitmap)
+                        ocrModule.unloadModel() // Immediately release ~120MB RAM
+                        results
+                    } else {
+                        emptyList()
+                    }
+                } else {
+                    emptyList()
+                }
+
+                // 2. Fuse OCR texts with latest visual context
+                val fusedVisualContext = latestVisualContext.copy(ocrTexts = ocrTexts)
+
+                val embedding = embeddingModule.embed(question)
+                val chunks = knowledgeBase.retrieve(embedding, config.topK)
+                val fusionResult = fusion.fuse(fusedVisualContext, chunks, question)
+                
+                try {
+                    val builder = StringBuilder()
+                    llmEngine.generate(fusionResult.prompt).collect { token ->
+                        builder.append(token)
+                        _uiState.value = ready.copy(
+                            transcript = question,
+                            response = builder.toString(),
+                            isGenerating = true
+                        )
+                    }
+                    val current = _uiState.value as? AuraUiState.Ready
+                    if (current != null) _uiState.value = current.copy(isGenerating = false)
+                } catch (llmError: Exception) {
+                    val fallbackResponse = generateFallbackResponse(fusedVisualContext, chunks, question)
+                    _uiState.value = ready.copy(
+                        transcript = question,
+                        response = fallbackResponse,
+                        isGenerating = false
+                    )
+                }
+            }.onFailure { error ->
+                _uiState.value = AuraUiState.Error(error.message ?: "Analysis failed")
+            }
+        }
+    }
+
+    fun onLowMemoryTrim() {
+        llmEngine.close()
+        ocrModule.unloadModel()
+        speechToTextModule.unloadModel()
+    }
+
+    private fun generateFallbackResponse(
+        visualContext: VisualContext,
+        chunks: List<com.auramachina.domain.model.RetrievedChunk>,
+        question: String
+    ): String = buildString {
+        append("Diagnostic Fallback Mode Active (Low RAM / LLM Staged Out)\n\n")
+        
+        val detectionsList = visualContext.detections.joinToString { it.label }
+        if (detectionsList.isNotEmpty()) {
+            append("Detected Components: $detectionsList\n\n")
+        } else {
+            append("No components detected in field of view.\n\n")
+        }
+
+        val ocrList = visualContext.ocrTexts.joinToString { it.text }
+        if (ocrList.isNotEmpty()) {
+            append("Detected Text Labels: $ocrList\n\n")
+        }
+        
+        if (chunks.isNotEmpty()) {
+            append("Relevant Diagnostics & Procedures:\n")
+            chunks.forEach { chunk ->
+                append("- [${chunk.title}]: ${chunk.text} (Source: ${chunk.source})\n")
+            }
+        } else {
+            append("No specific documentation retrieved for question: \"$question\".\n")
+        }
+    }
+
+    fun updateVisualContext(context: VisualContext) {
+        latestVisualContext = context
+        val ready = _uiState.value as? AuraUiState.Ready ?: return
+        _uiState.value = ready.copy(detections = context.detections)
+    }
+
+    override fun onCleared() {
+        visionModule.close()
+        llmEngine.close()
+        ocrModule.unloadModel()
+        speechToTextModule.unloadModel()
+        super.onCleared()
+    }
+}

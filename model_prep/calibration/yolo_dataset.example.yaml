@@ -1,0 +1,14 @@
+path: C:/datasets/aura-machina/components
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: Bearing
+  1: Gear
+  2: Shaft
+  3: Bolt
+  4: Coupling
+  5: Seal
+  6: Pulley
+  7: Bracket
