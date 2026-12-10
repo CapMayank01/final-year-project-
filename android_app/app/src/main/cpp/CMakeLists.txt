@@ -4,6 +4,10 @@ project("whisper-jni")
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Enable 16 KB page alignment for all shared libraries to support Android 15+ 16 KB page size devices
+set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384" CACHE STRING "16KB Page Alignment" FORCE)
+
+
 # Configure FetchContent to fetch whisper.cpp from source
 include(FetchContent)
 FetchContent_Declare(

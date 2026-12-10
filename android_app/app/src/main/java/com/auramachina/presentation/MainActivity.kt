@@ -15,10 +15,16 @@ import com.auramachina.presentation.camera.AuraCameraManager
 import com.auramachina.presentation.overlay.OverlayView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import android.util.Log
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     private val viewModel: AuraViewModel by viewModels()
+    
+    @Inject
+    lateinit var visionModule: com.auramachina.domain.repository.VisionModule
+
     private lateinit var overlayView: OverlayView
     private lateinit var cameraManager: AuraCameraManager
     private lateinit var statusText: TextView
@@ -45,7 +51,10 @@ class MainActivity : AppCompatActivity() {
         }
         val askButton = Button(this).apply {
             text = "Diagnose"
-            setOnClickListener { viewModel.submitQuestion("What should I inspect first?") }
+            setOnClickListener { 
+                Log.d("AuraMachina", "Diagnose button clicked")
+                viewModel.submitQuestion("What should I inspect first?") 
+            }
         }
         val root = FrameLayout(this).apply {
             setBackgroundColor(0xFF101418.toInt())
@@ -56,10 +65,12 @@ class MainActivity : AppCompatActivity() {
         }
         setContentView(root)
 
+        // Inject/obtain vision module from Hilt entry point or inject directly
         cameraManager = AuraCameraManager(
             context = this,
             lifecycleOwner = this,
             previewView = previewView,
+            visionModule = visionModule,
             onVisualContext = viewModel::updateVisualContext
         )
 
@@ -68,6 +79,7 @@ class MainActivity : AppCompatActivity() {
                 when (state) {
                     AuraUiState.Loading -> statusText.text = "Starting Aura Machina..."
                     is AuraUiState.Ready -> {
+                        overlayView.setFrameSize(state.frameWidth, state.frameHeight)
                         overlayView.setDetections(state.detections)
                         statusText.text = state.response.ifBlank { state.transcript.ifBlank { "Ready" } }
                     }

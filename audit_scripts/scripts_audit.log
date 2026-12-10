@@ -1,0 +1,153 @@
+Audited 38 scripts:
+[KEEP] dataset/check_package.py (135 lines, 5775 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 1. Check directories and required files exist
+   Refs (3): audit_scripts/initial_manifest.json, dataset/RUNLOG.md, dataset/team_review_PLAN.md
+
+[KEEP (PROTECTED)] dataset/make_split.py (767 lines, 32696 bytes) - Explicitly protected by prompt rules
+   Summary: !/usr/bin/env python3
+   Refs (4): AUDIT_PLAN.md, audit_scripts/initial_manifest.json, audit_scripts/run_baseline.py, dataset/RUNLOG.md
+
+[KEEP] dataset/preflight_draft.py (123 lines, 4305 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: Check 1: data.yaml existence & structure
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP (PROTECTED)] dataset/stage_and_manifest.py (794 lines, 32061 bytes) - Explicitly protected by prompt rules
+   Summary: 
+   Refs (4): AUDIT_PLAN.md, audit_scripts/initial_manifest.json, audit_scripts/run_baseline.py, dataset/RUNLOG.md
+
+[KEEP] gradlew.bat (93 lines, 2896 bytes) - Referenced in active code: audit_scripts/initial_manifest.json, graphify-out/graph.json, graphify-out/manifest.json
+   Summary: 
+   Refs (8): AUDIT_PLAN.md, audit_scripts/initial_manifest.json, dataset/RUNLOG.md, docs/TESTING.md, graphify-out/graph.json
+
+[KEEP] llm_rag/build_knowledge_base.py (66 lines, 2388 bytes) - Referenced in active code: audit_scripts/initial_manifest.json, graphify-out/graph.json, graphify-out/manifest.json
+   Summary: 
+   Refs (6): audit_scripts/initial_manifest.json, docs/MODEL_PREPARATION.md, graphify-out/graph.json, graphify-out/manifest.json, graphify-out/cache/stat-index.json
+
+[KEEP] llm_rag/validate_knowledge_base.py (52 lines, 1712 bytes) - Referenced in active code: audit_scripts/initial_manifest.json, graphify-out/graph.json, graphify-out/manifest.json
+   Summary: 
+   Refs (6): audit_scripts/initial_manifest.json, docs/MODEL_PREPARATION.md, graphify-out/graph.json, graphify-out/manifest.json, graphify-out/cache/stat-index.json
+
+[KEEP] model_prep/aura_model_prep/__init__.py (1 lines, 59 bytes) - Referenced in active code: audit_scripts/initial_manifest.json, dataset/for_review/aura_pipeline.py, dataset/pipeline/aura_pipeline.py
+   Summary: Shared utilities for Aura Machina model preparation.
+   Refs (9): audit_scripts/initial_manifest.json, dataset/for_review/aura_pipeline.py, dataset/pipeline/aura_pipeline.py, docs/CONTRIBUTING.md, graphify-out/graph.json
+
+[KEEP] model_prep/aura_model_prep/config.py (28 lines, 809 bytes) - Referenced in active code: android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt, android_app/app/src/main/java/com/auramachina/data/di/AuraModule.kt, android_app/app/src/main/java/com/auramachina/data/llm/MediaPipeLlmEngine.kt
+   Summary: 
+   Refs (41): android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt, android_app/app/src/main/java/com/auramachina/data/di/AuraModule.kt, android_app/app/src/main/java/com/auramachina/data/llm/MediaPipeLlmEngine.kt, android_app/app/src/main/java/com/auramachina/data/ocr/PaddleOcrModule.kt, android_app/app/src/main/java/com/auramachina/data/rag/BinaryKnowledgeBase.kt
+
+[KEEP] model_prep/aura_model_prep/io.py (30 lines, 840 bytes) - Referenced in active code: audit_scripts/initial_manifest.json, graphify-out/graph.json, graphify-out/manifest.json
+   Summary: 
+   Refs (11): audit_scripts/initial_manifest.json, docs/MODEL_PREPARATION.md, graphify-out/graph.json, graphify-out/manifest.json, graphify-out/cache/stat-index.json
+
+[KEEP] model_prep/aura_model_prep/manifest.py (40 lines, 1133 bytes) - Referenced in active code: android_app/app/src/main/AndroidManifest.xml, android_app/app/src/main/assets/models/vocab.txt, audio_model/prepare_whisper_tflite.py
+   Summary: 
+   Refs (40): AUDIT_PLAN.md, README.md, android_app/app/src/main/AndroidManifest.xml, android_app/app/src/main/assets/models/vocab.txt, audio_model/prepare_whisper_tflite.py
+
+[KEEP] model_prep/aura_model_prep/tflite_compat.py (32 lines, 1289 bytes) - Referenced in active code: audio_model/prepare_whisper_tflite.py, audit_scripts/initial_manifest.json, graphify-out/graph.json
+   Summary: Compatibility shim for ``tf.lite`` static analysis.
+   Refs (10): audio_model/prepare_whisper_tflite.py, audit_scripts/initial_manifest.json, docs/CONTRIBUTING.md, graphify-out/graph.json, graphify-out/manifest.json
+
+[KEEP] model_prep/scripts/prepare_gemma_task.py (34 lines, 1182 bytes) - Referenced in active code: audit_scripts/initial_manifest.json, graphify-out/graph.json, graphify-out/manifest.json
+   Summary: 
+   Refs (6): audit_scripts/initial_manifest.json, docs/MODEL_PREPARATION.md, graphify-out/graph.json, graphify-out/manifest.json, graphify-out/cache/stat-index.json
+
+[KEEP] model_prep/scripts/prepare_minilm_tflite.py (69 lines, 2718 bytes) - Referenced in active code: audit_scripts/initial_manifest.json, graphify-out/graph.json, graphify-out/manifest.json
+   Summary: 
+   Refs (6): audit_scripts/initial_manifest.json, docs/MODEL_PREPARATION.md, graphify-out/graph.json, graphify-out/manifest.json, graphify-out/cache/stat-index.json
+
+[KEEP] model_prep/scripts/prepare_yolo_tflite.py (53 lines, 1745 bytes) - Referenced in active code: audit_scripts/initial_manifest.json, dataset/for_review/train_yolo.py, graphify-out/graph.json
+   Summary: 
+   Refs (8): audit_scripts/initial_manifest.json, dataset/for_review/train_yolo.py, docs/MODEL_PREPARATION.md, graphify-out/graph.json, graphify-out/manifest.json
+
+[KEEP] model_prep/scripts/train_yolo.py (31 lines, 1449 bytes) - Referenced in active code: audit_scripts/initial_manifest.json, graphify-out/graph.json, graphify-out/manifest.json
+   Summary: Load the base pretrained weights for transfer learning
+   Refs (5): audit_scripts/initial_manifest.json, graphify-out/graph.json, graphify-out/manifest.json, graphify-out/cache/stat-index.json, graphify-out/cache/ast/v0.9.92-s17-g7154a062ba57/3c10d1ef25793307992662399f453277d0388e9e7723791219c0f69d6bcb2d29.json
+
+[KEEP] model_prep/scripts/validate_android_assets.py (64 lines, 2157 bytes) - Referenced in active code: audit_scripts/initial_manifest.json, graphify-out/graph.json, graphify-out/manifest.json
+   Summary: 
+   Refs (7): audit_scripts/initial_manifest.json, docs/MODEL_PREPARATION.md, docs/TESTING.md, graphify-out/graph.json, graphify-out/manifest.json
+
+[KEEP] scripts/audit_yolo_draft.py (65 lines, 2206 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/build_review_pack.py (235 lines, 8164 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/build_test_triage.py (568 lines, 15879 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/clean_train_labels.py (210 lines, 7663 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/eval_and_export_run.py (117 lines, 4140 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/finalize_phase3.py (163 lines, 6632 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (2): audit_scripts/initial_manifest.json, dataset/MODEL_CARD.md
+
+[KEEP] scripts/label_clutch.py (253 lines, 10131 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/monitor_run.py (31 lines, 1017 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/prepare_clutch2_dataset.py (121 lines, 5281 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: Clean/create target directories
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/prepare_clutch2_full.py (38 lines, 1203 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/prepare_clutch_yolo.py (81 lines, 2641 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: Only keep non-empty label files (kept images)
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/prepare_full_dataset.py (92 lines, 3747 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (2): audit_scripts/initial_manifest.json, dataset/MODEL_CARD.md
+
+[KEEP] scripts/prepare_roboflow_upload.py (176 lines, 6973 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/run_pipeline_eval.py (159 lines, 6828 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: Add dataset/pipeline to path
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/run_pipeline_eval_v2.py (275 lines, 11815 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/stage_clutch.py (257 lines, 10010 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/test_triage_playwright.py (123 lines, 5022 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/train_clutch_full.py (69 lines, 2293 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: Run 2: min 60 epochs
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/train_clutch_v0.py (21 lines, 502 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/train_clutch_v2.py (88 lines, 3122 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+
+[KEEP] scripts/train_clutch_v2_full.py (69 lines, 2341 bytes) - Referenced in active code: audit_scripts/initial_manifest.json
+   Summary: 
+   Refs (1): audit_scripts/initial_manifest.json
+

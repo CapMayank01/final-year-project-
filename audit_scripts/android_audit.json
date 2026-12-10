@@ -1,0 +1,345 @@
+{
+  "dependencies": {
+    "implementation(\"androidx.core:core-ktx:1.13.1\")": {
+      "used": true,
+      "matches": [
+        [
+          "android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/main/MainScreenViewModel.kt",
+          "androidx.core."
+        ],
+        [
+          "android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/theme/Theme.kt",
+          "androidx.core."
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/speech/AndroidAudioProcessor.kt",
+          "androidx.core."
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/camera/AuraCameraManager.kt",
+          "androidx.core."
+        ]
+      ]
+    },
+    "implementation(\"androidx.activity:activity-ktx:1.9.2\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"androidx.appcompat:appcompat:1.7.0\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"androidx.constraintlayout:constraintlayout:2.1.4\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.4\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"androidx.lifecycle:lifecycle-runtime-ktx:2.8.4\")": {
+      "used": true,
+      "matches": [
+        [
+          "android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/main/MainScreenViewModel.kt",
+          "androidx.lifecycle."
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/AuraViewModel.kt",
+          "androidx.lifecycle."
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/MainActivity.kt",
+          "androidx.lifecycle."
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/camera/AuraCameraManager.kt",
+          "androidx.lifecycle."
+        ]
+      ]
+    },
+    "implementation(\"com.google.android.material:material:1.12.0\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"androidx.camera:camera-core:1.4.2\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"androidx.camera:camera-camera2:1.4.2\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"androidx.camera:camera-lifecycle:1.4.2\")": {
+      "used": true,
+      "matches": [
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/camera/AuraCameraManager.kt",
+          "androidx.camera.lifecycle"
+        ]
+      ]
+    },
+    "implementation(\"androidx.camera:camera-view:1.4.2\")": {
+      "used": true,
+      "matches": [
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/MainActivity.kt",
+          "androidx.camera.view"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/camera/AuraCameraManager.kt",
+          "androidx.camera.view"
+        ]
+      ]
+    },
+    "implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1\")": {
+      "used": true,
+      "matches": [
+        [
+          "android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/recorder/Recorder.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/main/MainScreenViewModel.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/lib/src/main/java/com/whispercpp/whisper/LibWhisper.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/llm/MediaPipeLlmEngine.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/ocr/PaddleOcrModule.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/rag/BinaryKnowledgeBase.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/speech/AndroidAudioProcessor.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/speech/WhisperCppSpeechToTextModule.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/text/TfliteEmbeddingModule.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/vision/TfliteVisionModule.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/domain/repository/AiModules.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/AuraViewModel.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/MainActivity.kt",
+          "kotlinx.coroutines"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/camera/AuraCameraManager.kt",
+          "kotlinx.coroutines"
+        ]
+      ]
+    },
+    "implementation(\"com.google.code.gson:gson:2.11.0\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"com.google.dagger:hilt-android:2.51.1\")": {
+      "used": true,
+      "matches": [
+        [
+          "android_app/app/src/main/java/com/auramachina/AuraMachinaApplication.kt",
+          "dagger.hilt"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/AuraMachinaApplication.kt",
+          "@HiltAndroidApp"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/di/AuraModule.kt",
+          "dagger.hilt"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/di/AuraModule.kt",
+          "@Module"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/di/AuraModule.kt",
+          "@Provides"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/di/AuraModule.kt",
+          "@InstallIn"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/fusion/DefaultMultimodalFusion.kt",
+          "@Inject"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/llm/MediaPipeLlmEngine.kt",
+          "@Inject"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/ocr/PaddleOcrModule.kt",
+          "@Inject"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/rag/BinaryKnowledgeBase.kt",
+          "@Inject"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/speech/AndroidAudioProcessor.kt",
+          "@Inject"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/speech/WhisperCppSpeechToTextModule.kt",
+          "@Inject"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/text/TfliteEmbeddingModule.kt",
+          "@Inject"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/data/vision/TfliteVisionModule.kt",
+          "@Inject"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/AuraViewModel.kt",
+          "dagger.hilt"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/AuraViewModel.kt",
+          "@Inject"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/MainActivity.kt",
+          "dagger.hilt"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/MainActivity.kt",
+          "@AndroidEntryPoint"
+        ],
+        [
+          "android_app/app/src/main/java/com/auramachina/presentation/MainActivity.kt",
+          "@Inject"
+        ]
+      ]
+    },
+    "implementation(\"com.google.ai.edge.litert:litert:1.4.0\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"com.google.ai.edge.litert:litert-api:1.4.0\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"com.google.ai.edge.litert:litert-gpu:1.4.0\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"com.google.ai.edge.litert:litert-support:1.4.0\")": {
+      "used": false,
+      "matches": []
+    },
+    "implementation(\"com.google.mediapipe:tasks-genai:0.10.14\")": {
+      "used": true,
+      "matches": [
+        [
+          "android_app/app/src/main/java/com/auramachina/data/llm/MediaPipeLlmEngine.kt",
+          "com.google.mediapipe.tasks.genai"
+        ]
+      ]
+    },
+    "implementation(\"com.github.equationl:paddleocr4android:v1.1.0\")": {
+      "used": false,
+      "matches": []
+    }
+  },
+  "assets": {
+    "model_manifest.json": [],
+    "knowledge_base/.gitkeep": [],
+    "knowledge_base/knowledge_base.bin": [
+      "android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt",
+      "assets/model_manifest.json"
+    ],
+    "labels/coco_labels.txt": [
+      "android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt"
+    ],
+    "labels/k10b_labels.txt": [],
+    "models/.gitkeep": [],
+    "models/gemma_3_1b_int4.task": [
+      "android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt"
+    ],
+    "models/minilm_l6_v2_int8.tflite": [
+      "android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt",
+      "assets/model_manifest.json"
+    ],
+    "models/vocab.txt": [
+      "android_app/app/src/main/java/com/auramachina/data/text/BertTokenizer.kt"
+    ],
+    "models/whisper_tiny_int8.tflite": [
+      "android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt",
+      "assets/model_manifest.json"
+    ],
+    "models/yolov10n_int8.tflite": [
+      "android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt",
+      "assets/model_manifest.json"
+    ]
+  },
+  "todos_placeholders": [],
+  "resources": {
+    "android_app/app/src/main/res/drawable/ic_launcher.xml": {
+      "stem": "ic_launcher",
+      "refs": 1,
+      "ref_files": [
+        "android_app/app/src/main/AndroidManifest.xml"
+      ]
+    },
+    "android_app/app/src/main/res/values/colors.xml": {
+      "stem": "colors",
+      "refs": 1,
+      "ref_files": [
+        "android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/theme/Theme.kt"
+      ]
+    },
+    "android_app/app/src/main/res/values/strings.xml": {
+      "stem": "strings",
+      "refs": 0,
+      "ref_files": []
+    },
+    "android_app/app/src/main/res/values/styles.xml": {
+      "stem": "styles",
+      "refs": 1,
+      "ref_files": [
+        "android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/theme/Type.kt"
+      ]
+    },
+    "android_app/app/src/main/res/xml/backup_rules.xml": {
+      "stem": "backup_rules",
+      "refs": 1,
+      "ref_files": [
+        "android_app/app/src/main/AndroidManifest.xml"
+      ]
+    },
+    "android_app/app/src/main/res/xml/data_extraction_rules.xml": {
+      "stem": "data_extraction_rules",
+      "refs": 1,
+      "ref_files": [
+        "android_app/app/src/main/AndroidManifest.xml"
+      ]
+    }
+  }
+}

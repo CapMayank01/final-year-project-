@@ -1,0 +1,56 @@
+=== RUNNING: make_split.py ===
+Status: PASS
+STDOUT:
+1: 1, 2: 2, 3: 3, 4: None, 5: 4, 6: None, 7: 5}
+  -> Verified: source id 5 mapped to 4, source id 7 mapped to 5 by name.
+  Class 'spark_plug' count: 200 images (> 0)
+  Class 'carburetor' count: 196 images (> 0)
+  Class 'air_filter' count: 199 images (> 0)
+  Class 'exhaust' count: 60 images (> 0)
+  Class 'drive_chain' count: 60 images (> 0)
+  Class 'battery' count: 60 images (> 0)
+  -> PASSED: All 6 draft classes have non-zero images (no empty class remains).
+
+ALL SELF-TESTS PASSED SUCCESSFULLY!
+
+
+=== RUNNING: stage_and_manifest.py ===
+Status: PASS
+STDOUT:
+ & Sprocket': 1}, error=Missing expected folder(s): ['Exhaust pipe']
+  -> PASSED: Missing folder successfully caught; staging aborted.
+
+[Mock Test 3] Testing unexpected folder ('Carburetor_extra/' added)...
+  Validation result: valid=False, counts={'Battery': 1, 'Chain & Sprocket': 1, 'Exhaust pipe': 1, 'Carburetor_extra': 1}, error=Unexpected folder(s) found: ['Carburetor_extra']
+  -> PASSED: Unexpected folder successfully caught; staging aborted.
+
+ALL PERSON 2 MOCK TESTS PASSED SUCCESSFULLY!
+
+
+
+=== RUNNING: merge_team_review.py ===
+Status: PASS
+STDOUT:
+==============
+PASS (Self-Test 1): Exactly 1 conflict caught and logged.
+PASS (Self-Test 2): Malformed box (class_id 99) caught and reported.
+PASS (Self-Test 3): conflicts.csv correctly lists img1_conflict.jpg.
+PASS (Self-Test 4): reviewed_manifest.csv correctly tracks provenance (excluded, conflict, ok_unchanged).
+PASS (Self-Test 5): Neither excluded nor conflicted images placed in final test split.
+
+ALL SELF-TEST CHECKS PASSED.
+=================================================================
+
+
+=== RUNNING: aura_pipeline.py ===
+Status: PASS
+STDOUT:
+Running Pipeline Self-Test...
+ALL 8 SELF-TEST CHECKS (INCLUDING RULE (i) OVERRIDE) PASSED SUCCESSFULLY.
+
+
+SUMMARY OF PYTHON BASELINE SELF-TESTS:
+  make_split.py: PASS
+  stage_and_manifest.py: PASS
+  merge_team_review.py: PASS
+  aura_pipeline.py: PASS

@@ -15,7 +15,7 @@ Android reads these files through `ModelConfig.kt`:
 models/yolov10n_int8.tflite
 models/whisper_tiny_int8.tflite
 models/minilm_l6_v2_int8.tflite
-models/gemma_2b_int4.task
+models/gemma_3_1b_int4.task
 knowledge_base/knowledge_base.bin
 model_manifest.json
 ```
@@ -110,7 +110,7 @@ The Android runtime uses this structure:
 - `TfliteWhisperModule` loads Whisper from `models/whisper_tiny_int8.tflite`.
 - `TfliteEmbeddingModule` loads MiniLM from `models/minilm_l6_v2_int8.tflite`.
 - `BinaryKnowledgeBase` reads `knowledge_base/knowledge_base.bin`.
-- `MediaPipeLlmEngine` stages `models/gemma_2b_int4.task` into app internal storage.
+- `MediaPipeLlmEngine` stages `models/gemma_3_1b_int4.task` into app internal storage.
 
 ## Testing Procedure
 

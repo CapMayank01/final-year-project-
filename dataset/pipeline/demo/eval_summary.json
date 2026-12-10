@@ -1,0 +1,52 @@
+{
+  "smoke_test_count": 18,
+  "cross_check_a": {
+    "total_val_images": 155,
+    "total_clutch_fps": 86,
+    "overall_fp_rate_pct": 55.48,
+    "by_class": {
+      "air_filter": {
+        "total": 40,
+        "fp_count": 23,
+        "max_conf": 0.7817062139511108
+      },
+      "battery": {
+        "total": 12,
+        "fp_count": 9,
+        "max_conf": 0.5676891207695007
+      },
+      "carburetor": {
+        "total": 39,
+        "fp_count": 25,
+        "max_conf": 0.8216946125030518
+      },
+      "drive_chain": {
+        "total": 12,
+        "fp_count": 8,
+        "max_conf": 0.5553442239761353
+      },
+      "exhaust": {
+        "total": 12,
+        "fp_count": 3,
+        "max_conf": 0.6721277236938477
+      },
+      "spark_plug": {
+        "total": 40,
+        "fp_count": 18,
+        "max_conf": 0.6343833208084106
+      }
+    }
+  },
+  "cross_check_b": {
+    "total_tested": 183,
+    "images_with_any_detection": 183,
+    "pct_images_with_detection": 100.0,
+    "detections_by_class": {
+      "air_filter": 106,
+      "carburetor": 149,
+      "spark_plug": 6,
+      "drive_chain": 6,
+      "battery": 2
+    }
+  }
+}

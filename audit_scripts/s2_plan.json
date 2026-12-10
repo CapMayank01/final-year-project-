@@ -1,0 +1,212 @@
+[
+  {
+    "script": "audit_yolo_draft.py",
+    "quoted_in": [],
+    "is_reproduction": false,
+    "dest_folder": "_archive/2026-11-17/scripts",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L56: relative open: with open('dataset/manifest.csv', 'r') as f:"
+    ]
+  },
+  {
+    "script": "build_review_pack.py",
+    "quoted_in": [],
+    "is_reproduction": false,
+    "dest_folder": "_archive/2026-11-17/scripts",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L11: __file__ ref: BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\"))"
+    ]
+  },
+  {
+    "script": "build_test_triage.py",
+    "quoted_in": [],
+    "is_reproduction": false,
+    "dest_folder": "_archive/2026-11-17/scripts",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L11: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "clean_train_labels.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L10: __file__ ref: BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\"))"
+    ]
+  },
+  {
+    "script": "eval_and_export_run.py",
+    "quoted_in": [],
+    "is_reproduction": false,
+    "dest_folder": "_archive/2026-11-17/scripts",
+    "is_tracked": false,
+    "rel_assumptions": []
+  },
+  {
+    "script": "finalize_phase3.py",
+    "quoted_in": [
+      "MODEL_CARD.md"
+    ],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L17: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "label_clutch.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L50: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "monitor_run.py",
+    "quoted_in": [],
+    "is_reproduction": false,
+    "dest_folder": "_archive/2026-11-17/scripts",
+    "is_tracked": false,
+    "rel_assumptions": []
+  },
+  {
+    "script": "prepare_clutch2_dataset.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L9: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "prepare_clutch2_full.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L6: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "prepare_clutch_yolo.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L6: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "prepare_full_dataset.py",
+    "quoted_in": [
+      "MODEL_CARD.md"
+    ],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L16: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "prepare_roboflow_upload.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L10: __file__ ref: BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\"))"
+    ]
+  },
+  {
+    "script": "run_pipeline_eval.py",
+    "quoted_in": [],
+    "is_reproduction": false,
+    "dest_folder": "_archive/2026-11-17/scripts",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L10: __file__ ref: repo_root = Path(__file__).resolve().parent.parent",
+      "L11: sys.path edit: sys.path.insert(0, str(repo_root / \"dataset\" / \"pipeline\"))"
+    ]
+  },
+  {
+    "script": "run_pipeline_eval_v2.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L9: __file__ ref: repo_root = Path(__file__).resolve().parent.parent",
+      "L10: sys.path edit: sys.path.insert(0, str(repo_root / \"dataset\" / \"pipeline\"))"
+    ]
+  },
+  {
+    "script": "stage_clutch.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L64: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "test_triage_playwright.py",
+    "quoted_in": [],
+    "is_reproduction": false,
+    "dest_folder": "_archive/2026-11-17/scripts",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L15: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "train_clutch_full.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L9: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "train_clutch_v0.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": []
+  },
+  {
+    "script": "train_clutch_v2.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L8: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+    ]
+  },
+  {
+    "script": "train_clutch_v2_full.py",
+    "quoted_in": [],
+    "is_reproduction": true,
+    "dest_folder": "reproduction",
+    "is_tracked": false,
+    "rel_assumptions": [
+      "L9: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+    ]
+  }
+]

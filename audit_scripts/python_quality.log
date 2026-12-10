@@ -1,0 +1,107 @@
+=== PYTHON SYNTAX CHECK ===
+Total Python files checked: 59
+Syntax errors found: 0
+
+=== CLASS DEFINITIONS CHECK ===
+Found 64 class definition / reference lines:
+  dataset/check_package.py:35 -> expected_classes = ["spark_plug", "carburetor", "air_filter", "exhaust", "drive_chain", "battery", "clutch"]
+  dataset/make_split.py:642 -> img_rf_name = "spark_plug_p1_A_001_jpg.rf.724f5970e6d767766a87e947142aa139.jpg"
+  dataset/make_split.py:643 -> lbl_rf_name = "spark_plug_p1_A_001_jpg.rf.724f5970e6d767766a87e947142aa139.txt"
+  dataset/make_split.py:665 -> staged_lbl = os.path.join(fake_out, 'labels', 'train', 'spark_plug_p1_A_001.txt')
+  dataset/make_split.py:669 -> print(f"  Original label content: '2 0.5 0.5 0.2 0.2' (Roboflow class 2 = spark_plug)")
+  dataset/make_split.py:670 -> print(f"  Remapped label content: '{remapped_content}' (Frozen class 0 = spark_plug)")
+  dataset/make_split.py:714 -> assert draft_remap[5] == 4, f"Remap failed for drive_chain: expected 5 -> 4, got {draft_remap[5]}"
+  dataset/stage_and_manifest.py:755 -> excl_by_class['air_filter'] += 1
+  dataset/for_review/aura_pipeline.py:13 -> of class 'carburetor' or 'air_filter' that has an IoU >= 0.5 against it. (Rationale: Detector A
+  dataset/for_review/aura_pipeline.py:35 -> CLASS_NAMES = ["spark_plug", "carburetor", "air_filter", "exhaust", "drive_chain", "battery", "clutch"]
+  dataset/for_review/aura_pipeline.py:94 -> # Rule (i): A B box with conf >= tB suppresses any A box of class carburetor or air_filter with IoU >= 0.5
+  dataset/for_review/aura_pipeline.py:98 -> if i not in suppress_a and a["class"] in ["carburetor", "air_filter"]:
+  dataset/for_review/aura_pipeline.py:131 -> (5) Rule (i): B conf >= tB suppresses A carburetor even when A has higher conf;
+  dataset/for_review/aura_pipeline.py:132 -> (6) Rule (i): B conf >= tB suppresses A air_filter;
+  dataset/for_review/aura_pipeline.py:134 -> (8) Rule (i) specificity: B conf >= tB does NOT override spark_plug (falls back to rule ii).
+  dataset/for_review/aura_pipeline.py:144 -> da1 = [{"class_id": 0, "conf": 0.90, "xyxy": box1}]  # spark_plug
+  dataset/for_review/aura_pipeline.py:158 -> assert models_in_res["A"]["class_id"] == 1 and models_in_res["A"]["class"] == "carburetor", f"Failed (3a): {models_in_res['A']}"
+  dataset/for_review/aura_pipeline.py:161 -> # (5) Rule (i): B conf >= 0.5 suppresses A carburetor even if A conf is higher
+  dataset/for_review/aura_pipeline.py:162 -> da3 = [{"class_id": 1, "conf": 0.92, "xyxy": box1}]  # carburetor conf 0.92
+  dataset/for_review/aura_pipeline.py:167 -> # (6) Rule (i): B conf >= 0.5 suppresses A air_filter even if A conf is higher
+  dataset/for_review/aura_pipeline.py:168 -> da4 = [{"class_id": 2, "conf": 0.88, "xyxy": box1}]  # air_filter conf 0.88
+  dataset/for_review/aura_pipeline.py:174 -> da5 = [{"class_id": 1, "conf": 0.85, "xyxy": box1}]  # carburetor conf 0.85
+  dataset/for_review/aura_pipeline.py:177 -> assert len(res5) == 1 and res5[0]["model"] == "A" and res5[0]["class"] == "carburetor", f"Failed (7): Expected rule ii fallback (A wins), got {res5}"
+  dataset/for_review/aura_pipeline.py:179 -> # (8) Rule (i) specificity: B conf >= 0.5 does NOT suppress spark_plug (only carburetor/air_filter)
+  dataset/for_review/aura_pipeline.py:180 -> da6 = [{"class_id": 0, "conf": 0.90, "xyxy": box1}]  # spark_plug conf 0.90
+
+=== HARDCODED PATHS CHECK ===
+Found 33 hardcoded path lines:
+  dataset/check_package.py:5 -> E:\desktop1\ml\AuraMachina\dataset
+  dataset/make_split.py:640 -> s:\n
+  dataset/stage_and_manifest.py:535 -> C:\aura_train\venv
+  dataset/stage_and_manifest.py:538 -> C:\aura_train\venv\Scripts\python.exe
+  dataset/for_review/aura_pipeline.py:205 -> C:\aura_train\runs\aura_clutch_v2_full\weights\last.pt
+  dataset/pipeline/aura_pipeline.py:205 -> C:\aura_train\runs\aura_clutch_v2_full\weights\last.pt
+  dataset/prelabel/scripts/clean_labels.py:203 -> s:\n
+  dataset/prelabel/scripts/run_full.py:283 -> s:\n
+  dataset/team_review/merge_team_review.py:28 -> E:\desktop1\ml\AuraMachina\dataset\team_review
+  dataset/team_review/merge_team_review.py:32 -> E:\desktop1\ml\AuraMachina\dataset\yolo_reviewed
+  scripts/build_review_pack.py:15 -> C:\aura_train\runs\aura_v0_draft\weights\best.pt
+  scripts/clean_train_labels.py:14 -> C:\aura_train\runs\aura_v0_draft\weights\best.pt
+  scripts/eval_and_export_run.py:16 -> C:\aura_train\runs
+  scripts/eval_and_export_run.py:18 -> C:\aura_train\runs
+  scripts/eval_and_export_run.py:114 -> E:\desktop1\ml\AuraMachina\dataset\RUNLOG.md
+  scripts/finalize_phase3.py:18 -> C:\aura_train\runs\aura_v1_full
+  scripts/finalize_phase3.py:75 -> o:\n
+  scripts/monitor_run.py:10 -> C:\aura_train\runs
+  scripts/train_clutch_full.py:17 -> C:\aura_train\weights\yolov10n.pt
+  scripts/train_clutch_full.py:30 -> C:\aura_train\runs
+  scripts/train_clutch_full.py:37 -> C:\aura_train\runs\aura_clutch_v1_full\weights\last.pt
+  scripts/train_clutch_full.py:65 -> o:\n
+  scripts/train_clutch_v0.py:5 -> C:\aura_train\weights\yolov10n.pt
+  scripts/train_clutch_v0.py:18 -> C:\aura_train\runs
+  scripts/train_clutch_v2.py:12 -> C:\aura_train\weights\yolov10n.pt
+  scripts/train_clutch_v2.py:24 -> C:\aura_train\runs
+  scripts/train_clutch_v2.py:29 -> C:\aura_train\runs\aura_clutch_v2\weights\best.pt
+  scripts/train_clutch_v2.py:31 -> C:\aura_train\runs\aura_clutch_v2\weights\last.pt
+  scripts/train_clutch_v2.py:83 -> C:\aura_train\runs\aura_clutch_v2\neg_val_fp_results.json
+  scripts/train_clutch_v2_full.py:17 -> C:\aura_train\weights\yolov10n.pt
+
+=== DUPLICATED FUNCTIONS CHECK ===
+Found 10 functions defined in multiple files:
+  Function 'main' defined in 22 places:
+    - audio_model/prepare_whisper_tflite.py:21
+    - dataset/check_package.py:14
+    - dataset/make_split.py:736
+    - dataset/stage_and_manifest.py:293
+    - dataset/for_review/aura_pipeline.py:258
+  Function 'parse_args' defined in 9 places:
+    - audio_model/prepare_whisper_tflite.py:14
+    - dataset/for_review/prepare_yolo_tflite.py:20
+    - dataset/team_review/merge_team_review.py:26
+    - llm_rag/build_knowledge_base.py:23
+    - llm_rag/validate_knowledge_base.py:11
+  Function 'box_iou' defined in 4 places:
+    - dataset/prelabel/scripts/clean_labels.py:76
+    - dataset/prelabel/scripts/run_full.py:92
+    - dataset/prelabel/scripts/run_pilot.py:84
+    - scripts/label_clutch.py:24
+  Function 'run_self_test' defined in 3 places:
+    - dataset/for_review/aura_pipeline.py:124
+    - dataset/pipeline/aura_pipeline.py:124
+    - dataset/team_review/merge_team_review.py:430
+  Function 'apply_nms' defined in 3 places:
+    - dataset/prelabel/scripts/run_full.py:104
+    - dataset/prelabel/scripts/run_pilot.py:96
+    - scripts/label_clutch.py:36
+  Function 'calculate_iou' defined in 2 places:
+    - dataset/for_review/aura_pipeline.py:37
+    - dataset/pipeline/aura_pipeline.py:37
+  Function 'cross_model_nms' defined in 2 places:
+    - dataset/for_review/aura_pipeline.py:58
+    - dataset/pipeline/aura_pipeline.py:58
+  Function 'detect' defined in 2 places:
+    - dataset/for_review/aura_pipeline.py:220
+    - dataset/pipeline/aura_pipeline.py:220
+  Function 'draw_detections' defined in 2 places:
+    - dataset/for_review/aura_pipeline.py:245
+    - dataset/pipeline/aura_pipeline.py:245
+  Function 'get_class_from_filename' defined in 2 places:
+    - scripts/run_pipeline_eval.py:15
+    - scripts/run_pipeline_eval_v2.py:14

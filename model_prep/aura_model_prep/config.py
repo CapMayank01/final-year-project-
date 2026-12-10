@@ -15,7 +15,7 @@ class AssetNames:
     yolo: str = "yolov10n_int8.tflite"
     whisper: str = "whisper_tiny_int8.tflite"
     embedding: str = "minilm_l6_v2_int8.tflite"
-    gemma: str = "gemma_2b_int4.task"
+    gemma: str = "gemma_3_1b_int4.task"
     knowledge_base: str = "knowledge_base.bin"
     manifest: str = "model_manifest.json"
 

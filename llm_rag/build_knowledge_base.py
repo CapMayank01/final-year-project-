@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "model_prep"))
 
 from sentence_transformers import SentenceTransformer
+import numpy as np
 
 from aura_model_prep.config import ASSETS, KNOWLEDGE_ASSETS, ensure_asset_dirs
 from aura_model_prep.io import require_file
@@ -42,7 +43,7 @@ def main() -> None:
 
     model = SentenceTransformer(args.model)
     texts = [item["text"] for item in chunks]
-    embeddings = model.encode(texts, normalize_embeddings=True)
+    embeddings = np.asarray(model.encode(texts, normalize_embeddings=True))
     if embeddings.shape[1] != EMBEDDING_DIM:
         raise ValueError(f"Embedding dimension must be {EMBEDDING_DIM}, got {embeddings.shape[1]}.")
 

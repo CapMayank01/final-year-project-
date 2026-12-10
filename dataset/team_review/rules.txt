@@ -1,0 +1,1 @@
+spark_plug = the plug itself (ceramic insulator, metal body, terminal). Images showing only a plug cap/boot are EXCLUDED (reason cap_only). Label every visible instance, including partly hidden ones. Ignore parts outside the 7 classes. Judge each image on its own; there are no model predictions.

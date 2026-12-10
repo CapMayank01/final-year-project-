@@ -1,0 +1,37 @@
+=== DEPENDENCY ANALYSIS REPORT (STAGE 5 HELD) ===
+
+
+--- Analysis for: constraintlayout ---
+Occurrences in releaseRuntimeClasspath (3):
+  +--- androidx.constraintlayout:constraintlayout:2.1.4
+  |    \--- androidx.constraintlayout:constraintlayout-core:1.0.4
+  |    +--- androidx.constraintlayout:constraintlayout:2.0.1 -> 2.1.4 (*)
+Occurrences in debugRuntimeClasspath (3):
+  +--- androidx.constraintlayout:constraintlayout:2.1.4
+  |    \--- androidx.constraintlayout:constraintlayout-core:1.0.4
+  |    +--- androidx.constraintlayout:constraintlayout:2.0.1 -> 2.1.4 (*)
+
+--- Analysis for: gson ---
+Occurrences in releaseRuntimeClasspath (1):
+  +--- com.google.code.gson:gson:2.11.0
+Occurrences in debugRuntimeClasspath (1):
+  +--- com.google.code.gson:gson:2.11.0
+
+--- Analysis for: litert-support ---
+Occurrences in releaseRuntimeClasspath (2):
+  +--- com.google.ai.edge.litert:litert-support:1.4.0
+  |    +--- com.google.ai.edge.litert:litert-support-api:1.4.0
+Occurrences in debugRuntimeClasspath (2):
+  +--- com.google.ai.edge.litert:litert-support:1.4.0
+  |    +--- com.google.ai.edge.litert:litert-support-api:1.4.0
+
+=== GREP IN RES/**/*.XML AND ANDROIDMANIFEST.XML ===
+
+Class check for constraintlayout:
+  ZERO occurrences in XML resources and manifest.
+
+Class check for gson:
+  ZERO occurrences in XML resources and manifest.
+
+Class check for litert-support:
+  ZERO occurrences in XML resources and manifest.

@@ -1,0 +1,3 @@
+Total Kotlin files: 38
+Disk assets: ['model_manifest.json', 'knowledge_base/.gitkeep', 'knowledge_base/knowledge_base.bin', 'labels/coco_labels.txt', 'labels/k10b_labels.txt', 'models/.gitkeep', 'models/gemma_3_1b_int4.task', 'models/minilm_l6_v2_int8.tflite', 'models/vocab.txt', 'models/whisper_tiny_int8.tflite', 'models/yolov10n_int8.tflite']
+Android audit complete. Written to audit_scripts/android_audit.json and .log

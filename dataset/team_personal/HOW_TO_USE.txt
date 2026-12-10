@@ -1,0 +1,6 @@
+1. Download your file (review_<name>.html). Do not unzip anything; there is no zip.
+2. Open it in Chrome or Edge on a laptop or desktop (double-click).
+3. The top bar must show your name and "personal v1". If not, you have the wrong file.
+4. Review each image: K = boxes correct, F = needs fixing (edit the boxes), X = exclude (choose a reason). Orange "SUGGESTED" means unchecked: press K, F or X.
+5. Use "Save progress file" regularly; progress is stored only in this browser.
+6. At the end press Export. Send both files (verdicts_<name>.csv and boxes_<name>.csv) to the project owner.

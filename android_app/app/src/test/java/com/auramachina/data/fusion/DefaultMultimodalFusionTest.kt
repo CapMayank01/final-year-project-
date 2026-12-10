@@ -17,7 +17,8 @@ class DefaultMultimodalFusionTest {
 
         // 1. Create a Bearing detection and an overlapping OCR label
         val bearingDetection = Detection(
-            label = MachineComponent.Bearing,
+            component = null,
+            label = "Bearing",
             confidence = 0.95f,
             boundingBox = BoundingBox(0.2f, 0.2f, 0.4f, 0.4f)
         )
@@ -29,7 +30,8 @@ class DefaultMultimodalFusionTest {
 
         // 2. Create a Bolt detection and an adjacent OCR label (centroid distance ~0.12)
         val boltDetection = Detection(
-            label = MachineComponent.Bolt,
+            component = null,
+            label = "Bolt",
             confidence = 0.88f,
             boundingBox = BoundingBox(0.5f, 0.1f, 0.6f, 0.2f)
         )
@@ -47,8 +49,10 @@ class DefaultMultimodalFusionTest {
 
         val retrievedChunks = listOf(
             RetrievedChunk(
+                id = "chunk_0",
                 title = "Gearbox Manual",
                 text = "Bolts must be torqued to 45Nm to prevent vibration damage.",
+                score = 0.9f,
                 source = "manual_v2.pdf"
             )
         )

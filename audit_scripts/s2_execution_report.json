@@ -1,0 +1,340 @@
+{
+  "compile_results": [
+    [
+      "audit_yolo_draft.py",
+      "PASS"
+    ],
+    [
+      "build_review_pack.py",
+      "PASS"
+    ],
+    [
+      "build_test_triage.py",
+      "PASS"
+    ],
+    [
+      "clean_train_labels.py",
+      "PASS"
+    ],
+    [
+      "eval_and_export_run.py",
+      "PASS"
+    ],
+    [
+      "finalize_phase3.py",
+      "PASS"
+    ],
+    [
+      "label_clutch.py",
+      "PASS"
+    ],
+    [
+      "monitor_run.py",
+      "PASS"
+    ],
+    [
+      "prepare_clutch2_dataset.py",
+      "PASS"
+    ],
+    [
+      "prepare_clutch2_full.py",
+      "PASS"
+    ],
+    [
+      "prepare_clutch_yolo.py",
+      "PASS"
+    ],
+    [
+      "prepare_full_dataset.py",
+      "PASS"
+    ],
+    [
+      "prepare_roboflow_upload.py",
+      "PASS"
+    ],
+    [
+      "run_pipeline_eval.py",
+      "PASS"
+    ],
+    [
+      "run_pipeline_eval_v2.py",
+      "PASS"
+    ],
+    [
+      "stage_clutch.py",
+      "PASS"
+    ],
+    [
+      "test_triage_playwright.py",
+      "PASS"
+    ],
+    [
+      "train_clutch_full.py",
+      "PASS"
+    ],
+    [
+      "train_clutch_v0.py",
+      "PASS"
+    ],
+    [
+      "train_clutch_v2.py",
+      "PASS"
+    ],
+    [
+      "train_clutch_v2_full.py",
+      "PASS"
+    ]
+  ],
+  "help_outputs": [
+    [
+      "audit_yolo_draft.py",
+      0,
+      "All class IDs found: [0, 1, 2, 3, 4, 5]\n\nImage Counts:\nspark_plug  : train=140 val=40 test=20 total=200\ncarburetor  : train=137 val=39 test=20 total=196\nair_filter  : train=139 val=40 test=20 total=19"
+    ],
+    [
+      "build_review_pack.py",
+      -1,
+      "ERROR: Command '['C:\\\\aura_train\\\\venv\\\\Scripts\\\\python.exe', 'E:\\\\desktop1\\\\ml\\\\AuraMachina\\\\_archive\\\\2026-11-17\\\\scripts\\\\build_review_pack.py', '--help']' timed out after 5 seconds"
+    ],
+    [
+      "build_test_triage.py",
+      1,
+      "Traceback (most recent call last):\n  File \"E:\\desktop1\\ml\\AuraMachina\\_archive\\2026-11-17\\scripts\\build_test_triage.py\", line 567, in <module>\n    main()\n    ~~~~^^\n  File \"E:\\desktop1\\ml\\AuraMachina\\"
+    ],
+    [
+      "clean_train_labels.py",
+      -1,
+      "ERROR: Command '['C:\\\\aura_train\\\\venv\\\\Scripts\\\\python.exe', 'E:\\\\desktop1\\\\ml\\\\AuraMachina\\\\reproduction\\\\clean_train_labels.py', '--help']' timed out after 5 seconds"
+    ],
+    [
+      "eval_and_export_run.py",
+      1,
+      "Usage: eval_and_export_run.py <run_name> <data_yaml_path>"
+    ],
+    [
+      "finalize_phase3.py",
+      -1,
+      "ERROR: Command '['C:\\\\aura_train\\\\venv\\\\Scripts\\\\python.exe', 'E:\\\\desktop1\\\\ml\\\\AuraMachina\\\\reproduction\\\\finalize_phase3.py', '--help']' timed out after 5 seconds"
+    ],
+    [
+      "label_clutch.py",
+      -1,
+      "ERROR: Command '['C:\\\\aura_train\\\\venv\\\\Scripts\\\\python.exe', 'E:\\\\desktop1\\\\ml\\\\AuraMachina\\\\reproduction\\\\label_clutch.py', '--help']' timed out after 5 seconds"
+    ],
+    [
+      "monitor_run.py",
+      0,
+      "results.csv not found for --help"
+    ],
+    [
+      "prepare_clutch2_dataset.py",
+      0,
+      "Positives copied: train=55, val=26\nTrain Negatives Sampling (selected / available type A):\n  air_filter: 40 / 71\n  battery: 7 / 7\n  carburetor: 40 / 71\n  drive_chain: 9 / 9\n  exhaust: 7 / 7\n  spark_pl"
+    ],
+    [
+      "prepare_clutch2_full.py",
+      0,
+      "yolo_clutch2_full created with 290 images and labels.\nWrote E:\\desktop1\\ml\\AuraMachina\\dataset\\yolo_clutch2_full\\data.yaml"
+    ],
+    [
+      "prepare_clutch_yolo.py",
+      0,
+      "Total kept images with labels: 81\nyolo_clutch_split created: train=55, val=26\nWrote E:\\desktop1\\ml\\AuraMachina\\dataset\\yolo_clutch_split\\data.yaml\nyolo_clutch_full created: train=81\nWrote E:\\desktop1\\"
+    ],
+    [
+      "prepare_full_dataset.py",
+      0,
+      "usage: prepare_full_dataset.py [-h] --winner-source {draft,clean}\n\noptions:\n  -h, --help            show this help message and exit\n  --winner-source {draft,clean}\n                        Source of tr"
+    ],
+    [
+      "prepare_roboflow_upload.py",
+      0,
+      "usage: prepare_roboflow_upload.py [-h] [--self-test]\n\noptions:\n  -h, --help   show this help message and exit\n  --self-test  Validate existing roboflow upload folder"
+    ],
+    [
+      "run_pipeline_eval.py",
+      1,
+      "Traceback (most recent call last):\n  File \"E:\\desktop1\\ml\\AuraMachina\\_archive\\2026-11-17\\scripts\\run_pipeline_eval.py\", line 13, in <module>\n    from aura_pipeline import DualModelDetector, draw_dete"
+    ],
+    [
+      "run_pipeline_eval_v2.py",
+      -1,
+      "ERROR: Command '['C:\\\\aura_train\\\\venv\\\\Scripts\\\\python.exe', 'E:\\\\desktop1\\\\ml\\\\AuraMachina\\\\reproduction\\\\run_pipeline_eval_v2.py', '--help']' timed out after 5 seconds"
+    ],
+    [
+      "stage_clutch.py",
+      -1,
+      "ERROR: Command '['C:\\\\aura_train\\\\venv\\\\Scripts\\\\python.exe', 'E:\\\\desktop1\\\\ml\\\\AuraMachina\\\\reproduction\\\\stage_clutch.py', '--help']' timed out after 5 seconds"
+    ],
+    [
+      "test_triage_playwright.py",
+      1,
+      "Error: E:\\desktop1\\ml\\AuraMachina\\_archive\\2026-11-17\\dataset\\review_pack\\test_triage.html does not exist!"
+    ],
+    [
+      "train_clutch_full.py",
+      -1,
+      "ERROR: Command '['C:\\\\aura_train\\\\venv\\\\Scripts\\\\python.exe', 'E:\\\\desktop1\\\\ml\\\\AuraMachina\\\\reproduction\\\\train_clutch_full.py', '--help']' timed out after 5 seconds"
+    ],
+    [
+      "train_clutch_v0.py",
+      -1,
+      "ERROR: Command '['C:\\\\aura_train\\\\venv\\\\Scripts\\\\python.exe', 'E:\\\\desktop1\\\\ml\\\\AuraMachina\\\\reproduction\\\\train_clutch_v0.py', '--help']' timed out after 5 seconds"
+    ],
+    [
+      "train_clutch_v2.py",
+      -1,
+      "ERROR: Command '['C:\\\\aura_train\\\\venv\\\\Scripts\\\\python.exe', 'E:\\\\desktop1\\\\ml\\\\AuraMachina\\\\reproduction\\\\train_clutch_v2.py', '--help']' timed out after 5 seconds"
+    ],
+    [
+      "train_clutch_v2_full.py",
+      -1,
+      "ERROR: Command '['C:\\\\aura_train\\\\venv\\\\Scripts\\\\python.exe', 'E:\\\\desktop1\\\\ml\\\\AuraMachina\\\\reproduction\\\\train_clutch_v2_full.py', '--help']' timed out after 5 seconds"
+    ]
+  ],
+  "rel_reports": [
+    [
+      "audit_yolo_draft.py",
+      "_archive/2026-11-17/scripts",
+      [
+        "L56: relative open: with open('dataset/manifest.csv', 'r') as f:"
+      ]
+    ],
+    [
+      "build_review_pack.py",
+      "_archive/2026-11-17/scripts",
+      [
+        "L11: __file__ ref: BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\"))"
+      ]
+    ],
+    [
+      "build_test_triage.py",
+      "_archive/2026-11-17/scripts",
+      [
+        "L11: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "clean_train_labels.py",
+      "reproduction",
+      [
+        "L10: __file__ ref: BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\"))"
+      ]
+    ],
+    [
+      "eval_and_export_run.py",
+      "_archive/2026-11-17/scripts",
+      []
+    ],
+    [
+      "finalize_phase3.py",
+      "reproduction",
+      [
+        "L17: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "label_clutch.py",
+      "reproduction",
+      [
+        "L50: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "monitor_run.py",
+      "_archive/2026-11-17/scripts",
+      []
+    ],
+    [
+      "prepare_clutch2_dataset.py",
+      "reproduction",
+      [
+        "L9: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "prepare_clutch2_full.py",
+      "reproduction",
+      [
+        "L6: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "prepare_clutch_yolo.py",
+      "reproduction",
+      [
+        "L6: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "prepare_full_dataset.py",
+      "reproduction",
+      [
+        "L16: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "prepare_roboflow_upload.py",
+      "reproduction",
+      [
+        "L10: __file__ ref: BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\"))"
+      ]
+    ],
+    [
+      "run_pipeline_eval.py",
+      "_archive/2026-11-17/scripts",
+      [
+        "L10: __file__ ref: repo_root = Path(__file__).resolve().parent.parent",
+        "L11: sys.path edit: sys.path.insert(0, str(repo_root / \"dataset\" / \"pipeline\"))"
+      ]
+    ],
+    [
+      "run_pipeline_eval_v2.py",
+      "reproduction",
+      [
+        "L9: __file__ ref: repo_root = Path(__file__).resolve().parent.parent",
+        "L10: sys.path edit: sys.path.insert(0, str(repo_root / \"dataset\" / \"pipeline\"))"
+      ]
+    ],
+    [
+      "stage_clutch.py",
+      "reproduction",
+      [
+        "L64: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "test_triage_playwright.py",
+      "_archive/2026-11-17/scripts",
+      [
+        "L15: __file__ ref: project_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "train_clutch_full.py",
+      "reproduction",
+      [
+        "L9: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "train_clutch_v0.py",
+      "reproduction",
+      []
+    ],
+    [
+      "train_clutch_v2.py",
+      "reproduction",
+      [
+        "L8: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+      ]
+    ],
+    [
+      "train_clutch_v2_full.py",
+      "reproduction",
+      [
+        "L9: __file__ ref: repo_root = Path(__file__).resolve().parent.parent"
+      ]
+    ]
+  ]
+}

@@ -59,7 +59,7 @@ Expected runtime assets:
 android_app/app/src/main/assets/models/yolov10n_int8.tflite
 android_app/app/src/main/assets/models/whisper_tiny_int8.tflite
 android_app/app/src/main/assets/models/minilm_l6_v2_int8.tflite
-android_app/app/src/main/assets/models/gemma_2b_int4.task
+android_app/app/src/main/assets/models/gemma_3_1b_int4.task
 android_app/app/src/main/assets/knowledge_base/knowledge_base.bin
 android_app/app/src/main/assets/model_manifest.json
 ```

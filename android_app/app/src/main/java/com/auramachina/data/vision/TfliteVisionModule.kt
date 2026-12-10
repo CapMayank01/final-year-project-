@@ -2,6 +2,7 @@ package com.auramachina.data.vision
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.util.Log
 import com.auramachina.data.config.ModelConfig
 import com.auramachina.domain.model.BoundingBox
 import com.auramachina.domain.model.Detection
@@ -22,6 +23,10 @@ class TfliteVisionModule @Inject constructor(
 ) : VisionModule {
     private var gpuDelegate: GpuDelegate? = null
     private var interpreter: Interpreter? = null
+    private var isModuleInitialized = false
+    private var labels: List<String> = emptyList()
+
+    override fun isInitialized(): Boolean = isModuleInitialized
 
     override suspend fun initialize(): Unit = withContext(Dispatchers.Default) {
         val options = Interpreter.Options().apply {
@@ -33,6 +38,14 @@ class TfliteVisionModule @Inject constructor(
             setNumThreads(4)
         }
         interpreter = Interpreter(loadAsset(config.yoloModelAsset), options)
+        labels = loadLabels(config.labelsAsset)
+        isModuleInitialized = true
+    }
+
+    private fun loadLabels(assetPath: String): List<String> {
+        context.assets.open(assetPath).bufferedReader().use { reader ->
+            return reader.readLines().map { it.trim() }.filter { it.isNotEmpty() }
+        }
     }
 
     override suspend fun detect(bitmap: Bitmap, timestampMs: Long): List<Detection> =
@@ -49,6 +62,7 @@ class TfliteVisionModule @Inject constructor(
         interpreter = null
         gpuDelegate?.close()
         gpuDelegate = null
+        isModuleInitialized = false
     }
 
     private fun preprocess(bitmap: Bitmap): ByteBuffer {
@@ -70,11 +84,22 @@ class TfliteVisionModule @Inject constructor(
     private fun postprocess(rows: Array<FloatArray>, imageWidth: Int, imageHeight: Int): List<Detection> {
         return rows.mapNotNull { row ->
             val confidence = row[4]
+            if (confidence < 0.35f) return@mapNotNull null
             val classIndex = row[5].toInt()
-            val label = MachineComponent.entries.getOrNull(classIndex)
-            if (confidence < 0.35f || label == null) return@mapNotNull null
+            val labelStr = labels.getOrNull(classIndex) ?: run {
+                Log.w("TfliteVisionModule", "Unknown class index: $classIndex")
+                "unknown_$classIndex"
+            }
+            val component = MachineComponent.entries.firstOrNull {
+                it.displayName.replace(" ", "").equals(labelStr.replace(" ", ""), ignoreCase = true) ||
+                it.name.equals(labelStr.replace("_", ""), ignoreCase = true)
+            }
+            if (component == null) {
+                Log.w("TfliteVisionModule", "Unmapped label: $labelStr")
+            }
             Detection(
-                label = label,
+                component = component,
+                label = labelStr,
                 confidence = confidence,
                 boundingBox = BoundingBox(
                     left = row[0] * imageWidth,

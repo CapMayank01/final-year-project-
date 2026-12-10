@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Machina - Test Split Triage</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #121212;
+    color: #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  header {
+    background: #1f1f1f;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+  }
+  .title-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  h1 { font-size: 1.1rem; color: #fff; }
+  .counter {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #4da6ff;
+    background: #162436;
+    padding: 3px 10px;
+    border-radius: 4px;
+    border: 1px solid #23456e;
+  }
+  .filename {
+    font-size: 0.95rem;
+    font-family: monospace;
+    color: #aaa;
+  }
+  .meta-tag {
+    font-size: 0.8rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #2a2a2a;
+    color: #bbb;
+  }
+  .actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  button {
+    background: #2d2d2d;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+  button:hover { background: #3d3d3d; border-color: #666; }
+  button:active { transform: scale(0.98); }
+  .btn-k { background: #1b4d24; border-color: #2e7d32; color: #a5d6a7; }
+  .btn-k:hover { background: #23632e; }
+  .btn-f { background: #5c1d1d; border-color: #c62828; color: #ef9a9a; }
+  .btn-f:hover { background: #752525; }
+  .btn-u { background: #574610; border-color: #f57f17; color: #fff59d; }
+  .btn-u:hover { background: #6e5814; }
+  .btn-export { background: #1565c0; border-color: #1976d2; }
+  .btn-export:hover { background: #1976d2; }
+  
+  .badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+  }
+  .badge-none { background: #333; color: #888; }
+  .badge-ok { background: #2e7d32; color: #fff; }
+  .badge-fix { background: #c62828; color: #fff; }
+  .badge-unsure { background: #f57f17; color: #fff; }
+
+  main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+  }
+  .canvas-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: #0a0a0a;
+    position: relative;
+    overflow: auto;
+  }
+  canvas {
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+    border-radius: 4px;
+    object-fit: contain;
+  }
+
+  footer {
+    background: #1a1a1a;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #333;
+    gap: 20px;
+  }
+  .note-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 700px;
+  }
+  .note-section label { font-size: 0.85rem; color: #888; }
+  .note-input {
+    flex: 1;
+    background: #242424;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+  .note-input:focus { outline: none; border-color: #4da6ff; }
+
+  .keys-legend {
+    font-size: 0.8rem;
+    color: #777;
+    display: flex;
+    gap: 12px;
+  }
+  .keys-legend kbd {
+    background: #292929;
+    border: 1px solid #444;
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: #ddd;
+    font-family: monospace;
+  }
+
+  /* FIX LIST DRAWER */
+  #fix-drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 380px;
+    height: 100%;
+    background: #181818;
+    border-left: 1px solid #333;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+    display: none;
+    flex-direction: column;
+    z-index: 100;
+  }
+  .drawer-header {
+    padding: 12px 15px;
+    background: #202020;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .drawer-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+  }
+  .fix-item {
+    padding: 8px 10px;
+    border-radius: 4px;
+    background: #222;
+    border: 1px solid #333;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .fix-item:hover { background: #2c2c2c; border-color: #555; }
+  .fix-item-name { font-family: monospace; font-size: 0.85rem; color: #ef9a9a; }
+  .fix-item-note { font-size: 0.8rem; color: #aaa; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-group">
+    <h1>Test Split Triage</h1>
+    <div id="counter" class="counter">1/78</div>
+    <div id="filename" class="filename">loading...</div>
+    <div id="meta-tier" class="meta-tag">tier</div>
+    <div id="current-verdict" class="badge badge-none">UNREVIEWED</div>
+  </div>
+  <div class="actions">
+    <button class="btn-k" onclick="setVerdict('OK')">OK (K)</button>
+    <button class="btn-f" onclick="setVerdict('FIX')">FIX (F)</button>
+    <button class="btn-u" onclick="setVerdict('unsure')">Unsure (U)</button>
+    <button onclick="prevImage()">&larr; Prev</button>
+    <button onclick="nextImage()">Next &rarr;</button>
+    <button id="toggle-fix-btn" onclick="toggleFixList()">Show FIX list</button>
+    <button id="export-btn" class="btn-export" onclick="exportCSV()">Export CSV</button>
+  </div>
+</header>
+
+<main>
+  <div class="canvas-container">
+    <canvas id="viewport"></canvas>
+  </div>
+  <div id="fix-drawer">
+    <div class="drawer-header">
+      <h3 style="font-size: 0.95rem; color: #ef9a9a;">FIX List (<span id="fix-count">0</span>)</h3>
+      <button onclick="toggleFixList()" style="padding: 2px 8px;">&times;</button>
+    </div>
+    <div id="fix-content" class="drawer-content"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="note-section">
+    <label for="note-input">Note:</label>
+    <input type="text" id="note-input" class="note-input" placeholder="Type a note (press Enter to save)..." oninput="saveCurrentNote(this.value)">
+  </div>
+  <div class="keys-legend">
+    <span><kbd>&larr;</kbd> Prev</span>
+    <span><kbd>&rarr;</kbd> Next</span>
+    <span><kbd>K</kbd> OK</span>
+    <span><kbd>F</kbd> FIX</span>
+    <span><kbd>U</kbd> Unsure</span>
+  </div>
+</footer>
+
+<script>
+const items = [
+  {
+    "image": "air_filter_p1_A_096.jpg",
+    "relPath": "images/air_filter_p1_A_096.jpg",
+    "tier": "manual_check",
+    "disagreement": "10",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.6955,
+        "cy": 0.507,
+        "w": 0.481,
+        "h": 0.608
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.232,
+        "cy": 0.841,
+        "w": 0.368,
+        "h": 0.202
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_A_065.jpg",
+    "relPath": "images/air_filter_p1_A_065.jpg",
+    "tier": "manual_check",
+    "disagreement": "8",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.808594,
+        "cy": 0.668359,
+        "w": 0.276562,
+        "h": 0.205469
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.495312,
+        "cy": 0.339844,
+        "w": 0.301563,
+        "h": 0.26875
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.492578,
+        "cy": 0.66875,
+        "w": 0.261719,
+        "h": 0.20625
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.177734,
+        "cy": 0.667969,
+        "w": 0.261719,
+        "h": 0.207813
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.805859,
+        "cy": 0.425391,
+        "w": 0.272656,
+        "h": 0.202344
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.178906,
+        "cy": 0.43125,
+        "w": 0.265625,
+        "h": 0.19375
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_A_016.jpg",
+    "relPath": "images/air_filter_p1_A_016.jpg",
+    "tier": "manual_check",
+    "disagreement": "6",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.535937,
+        "cy": 0.639375,
+        "w": 0.289375,
+        "h": 0.34625
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.225625,
+        "cy": 0.664687,
+        "w": 0.2925,
+        "h": 0.351875
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.83,
+        "cy": 0.629062,
+        "w": 0.28625,
+        "h": 0.341875
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.453125,
+        "cy": 0.393437,
+        "w": 0.25,
+        "h": 0.311875
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.740625,
+        "cy": 0.38,
+        "w": 0.24875,
+        "h": 0.3025
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.17125,
+        "cy": 0.418438,
+        "w": 0.255,
+        "h": 0.294375
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_013.jpg",
+    "relPath": "images/spark_plug_p1_A_013.jpg",
+    "tier": "manual_check",
+    "disagreement": "6",
+    "classes": "spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.728125,
+        "cy": 0.385625,
+        "w": 0.44625,
+        "h": 0.20625
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.724375,
+        "cy": 0.6575,
+        "w": 0.44125,
+        "h": 0.1925
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.263125,
+        "cy": 0.385625,
+        "w": 0.44625,
+        "h": 0.20625
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.733125,
+        "cy": 0.11875,
+        "w": 0.43625,
+        "h": 0.2025
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.263125,
+        "cy": 0.11625,
+        "w": 0.44625,
+        "h": 0.205
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.260625,
+        "cy": 0.6575,
+        "w": 0.44125,
+        "h": 0.1925
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.725,
+        "cy": 0.87375,
+        "w": 0.4425,
+        "h": 0.1925
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.26625,
+        "cy": 0.85875,
+        "w": 0.43,
+        "h": 0.1875
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_037.jpg",
+    "relPath": "images/spark_plug_p1_A_037.jpg",
+    "tier": "manual_check",
+    "disagreement": "5",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.216406,
+        "cy": 0.39349,
+        "w": 0.329688,
+        "h": 0.176563
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.258594,
+        "cy": 0.668229,
+        "w": 0.316146,
+        "h": 0.229167
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.704948,
+        "cy": 0.554688,
+        "w": 0.511979,
+        "h": 0.504167
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_A_006.jpg",
+    "relPath": "images/air_filter_p1_A_006.jpg",
+    "tier": "manual_check",
+    "disagreement": "3",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.560939,
+        "cy": 0.343656,
+        "w": 0.74026,
+        "h": 0.537463
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.503497,
+        "cy": 0.717283,
+        "w": 0.721279,
+        "h": 0.535465
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_006.jpg",
+    "relPath": "images/carburetor_p1_A_006.jpg",
+    "tier": "manual_check",
+    "disagreement": "3",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.819063,
+        "cy": 0.176318,
+        "w": 0.276875,
+        "h": 0.307692
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.154062,
+        "cy": 0.165514,
+        "w": 0.248125,
+        "h": 0.232498
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.84,
+        "cy": 0.644339,
+        "w": 0.2,
+        "h": 0.464131
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.457813,
+        "cy": 0.166811,
+        "w": 0.240625,
+        "h": 0.269663
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.185,
+        "cy": 0.695765,
+        "w": 0.3325,
+        "h": 0.292135
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.513437,
+        "cy": 0.671132,
+        "w": 0.303125,
+        "h": 0.346586
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_A_031.jpg",
+    "relPath": "images/air_filter_p1_A_031.jpg",
+    "tier": "manual_check",
+    "disagreement": "2",
+    "classes": "air_filter;carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.498047,
+        "cy": 0.499306,
+        "w": 0.992969,
+        "h": 0.993056
+      },
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.516797,
+        "cy": 0.768056,
+        "w": 0.432031,
+        "h": 0.455556
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.946875,
+        "cy": 0.173611,
+        "w": 0.085938,
+        "h": 0.147222
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_003.jpg",
+    "relPath": "images/carburetor_p1_A_003.jpg",
+    "tier": "manual_check",
+    "disagreement": "2",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.306667,
+        "cy": 0.639375,
+        "w": 0.308,
+        "h": 0.30125
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.647667,
+        "cy": 0.662813,
+        "w": 0.339333,
+        "h": 0.248125
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.673667,
+        "cy": 0.225938,
+        "w": 0.302,
+        "h": 0.306875
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.275,
+        "cy": 0.21375,
+        "w": 0.254,
+        "h": 0.31
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_055.jpg",
+    "relPath": "images/carburetor_p1_A_055.jpg",
+    "tier": "manual_check",
+    "disagreement": "2",
+    "classes": "spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.263021,
+        "cy": 0.59349,
+        "w": 0.434375,
+        "h": 0.609896
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.734375,
+        "cy": 0.567187,
+        "w": 0.40625,
+        "h": 0.659375
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_072.jpg",
+    "relPath": "images/spark_plug_p1_A_072.jpg",
+    "tier": "manual_check",
+    "disagreement": "2",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.492937,
+        "cy": 0.742767,
+        "w": 0.700372,
+        "h": 0.501887
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.492565,
+        "cy": 0.353459,
+        "w": 0.718959,
+        "h": 0.530818
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_088.jpg",
+    "relPath": "images/spark_plug_p1_A_088.jpg",
+    "tier": "manual_check",
+    "disagreement": "2",
+    "classes": "air_filter;carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.5715,
+        "cy": 0.4525,
+        "w": 0.157,
+        "h": 0.517
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.3485,
+        "cy": 0.486,
+        "w": 0.135,
+        "h": 0.412
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.5725,
+        "cy": 0.3825,
+        "w": 0.081,
+        "h": 0.299
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_094.jpg",
+    "relPath": "images/spark_plug_p1_A_094.jpg",
+    "tier": "manual_check",
+    "disagreement": "2",
+    "classes": "air_filter;carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.51748,
+        "cy": 0.400813,
+        "w": 0.768293,
+        "h": 0.243902
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.517073,
+        "cy": 0.596341,
+        "w": 0.75935,
+        "h": 0.217073
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_043.jpg",
+    "relPath": "images/spark_plug_p1_A_043.jpg",
+    "tier": "manual_check",
+    "disagreement": "1",
+    "classes": "air_filter;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.6875,
+        "cy": 0.476334,
+        "w": 0.229,
+        "h": 0.721047
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.275,
+        "cy": 0.50856,
+        "w": 0.144,
+        "h": 0.578046
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_B_017.jpg",
+    "relPath": "images/spark_plug_p1_B_017.jpg",
+    "tier": "manual_review",
+    "disagreement": "6",
+    "classes": "air_filter;carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.216667,
+        "cy": 0.183594,
+        "w": 0.41875,
+        "h": 0.352604
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.829427,
+        "cy": 0.350781,
+        "w": 0.264062,
+        "h": 0.374479
+      },
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.221875,
+        "cy": 0.560677,
+        "w": 0.376042,
+        "h": 0.331771
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.552865,
+        "cy": 0.502083,
+        "w": 0.109896,
+        "h": 0.383333
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.80599,
+        "cy": 0.649219,
+        "w": 0.328646,
+        "h": 0.151562
+      },
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.829167,
+        "cy": 0.098437,
+        "w": 0.211458,
+        "h": 0.073958
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.457031,
+        "cy": 0.857552,
+        "w": 0.271354,
+        "h": 0.263021
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.503385,
+        "cy": 0.151823,
+        "w": 0.144271,
+        "h": 0.117188
+      }
+    ]
+  },
+  {
+    "image": "battery_p2_B_029.jpg",
+    "relPath": "images/battery_p2_B_029.jpg",
+    "tier": "manual_review",
+    "disagreement": "5",
+    "classes": "air_filter;battery;exhaust",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 5,
+        "clsName": "battery",
+        "cx": 0.768156,
+        "cy": 0.664062,
+        "w": 0.363128,
+        "h": 0.215625
+      },
+      {
+        "clsId": 3,
+        "clsName": "exhaust",
+        "cx": 0.293296,
+        "cy": 0.798438,
+        "w": 0.50838,
+        "h": 0.309375
+      },
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.108939,
+        "cy": 0.08125,
+        "w": 0.217877,
+        "h": 0.1375
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_B_057.jpg",
+    "relPath": "images/carburetor_p1_B_057.jpg",
+    "tier": "manual_review",
+    "disagreement": "5",
+    "classes": "air_filter",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.596484,
+        "cy": 0.49375,
+        "w": 0.444531,
+        "h": 0.631944
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_B_037.jpg",
+    "relPath": "images/spark_plug_p1_B_037.jpg",
+    "tier": "manual_review",
+    "disagreement": "5",
+    "classes": "air_filter;carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.499306,
+        "cy": 0.497656,
+        "w": 0.990278,
+        "h": 0.992188
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.510417,
+        "cy": 0.478516,
+        "w": 0.193056,
+        "h": 0.186719
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.288194,
+        "cy": 0.512891,
+        "w": 0.418056,
+        "h": 0.260156
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.173611,
+        "cy": 0.434766,
+        "w": 0.191667,
+        "h": 0.102344
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_028.jpg",
+    "relPath": "images/air_filter_p1_B_028.jpg",
+    "tier": "manual_review",
+    "disagreement": "4",
+    "classes": "air_filter;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.631019,
+        "cy": 0.423958,
+        "w": 0.728704,
+        "h": 0.492708
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.814352,
+        "cy": 0.753646,
+        "w": 0.182407,
+        "h": 0.103125
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_092.jpg",
+    "relPath": "images/air_filter_p1_B_092.jpg",
+    "tier": "manual_review",
+    "disagreement": "4",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.42233,
+        "cy": 0.592018,
+        "w": 0.843042,
+        "h": 0.807095
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.580906,
+        "cy": 0.218404,
+        "w": 0.053398,
+        "h": 0.073171
+      }
+    ]
+  },
+  {
+    "image": "battery_p2_B_014.jpg",
+    "relPath": "images/battery_p2_B_014.jpg",
+    "tier": "manual_review",
+    "disagreement": "4",
+    "classes": "air_filter;battery;carburetor",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.628125,
+        "cy": 0.497268,
+        "w": 0.28125,
+        "h": 0.327869
+      },
+      {
+        "clsId": 5,
+        "clsName": "battery",
+        "cx": 0.135937,
+        "cy": 0.650273,
+        "w": 0.271875,
+        "h": 0.688525
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.496875,
+        "cy": 0.497268,
+        "w": 0.99375,
+        "h": 0.994536
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_B_035.jpg",
+    "relPath": "images/carburetor_p1_B_035.jpg",
+    "tier": "manual_review",
+    "disagreement": "4",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.655762,
+        "cy": 0.61377,
+        "w": 0.334961,
+        "h": 0.506836
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.438965,
+        "cy": 0.472168,
+        "w": 0.772461,
+        "h": 0.790039
+      }
+    ]
+  },
+  {
+    "image": "drive_chain_p2_B_002.jpg",
+    "relPath": "images/drive_chain_p2_B_002.jpg",
+    "tier": "manual_review",
+    "disagreement": "4",
+    "classes": "carburetor;drive_chain;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.484071,
+        "cy": 0.498031,
+        "w": 0.965035,
+        "h": 0.993438
+      },
+      {
+        "clsId": 4,
+        "clsName": "drive_chain",
+        "cx": 0.362859,
+        "cy": 0.763123,
+        "w": 0.724165,
+        "h": 0.465879
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.104118,
+        "cy": 0.291339,
+        "w": 0.206682,
+        "h": 0.299213
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_063.jpg",
+    "relPath": "images/air_filter_p1_B_063.jpg",
+    "tier": "manual_review",
+    "disagreement": "3",
+    "classes": "air_filter;carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.519271,
+        "cy": 0.499306,
+        "w": 0.955208,
+        "h": 0.995833
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.641406,
+        "cy": 0.922569,
+        "w": 0.136979,
+        "h": 0.150694
+      },
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.598958,
+        "cy": 0.720833,
+        "w": 0.203125,
+        "h": 0.243056
+      }
+    ]
+  },
+  {
+    "image": "battery_p2_B_002.jpg",
+    "relPath": "images/battery_p2_B_002.jpg",
+    "tier": "manual_review",
+    "disagreement": "3",
+    "classes": "air_filter;carburetor;exhaust",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.497207,
+        "cy": 0.192188,
+        "w": 0.994413,
+        "h": 0.384375
+      },
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.259777,
+        "cy": 0.5375,
+        "w": 0.519553,
+        "h": 0.26875
+      },
+      {
+        "clsId": 3,
+        "clsName": "exhaust",
+        "cx": 0.815642,
+        "cy": 0.595313,
+        "w": 0.223464,
+        "h": 0.103125
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_B_060.jpg",
+    "relPath": "images/carburetor_p1_B_060.jpg",
+    "tier": "manual_review",
+    "disagreement": "3",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.514583,
+        "cy": 0.503472,
+        "w": 0.960417,
+        "h": 0.986111
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.382031,
+        "cy": 0.261458,
+        "w": 0.346354,
+        "h": 0.359028
+      }
+    ]
+  },
+  {
+    "image": "drive_chain_p2_B_012.jpg",
+    "relPath": "images/drive_chain_p2_B_012.jpg",
+    "tier": "manual_review",
+    "disagreement": "3",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.495303,
+        "cy": 0.560465,
+        "w": 0.949896,
+        "h": 0.871628
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.520094,
+        "cy": 0.537209,
+        "w": 0.291754,
+        "h": 0.506977
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_B_072.jpg",
+    "relPath": "images/spark_plug_p1_B_072.jpg",
+    "tier": "manual_review",
+    "disagreement": "3",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.499219,
+        "cy": 0.578472,
+        "w": 0.696875,
+        "h": 0.795833
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_011.jpg",
+    "relPath": "images/air_filter_p1_B_011.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.499063,
+        "cy": 0.464996,
+        "w": 0.991875,
+        "h": 0.917891
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.15,
+        "cy": 0.73898,
+        "w": 0.12125,
+        "h": 0.162489
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_037.jpg",
+    "relPath": "images/air_filter_p1_B_037.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "air_filter;carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.760547,
+        "cy": 0.520833,
+        "w": 0.467969,
+        "h": 0.833333
+      },
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.234766,
+        "cy": 0.509028,
+        "w": 0.447656,
+        "h": 0.843056
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.499219,
+        "cy": 0.496528,
+        "w": 0.989062,
+        "h": 0.979167
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.607812,
+        "cy": 0.150694,
+        "w": 0.05625,
+        "h": 0.095833
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_060.jpg",
+    "relPath": "images/air_filter_p1_B_060.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.629439,
+        "cy": 0.497821,
+        "w": 0.67757,
+        "h": 0.958606
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_077.jpg",
+    "relPath": "images/air_filter_p1_B_077.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.498958,
+        "cy": 0.499306,
+        "w": 0.995833,
+        "h": 0.995833
+      }
+    ]
+  },
+  {
+    "image": "battery_p2_B_007.jpg",
+    "relPath": "images/battery_p2_B_007.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "battery",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 5,
+        "clsName": "battery",
+        "cx": 0.572626,
+        "cy": 0.165625,
+        "w": 0.441341,
+        "h": 0.31875
+      }
+    ]
+  },
+  {
+    "image": "battery_p2_B_011.jpg",
+    "relPath": "images/battery_p2_B_011.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "air_filter;carburetor;exhaust;spark_plug",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.498437,
+        "cy": 0.497283,
+        "w": 0.990625,
+        "h": 0.994565
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.315625,
+        "cy": 0.100543,
+        "w": 0.06875,
+        "h": 0.11413
+      },
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.570312,
+        "cy": 0.304348,
+        "w": 0.278125,
+        "h": 0.271739
+      },
+      {
+        "clsId": 3,
+        "clsName": "exhaust",
+        "cx": 0.3,
+        "cy": 0.649457,
+        "w": 0.25,
+        "h": 0.690217
+      }
+    ]
+  },
+  {
+    "image": "battery_p2_B_045.jpg",
+    "relPath": "images/battery_p2_B_045.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "air_filter;carburetor;spark_plug",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.6,
+        "cy": 0.266667,
+        "w": 0.28125,
+        "h": 0.533333
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.496875,
+        "cy": 0.497222,
+        "w": 0.99375,
+        "h": 0.994444
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.353125,
+        "cy": 0.611111,
+        "w": 0.08125,
+        "h": 0.244444
+      }
+    ]
+  },
+  {
+    "image": "drive_chain_p2_B_008.jpg",
+    "relPath": "images/drive_chain_p2_B_008.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "carburetor;drive_chain;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.499735,
+        "cy": 0.498108,
+        "w": 0.993103,
+        "h": 0.994324
+      },
+      {
+        "clsId": 4,
+        "clsName": "drive_chain",
+        "cx": 0.516976,
+        "cy": 0.352886,
+        "w": 0.580902,
+        "h": 0.705771
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.327321,
+        "cy": 0.300851,
+        "w": 0.190981,
+        "h": 0.242195
+      }
+    ]
+  },
+  {
+    "image": "exhaust_p2_B_002.jpg",
+    "relPath": "images/exhaust_p2_B_002.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "battery;carburetor;exhaust",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.497207,
+        "cy": 0.359375,
+        "w": 0.994413,
+        "h": 0.71875
+      },
+      {
+        "clsId": 5,
+        "clsName": "battery",
+        "cx": 0.77095,
+        "cy": 0.8625,
+        "w": 0.446927,
+        "h": 0.1875
+      },
+      {
+        "clsId": 3,
+        "clsName": "exhaust",
+        "cx": 0.544693,
+        "cy": 0.526563,
+        "w": 0.519553,
+        "h": 0.290625
+      }
+    ]
+  },
+  {
+    "image": "exhaust_p2_B_011.jpg",
+    "relPath": "images/exhaust_p2_B_011.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "battery;carburetor;exhaust",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.497207,
+        "cy": 0.41875,
+        "w": 0.994413,
+        "h": 0.8375
+      },
+      {
+        "clsId": 5,
+        "clsName": "battery",
+        "cx": 0.189944,
+        "cy": 0.30625,
+        "w": 0.379888,
+        "h": 0.1125
+      },
+      {
+        "clsId": 3,
+        "clsName": "exhaust",
+        "cx": 0.51676,
+        "cy": 0.659375,
+        "w": 0.664804,
+        "h": 0.35625
+      }
+    ]
+  },
+  {
+    "image": "exhaust_p2_B_014.jpg",
+    "relPath": "images/exhaust_p2_B_014.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "battery;carburetor;spark_plug",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.497207,
+        "cy": 0.359375,
+        "w": 0.994413,
+        "h": 0.71875
+      },
+      {
+        "clsId": 5,
+        "clsName": "battery",
+        "cx": 0.555866,
+        "cy": 0.478125,
+        "w": 0.776536,
+        "h": 0.30625
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.27095,
+        "cy": 0.554688,
+        "w": 0.206704,
+        "h": 0.146875
+      }
+    ]
+  },
+  {
+    "image": "exhaust_p2_B_029.jpg",
+    "relPath": "images/exhaust_p2_B_029.jpg",
+    "tier": "manual_review",
+    "disagreement": "2",
+    "classes": "air_filter;carburetor;exhaust",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.5,
+        "cy": 0.497207,
+        "w": 1.0,
+        "h": 0.994413
+      },
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.573438,
+        "cy": 0.092179,
+        "w": 0.065625,
+        "h": 0.139665
+      },
+      {
+        "clsId": 3,
+        "clsName": "exhaust",
+        "cx": 0.49375,
+        "cy": 0.488827,
+        "w": 0.60625,
+        "h": 0.47486
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_022.jpg",
+    "relPath": "images/air_filter_p1_B_022.jpg",
+    "tier": "manual_review",
+    "disagreement": "1",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.498437,
+        "cy": 0.498434,
+        "w": 0.992708,
+        "h": 0.993735
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.416146,
+        "cy": 0.433438,
+        "w": 0.528125,
+        "h": 0.342208
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_046.jpg",
+    "relPath": "images/air_filter_p1_B_046.jpg",
+    "tier": "manual_review",
+    "disagreement": "1",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.446,
+        "cy": 0.484,
+        "w": 0.892,
+        "h": 0.93
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_072.jpg",
+    "relPath": "images/air_filter_p1_B_072.jpg",
+    "tier": "manual_review",
+    "disagreement": "1",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.499375,
+        "cy": 0.499167,
+        "w": 0.9975,
+        "h": 0.995
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_B_024.jpg",
+    "relPath": "images/carburetor_p1_B_024.jpg",
+    "tier": "manual_review",
+    "disagreement": "1",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.426333,
+        "cy": 0.422588,
+        "w": 0.399333,
+        "h": 0.712042
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_B_066.jpg",
+    "relPath": "images/carburetor_p1_B_066.jpg",
+    "tier": "manual_review",
+    "disagreement": "1",
+    "classes": "air_filter;carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.499479,
+        "cy": 0.498387,
+        "w": 0.992708,
+        "h": 0.993548
+      },
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.779167,
+        "cy": 0.4875,
+        "w": 0.4375,
+        "h": 0.971774
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_B_072.jpg",
+    "relPath": "images/carburetor_p1_B_072.jpg",
+    "tier": "manual_review",
+    "disagreement": "1",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.49401,
+        "cy": 0.304478,
+        "w": 0.985938,
+        "h": 0.608955
+      }
+    ]
+  },
+  {
+    "image": "drive_chain_p2_B_015.jpg",
+    "relPath": "images/drive_chain_p2_B_015.jpg",
+    "tier": "manual_review",
+    "disagreement": "1",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.486871,
+        "cy": 0.498557,
+        "w": 0.969365,
+        "h": 0.994228
+      }
+    ]
+  },
+  {
+    "image": "drive_chain_p2_B_036.jpg",
+    "relPath": "images/drive_chain_p2_B_036.jpg",
+    "tier": "manual_review",
+    "disagreement": "1",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.498496,
+        "cy": 0.497948,
+        "w": 0.992481,
+        "h": 0.99316
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.676316,
+        "cy": 0.144323,
+        "w": 0.164662,
+        "h": 0.288646
+      }
+    ]
+  },
+  {
+    "image": "drive_chain_p2_B_045.jpg",
+    "relPath": "images/drive_chain_p2_B_045.jpg",
+    "tier": "manual_review",
+    "disagreement": "1",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.499271,
+        "cy": 0.496741,
+        "w": 0.994169,
+        "h": 0.990874
+      }
+    ]
+  },
+  {
+    "image": "exhaust_p2_B_007.jpg",
+    "relPath": "images/exhaust_p2_B_007.jpg",
+    "tier": "manual_review",
+    "disagreement": "1",
+    "classes": "drive_chain",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 4,
+        "clsName": "drive_chain",
+        "cx": 0.522346,
+        "cy": 0.540625,
+        "w": 0.944134,
+        "h": 0.9
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_017.jpg",
+    "relPath": "images/air_filter_p1_B_017.jpg",
+    "tier": "manual_review",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.5,
+        "cy": 0.455,
+        "w": 0.821667,
+        "h": 0.605556
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_B_088.jpg",
+    "relPath": "images/air_filter_p1_B_088.jpg",
+    "tier": "manual_review",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.500938,
+        "cy": 0.6725,
+        "w": 0.916875,
+        "h": 0.405
+      },
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.771563,
+        "cy": 0.207187,
+        "w": 0.451875,
+        "h": 0.414375
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_B_071.jpg",
+    "relPath": "images/carburetor_p1_B_071.jpg",
+    "tier": "manual_review",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.468571,
+        "cy": 0.511429,
+        "w": 0.697143,
+        "h": 0.782857
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_B_073.jpg",
+    "relPath": "images/carburetor_p1_B_073.jpg",
+    "tier": "manual_review",
+    "disagreement": "0",
+    "classes": "carburetor;spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.499375,
+        "cy": 0.461971,
+        "w": 0.99375,
+        "h": 0.922213
+      },
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.46875,
+        "cy": 0.367761,
+        "w": 0.47,
+        "h": 0.732066
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_B_086.jpg",
+    "relPath": "images/carburetor_p1_B_086.jpg",
+    "tier": "manual_review",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.498437,
+        "cy": 0.499375,
+        "w": 0.596875,
+        "h": 0.95125
+      }
+    ]
+  },
+  {
+    "image": "exhaust_p2_B_045.jpg",
+    "relPath": "images/exhaust_p2_B_045.jpg",
+    "tier": "manual_review",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "True",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.284615,
+        "cy": 0.469112,
+        "w": 0.569231,
+        "h": 0.938224
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_B_059.jpg",
+    "relPath": "images/spark_plug_p1_B_059.jpg",
+    "tier": "manual_review",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.499479,
+        "cy": 0.48125,
+        "w": 0.994792,
+        "h": 0.851389
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_B_068.jpg",
+    "relPath": "images/spark_plug_p1_B_068.jpg",
+    "tier": "manual_review",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.499219,
+        "cy": 0.497917,
+        "w": 0.99375,
+        "h": 0.993056
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_B_089.jpg",
+    "relPath": "images/spark_plug_p1_B_089.jpg",
+    "tier": "manual_review",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.485417,
+        "cy": 0.52375,
+        "w": 0.555833,
+        "h": 0.950833
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_006.jpg",
+    "relPath": "images/spark_plug_p1_A_006.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "3",
+    "classes": "spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.486111,
+        "cy": 0.526355,
+        "w": 0.775,
+        "h": 0.465361
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_014.jpg",
+    "relPath": "images/spark_plug_p1_A_014.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "3",
+    "classes": "spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.199286,
+        "cy": 0.175714,
+        "w": 0.232857,
+        "h": 0.234286
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_A_062.jpg",
+    "relPath": "images/air_filter_p1_A_062.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "2",
+    "classes": "air_filter",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.499231,
+        "cy": 0.453975,
+        "w": 0.993846,
+        "h": 0.90795
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_015.jpg",
+    "relPath": "images/carburetor_p1_A_015.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "2",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.289925,
+        "cy": 0.534953,
+        "w": 0.383708,
+        "h": 0.536232
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_038.jpg",
+    "relPath": "images/carburetor_p1_A_038.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "2",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.579861,
+        "cy": 0.601562,
+        "w": 0.834722,
+        "h": 0.515625
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_046.jpg",
+    "relPath": "images/carburetor_p1_A_046.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "2",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.185938,
+        "cy": 0.631944,
+        "w": 0.36875,
+        "h": 0.725
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_003.jpg",
+    "relPath": "images/spark_plug_p1_A_003.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "2",
+    "classes": "spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.498125,
+        "cy": 0.49875,
+        "w": 0.99375,
+        "h": 0.9975
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_004.jpg",
+    "relPath": "images/spark_plug_p1_A_004.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "2",
+    "classes": "spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.36375,
+        "cy": 0.772188,
+        "w": 0.71125,
+        "h": 0.450625
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_076.jpg",
+    "relPath": "images/spark_plug_p1_A_076.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "2",
+    "classes": "spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.498437,
+        "cy": 0.498958,
+        "w": 0.992708,
+        "h": 0.995139
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_A_067.jpg",
+    "relPath": "images/air_filter_p1_A_067.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "1",
+    "classes": "air_filter",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.2885,
+        "cy": 0.4975,
+        "w": 0.491,
+        "h": 0.305
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_017.jpg",
+    "relPath": "images/carburetor_p1_A_017.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "1",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.461154,
+        "cy": 0.467573,
+        "w": 0.880769,
+        "h": 0.876569
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_072.jpg",
+    "relPath": "images/carburetor_p1_A_072.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "1",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.529446,
+        "cy": 0.444245,
+        "w": 0.583141,
+        "h": 0.731655
+      }
+    ]
+  },
+  {
+    "image": "air_filter_p1_A_048.jpg",
+    "relPath": "images/air_filter_p1_A_048.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "0",
+    "classes": "air_filter",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 2,
+        "clsName": "air_filter",
+        "cx": 0.493557,
+        "cy": 0.508351,
+        "w": 0.804124,
+        "h": 0.906054
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_013.jpg",
+    "relPath": "images/carburetor_p1_A_013.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.5,
+        "cy": 0.501257,
+        "w": 0.74375,
+        "h": 0.870075
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_044.jpg",
+    "relPath": "images/carburetor_p1_A_044.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.481707,
+        "cy": 0.486486,
+        "w": 0.943459,
+        "h": 0.954955
+      }
+    ]
+  },
+  {
+    "image": "carburetor_p1_A_081.jpg",
+    "relPath": "images/carburetor_p1_A_081.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "0",
+    "classes": "carburetor",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 1,
+        "clsName": "carburetor",
+        "cx": 0.5775,
+        "cy": 0.4855,
+        "w": 0.569,
+        "h": 0.869
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_031.jpg",
+    "relPath": "images/spark_plug_p1_A_031.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "0",
+    "classes": "spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.499306,
+        "cy": 0.5,
+        "w": 0.998611,
+        "h": 0.533058
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_045.jpg",
+    "relPath": "images/spark_plug_p1_A_045.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "0",
+    "classes": "spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.503464,
+        "cy": 0.465827,
+        "w": 0.381062,
+        "h": 0.82518
+      }
+    ]
+  },
+  {
+    "image": "spark_plug_p1_A_067.jpg",
+    "relPath": "images/spark_plug_p1_A_067.jpg",
+    "tier": "auto_cleaned",
+    "disagreement": "0",
+    "classes": "spark_plug",
+    "low_res": "False",
+    "boxes": [
+      {
+        "clsId": 0,
+        "clsName": "spark_plug",
+        "cx": 0.467901,
+        "cy": 0.3795,
+        "w": 0.197531,
+        "h": 0.619
+      }
+    ]
+  }
+];
+let currentIndex = 0;
+const STORAGE_KEY = 'aura_machina_test_triage_v1';
+let triageData = {};
+
+// Load from localStorage
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    triageData = JSON.parse(raw);
+  }
+} catch (e) {
+  console.warn('Could not access localStorage', e);
+}
+
+const canvas = document.getElementById('viewport');
+const ctx = canvas.getContext('2d');
+const counterEl = document.getElementById('counter');
+const filenameEl = document.getElementById('filename');
+const metaTierEl = document.getElementById('meta-tier');
+const verdictEl = document.getElementById('current-verdict');
+const noteInput = document.getElementById('note-input');
+const fixDrawer = document.getElementById('fix-drawer');
+const fixCountEl = document.getElementById('fix-count');
+const fixContentEl = document.getElementById('fix-content');
+
+let currentImage = new Image();
+
+function renderImage() {
+  if (!items.length) return;
+  const item = items[currentIndex];
+  counterEl.textContent = `${currentIndex + 1}/${items.length}`;
+  filenameEl.textContent = item.image;
+  metaTierEl.textContent = `${item.tier} (disagree: ${item.disagreement})`;
+
+  // Verdict state
+  const saved = triageData[item.image] || { verdict: null, note: '' };
+  updateVerdictBadge(saved.verdict);
+  noteInput.value = saved.note || '';
+
+  // Draw image and boxes
+  currentImage = new Image();
+  currentImage.onload = () => {
+    canvas.width = currentImage.naturalWidth;
+    canvas.height = currentImage.naturalHeight;
+    ctx.drawImage(currentImage, 0, 0);
+
+    // Draw draft boxes only (Do NOT draw model predictions)
+    item.boxes.forEach(box => {
+      const x = (box.cx - box.w / 2) * canvas.width;
+      const y = (box.cy - box.h / 2) * canvas.height;
+      const w = box.w * canvas.width;
+      const h = box.h * canvas.height;
+
+      // Box outline
+      const strokeW = Math.max(3, Math.round(canvas.width * 0.0035));
+      ctx.lineWidth = strokeW;
+      ctx.strokeStyle = '#00e676';
+      ctx.strokeRect(x, y, w, h);
+
+      // Label background & text
+      const fontSize = Math.max(16, Math.round(canvas.width * 0.02));
+      ctx.font = `bold ${fontSize}px sans-serif`;
+      const text = box.clsName;
+      const textMetrics = ctx.measureText(text);
+      const padding = 6;
+      const textBgH = fontSize + padding * 2;
+      const textBgW = textMetrics.width + padding * 2;
+      const bgY = Math.max(0, y - textBgH);
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
+      ctx.fillRect(x, bgY, textBgW, textBgH);
+
+      ctx.fillStyle = '#00e676';
+      ctx.fillText(text, x + padding, bgY + fontSize + padding / 2);
+    });
+  };
+  currentImage.src = item.relPath;
+}
+
+function updateVerdictBadge(verdict) {
+  verdictEl.className = 'badge';
+  if (verdict === 'OK') {
+    verdictEl.textContent = 'OK';
+    verdictEl.classList.add('badge-ok');
+  } else if (verdict === 'FIX') {
+    verdictEl.textContent = 'FIX';
+    verdictEl.classList.add('badge-fix');
+  } else if (verdict === 'unsure') {
+    verdictEl.textContent = 'UNSURE';
+    verdictEl.classList.add('badge-unsure');
+  } else {
+    verdictEl.textContent = 'UNREVIEWED';
+    verdictEl.classList.add('badge-none');
+  }
+}
+
+function setVerdict(v) {
+  const item = items[currentIndex];
+  if (!triageData[item.image]) {
+    triageData[item.image] = { verdict: v, note: noteInput.value };
+  } else {
+    triageData[item.image].verdict = v;
+    triageData[item.image].note = noteInput.value;
+  }
+  saveData();
+  updateVerdictBadge(v);
+  updateFixList();
+}
+
+function saveCurrentNote(val) {
+  const item = items[currentIndex];
+  if (!triageData[item.image]) {
+    triageData[item.image] = { verdict: null, note: val };
+  } else {
+    triageData[item.image].note = val;
+  }
+  saveData();
+  updateFixList();
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(triageData));
+  } catch (e) {
+    console.warn('Storage save failed', e);
+  }
+}
+
+function nextImage() {
+  if (currentIndex < items.length - 1) {
+    currentIndex++;
+    renderImage();
+  }
+}
+
+function prevImage() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderImage();
+  }
+}
+
+function jumpToIndex(idx) {
+  if (idx >= 0 && idx < items.length) {
+    currentIndex = idx;
+    renderImage();
+  }
+}
+
+function toggleFixList() {
+  const isShown = fixDrawer.style.display === 'flex';
+  fixDrawer.style.display = isShown ? 'none' : 'flex';
+  if (!isShown) updateFixList();
+}
+
+function updateFixList() {
+  const fixList = [];
+  items.forEach((item, idx) => {
+    const d = triageData[item.image];
+    if (d && d.verdict === 'FIX') {
+      fixList.push({ item, idx, note: d.note });
+    }
+  });
+  fixCountEl.textContent = fixList.length;
+  fixContentEl.innerHTML = '';
+  if (!fixList.length) {
+    fixContentEl.innerHTML = '<div style="color:#777; padding:10px;">No images marked FIX.</div>';
+    return;
+  }
+  fixList.forEach(entry => {
+    const div = document.createElement('div');
+    div.className = 'fix-item';
+    div.innerHTML = `
+      <div class="fix-item-name">#${entry.idx + 1} - ${entry.item.image}</div>
+      <div class="fix-item-note">${entry.note ? escapeHtml(entry.note) : '<i>No note</i>'}</div>
+    `;
+    div.onclick = () => {
+      jumpToIndex(entry.idx);
+    };
+    fixContentEl.appendChild(div);
+  });
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function exportCSV() {
+  const rows = [['new_name', 'verdict', 'note']];
+  items.forEach(item => {
+    const saved = triageData[item.image] || { verdict: '', note: '' };
+    const v = saved.verdict || '';
+    const n = (saved.note || '').replace(/"/g, '""');
+    rows.push([item.image, v, `"${n}"`]);
+  });
+
+  const csvContent = rows.map(r => r.join(',')).join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.id = 'download-anchor';
+  a.href = url;
+  a.download = 'test_triage.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  return csvContent;
+}
+
+// Keyboard navigation
+window.addEventListener('keydown', (e) => {
+  if (document.activeElement === noteInput) {
+    if (e.key === 'Escape') {
+      noteInput.blur();
+    }
+    return;
+  }
+  if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    nextImage();
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prevImage();
+  } else if (e.key === 'k' || e.key === 'K') {
+    e.preventDefault();
+    setVerdict('OK');
+  } else if (e.key === 'f' || e.key === 'F') {
+    e.preventDefault();
+    setVerdict('FIX');
+  } else if (e.key === 'u' || e.key === 'U') {
+    e.preventDefault();
+    setVerdict('unsure');
+  }
+});
+
+// Initial render
+window.addEventListener('DOMContentLoaded', () => {
+  renderImage();
+  updateFixList();
+});
+</script>
+</body>
+</html>

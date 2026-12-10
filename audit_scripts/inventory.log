@@ -1,0 +1,78 @@
+Total non-image files cataloged: 66727
+Kinds breakdown: {'docs-config': 461, 'data': 29291, 'generated artifact': 1496, 'tooling script': 19174, 'Android': 16305}
+Files > 5 MB: 64
+  - person1-photos-20261029T153508Z-1-001.zip: 172.4 MB (generated artifact)
+  - yolov10n.onnx: 9.11 MB (generated artifact)
+  - yolov10n.pt: 5.59 MB (data)
+  - yolov8n.onnx: 12.36 MB (generated artifact)
+  - yolov8n.pt: 6.25 MB (data)
+  - .venv/Lib/site-packages/clang/native/libclang.dll: 80.1 MB (data)
+  - .venv/Lib/site-packages/cryptography/hazmat/bindings/_rust.pyd: 9.34 MB (data)
+  - .venv/Lib/site-packages/cv2/cv2.pyd: 107.67 MB (data)
+  - .venv/Lib/site-packages/cv2/opencv_videoio_ffmpeg4110_64.dll: 26.66 MB (data)
+  - .venv/Lib/site-packages/cv2/opencv_videoio_ffmpeg500_64.dll: 29.45 MB (data)
+  - .venv/Lib/site-packages/grpc/_cython/cygrpc.cp310-win_amd64.pyd: 10.38 MB (data)
+  - .venv/Lib/site-packages/llvmlite/binding/llvmlite.dll: 101.66 MB (data)
+  - .venv/Lib/site-packages/mediapipe/tasks/c/libmediapipe.dll: 27.4 MB (data)
+  - .venv/Lib/site-packages/numpy.libs/libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll: 36.4 MB (data)
+  - .venv/Lib/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.pyd: 12.99 MB (data)
+  - .venv/Lib/site-packages/pyarrow/arrow.dll: 21.1 MB (data)
+  - .venv/Lib/site-packages/pyarrow/arrow_compute.dll: 9.06 MB (data)
+  - .venv/Lib/site-packages/pyarrow/arrow_flight.dll: 12.92 MB (data)
+  - .venv/Lib/site-packages/pyarrow/parquet.dll: 6.57 MB (data)
+  - .venv/Lib/site-packages/scipy/optimize/_highspy/_core.cp310-win_amd64.pyd: 5.51 MB (data)
+  - .venv/Lib/site-packages/scipy.libs/libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll: 19.22 MB (data)
+  - .venv/Lib/site-packages/tensorflow/compiler/mlir/stablehlo/stablehlo_extension.pyd: 6.83 MB (data)
+  - .venv/Lib/site-packages/tensorflow/compiler/tf2xla/ops/_xla_ops.so: 6.68 MB (data)
+  - .venv/Lib/site-packages/tensorflow/include/tensorflow/compiler/mlir/tensorflow/ir/tf_all_ops.h.inc: 5.66 MB (data)
+  - .venv/Lib/site-packages/tensorflow/python/_pywrap_tensorflow_internal.lib: 54.4 MB (data)
+  - .venv/Lib/site-packages/tensorflow/python/_pywrap_tensorflow_internal.pyd: 697.64 MB (data)
+  - .venv/Lib/site-packages/tensorflow/python/data/experimental/service/_pywrap_utils.pyd: 5.8 MB (data)
+  - .venv/Lib/site-packages/tensorflow/python/profiler/internal/_pywrap_profiler.pyd: 7.63 MB (data)
+  - .venv/Lib/site-packages/tokenizers/tokenizers.cp310-win_amd64.pyd: 5.78 MB (data)
+  - .venv/Lib/site-packages/torch/lib/dnnl.lib: 532.44 MB (data)
+  - .venv/Lib/site-packages/torch/lib/kineto.lib: 20.3 MB (data)
+  - .venv/Lib/site-packages/torch/lib/libprotobuf.lib: 36.04 MB (data)
+  - .venv/Lib/site-packages/torch/lib/libprotoc.lib: 37.8 MB (data)
+  - .venv/Lib/site-packages/torch/lib/torch_cpu.dll: 239.92 MB (data)
+  - .venv/Lib/site-packages/torch/lib/torch_cpu.lib: 27.28 MB (data)
+  - .venv/Lib/site-packages/torch/lib/torch_python.dll: 13.74 MB (data)
+  - android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-build/CMakeFiles/whisper.dir/whisper.cpp.o: 8.91 MB (Android)
+  - android_app/app/src/main/assets/models/gemma_3_1b_int4.task: 528.97 MB (Android)
+  - android_app/app/src/main/assets/models/minilm_l6_v2_int8.tflite: 21.74 MB (Android)
+  - android_app/app/src/main/assets/models/whisper_tiny_int8.tflite: 41.53 MB (Android)
+  - audit_scripts/initial_manifest.json: 8.34 MB (tooling script)
+  - dataset/engine-cover-photos.zip: 25.35 MB (generated artifact)
+  - dataset/Motorcycle_Engine_Cover_Photos_HD.zip: 25.35 MB (generated artifact)
+  - dataset/person2-photos.zip: 72.27 MB (generated artifact)
+  - dataset/roboflow_upload.zip: 134.06 MB (generated artifact)
+  - dataset/team_review.zip: 153.44 MB (generated artifact)
+  - dataset/models/aura_clutch_v1_full_20261109_clutch_full.onnx: 8.95 MB (generated artifact)
+  - dataset/models/aura_clutch_v1_full_20261109_last.pt: 5.55 MB (generated artifact)
+  - dataset/models/aura_clutch_v2_full_20261109_clutch_v2_full.onnx: 8.95 MB (generated artifact)
+  - dataset/models/aura_clutch_v2_full_20261109_last.pt: 5.53 MB (generated artifact)
+  - dataset/models/aura_v0_draft_best.pt: 5.54 MB (generated artifact)
+  - dataset/models/aura_v1_full_20261101_best.onnx: 8.96 MB (generated artifact)
+  - dataset/models/aura_v1_full_20261101_best.pt: 5.53 MB (generated artifact)
+  - dataset/models/aura_v1_full_20261101_last.pt: 5.53 MB (generated artifact)
+  - venv/python313.dll: 6.79 MB (data)
+  - venv/python313.pdb: 16.41 MB (data)
+  - venv/Library/bin/libcrypto-3-x64.dll: 7.0 MB (data)
+  - venv/Library/bin/libcrypto-3-x64.pdb: 24.14 MB (data)
+  - venv/Library/bin/libssl-3-x64.pdb: 5.68 MB (data)
+  - weights/yolo26n.pt: 5.29 MB (data)
+  - yolov10n_saved_model/tmp_tflite_int8_calibration_images.npy: 18.75 MB (generated artifact)
+  - yolov8n_saved_model/saved_model.pb: 12.5 MB (data)
+  - yolov8n_saved_model/yolov8n_float16.tflite: 6.25 MB (generated artifact)
+  - yolov8n_saved_model/yolov8n_float32.tflite: 12.33 MB (generated artifact)
+Duplicate hash groups (identical content): 3352
+  Hash 39a31dab: 2 copies -> ['.idea/.gitignore', 'android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/.idea/.gitignore']
+  Hash d41d8cd9: 1523 copies -> ['.venv/Lib/site-packages/numpy-1.26.4-cp310-cp310-win_amd64.whl', '.venv/Lib/site-packages/scipy-1.15.3-cp310-cp310-win_amd64.whl', '.venv/Lib/site-packages/absl/py.typed']
+  Hash 365c9bfe: 122 copies -> ['.venv/Lib/site-packages/absl_py-2.4.0.dist-info/INSTALLER', '.venv/Lib/site-packages/aiohappyeyeballs-2.6.2.dist-info/INSTALLER', '.venv/Lib/site-packages/aiohttp-3.14.1.dist-info/INSTALLER']
+  Hash dd95d21b: 2 copies -> ['.venv/Lib/site-packages/absl_py-2.4.0.dist-info/WHEEL', '.venv/Lib/site-packages/termcolor-3.3.0.dist-info/WHEEL']
+  Hash 3b83ef96: 9 copies -> ['.venv/Lib/site-packages/absl_py-2.4.0.dist-info/licenses/LICENSE', '.venv/Lib/site-packages/datasets-5.0.0.dist-info/LICENSE', '.venv/Lib/site-packages/google_auth_oauthlib-1.4.0.dist-info/licenses/LICENSE']
+  Hash fcf6b249: 2 copies -> ['.venv/Lib/site-packages/aiohappyeyeballs-2.6.2.dist-info/licenses/LICENSE', '.venv/Lib/site-packages/typing_extensions-4.15.0.dist-info/licenses/LICENSE']
+  Hash eb65b6f3: 2 copies -> ['.venv/Lib/site-packages/aiohttp/_websocket/reader_c.py', '.venv/Lib/site-packages/aiohttp/_websocket/reader_py.py']
+  Hash 4a4e5de7: 8 copies -> ['.venv/Lib/site-packages/aiohttp-3.14.1.dist-info/WHEEL', '.venv/Lib/site-packages/charset_normalizer-3.4.7.dist-info/WHEEL', '.venv/Lib/site-packages/fonttools-4.63.0.dist-info/WHEEL']
+  Hash 08dd01ac: 8 copies -> ['.venv/Lib/site-packages/aiosignal-1.4.0.dist-info/WHEEL', '.venv/Lib/site-packages/gast-0.7.0.dist-info/WHEEL', '.venv/Lib/site-packages/joblib-1.5.3.dist-info/WHEEL']
+  Hash cf056e8e: 2 copies -> ['.venv/Lib/site-packages/aiosignal-1.4.0.dist-info/licenses/LICENSE', '.venv/Lib/site-packages/frozenlist-1.8.0.dist-info/licenses/LICENSE']

@@ -1,0 +1,66 @@
+[
+  {
+    "review_file": "dataset/for_review/aura_pipeline.py",
+    "canonical_file": "dataset/pipeline/aura_pipeline.py",
+    "md5_review": "49a58678a112d41773851f483119c354",
+    "md5_canon": "49a58678a112d41773851f483119c354",
+    "match": true,
+    "action": "ARCHIVED (Identical MD5)"
+  },
+  {
+    "review_file": "dataset/for_review/class_names.json",
+    "canonical_file": "dataset/pipeline/class_names.json",
+    "md5_review": "7f2fdf05def27c6e2a255bc9b77dc611",
+    "md5_canon": "7f2fdf05def27c6e2a255bc9b77dc611",
+    "match": true,
+    "action": "ARCHIVED (Identical MD5)"
+  },
+  {
+    "review_file": "dataset/for_review/prepare_yolo_tflite.py",
+    "canonical_file": "model_prep/scripts/prepare_yolo_tflite.py",
+    "md5_review": "068d71764c8d324c45191f14ddfeccc7",
+    "md5_canon": "068d71764c8d324c45191f14ddfeccc7",
+    "match": true,
+    "action": "ARCHIVED (Identical MD5)"
+  },
+  {
+    "review_file": "dataset/for_review/train_yolo.py",
+    "canonical_file": "model_prep/scripts/train_yolo.py",
+    "md5_review": "0df33c483778e484f6832baa18ba8b60",
+    "md5_canon": "0df33c483778e484f6832baa18ba8b60",
+    "match": true,
+    "action": "ARCHIVED (Identical MD5)"
+  },
+  {
+    "review_file": "dataset/for_review/Detection.kt",
+    "canonical_file": "android_app/app/src/main/java/com/auramachina/domain/model/Detection.kt",
+    "md5_review": "4125a155ba9d527c65cd93451e9c9cb5",
+    "md5_canon": "4125a155ba9d527c65cd93451e9c9cb5",
+    "match": true,
+    "action": "ARCHIVED (Identical MD5)"
+  },
+  {
+    "review_file": "dataset/for_review/ModelConfig.kt",
+    "canonical_file": "android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt",
+    "md5_review": "8f3537e37182649458b30b29db8165e7",
+    "md5_canon": "8f3537e37182649458b30b29db8165e7",
+    "match": true,
+    "action": "ARCHIVED (Identical MD5)"
+  },
+  {
+    "review_file": "dataset/for_review/TfliteVisionModule.kt",
+    "canonical_file": "android_app/app/src/main/java/com/auramachina/data/vision/TfliteVisionModule.kt",
+    "md5_review": "039a76bf78ec069a86874bca83704d69",
+    "md5_canon": "039a76bf78ec069a86874bca83704d69",
+    "match": true,
+    "action": "ARCHIVED (Identical MD5)"
+  },
+  {
+    "review_file": "dataset/for_review/coco_labels.txt",
+    "canonical_file": "android_app/app/src/main/assets/labels/coco_labels.txt",
+    "md5_review": "0c544af3ab6618ea53c15e72fa43c3dd",
+    "md5_canon": "0c544af3ab6618ea53c15e72fa43c3dd",
+    "match": true,
+    "action": "ARCHIVED (Identical MD5)"
+  }
+]

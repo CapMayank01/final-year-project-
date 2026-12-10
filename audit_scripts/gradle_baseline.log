@@ -1,0 +1,67 @@
+Starting a Gradle Daemon, 1 busy and 1 incompatible and 1 stopped Daemons could not be reused, use --status for details
+> Task :android_app:app:preBuild UP-TO-DATE
+> Task :android_app:app:preDebugBuild UP-TO-DATE
+> Task :android_app:app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :android_app:app:checkKotlinGradlePluginConfigurationErrors
+> Task :android_app:app:checkDebugAarMetadata UP-TO-DATE
+> Task :android_app:app:generateDebugResValues UP-TO-DATE
+> Task :android_app:app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :android_app:app:generateDebugResources UP-TO-DATE
+> Task :android_app:app:mergeDebugResources UP-TO-DATE
+> Task :android_app:app:packageDebugResources UP-TO-DATE
+> Task :android_app:app:parseDebugLocalResources UP-TO-DATE
+> Task :android_app:app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :android_app:app:extractDeepLinksDebug UP-TO-DATE
+> Task :android_app:app:processDebugMainManifest UP-TO-DATE
+> Task :android_app:app:processDebugManifest UP-TO-DATE
+> Task :android_app:app:processDebugManifestForPackage UP-TO-DATE
+> Task :android_app:app:processDebugResources UP-TO-DATE
+> Task :android_app:app:kspDebugKotlin UP-TO-DATE
+> Task :android_app:app:compileDebugKotlin UP-TO-DATE
+> Task :android_app:app:javaPreCompileDebug UP-TO-DATE
+> Task :android_app:app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :android_app:app:mergeDebugShaders UP-TO-DATE
+> Task :android_app:app:compileDebugShaders NO-SOURCE
+> Task :android_app:app:generateDebugAssets UP-TO-DATE
+> Task :android_app:app:mergeDebugAssets UP-TO-DATE
+> Task :android_app:app:compressDebugAssets UP-TO-DATE
+> Task :android_app:app:desugarDebugFileDependencies UP-TO-DATE
+> Task :android_app:app:hiltAggregateDepsDebug UP-TO-DATE
+> Task :android_app:app:hiltJavaCompileDebug UP-TO-DATE
+> Task :android_app:app:transformDebugClassesWithAsm UP-TO-DATE
+> Task :android_app:app:dexBuilderDebug UP-TO-DATE
+> Task :android_app:app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :android_app:app:processDebugJavaRes UP-TO-DATE
+> Task :android_app:app:mergeDebugJavaResource UP-TO-DATE
+> Task :android_app:app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :android_app:app:mergeDebugStartupProfile UP-TO-DATE
+> Task :android_app:app:mergeLibDexDebug UP-TO-DATE
+> Task :android_app:app:mergeProjectDexDebug UP-TO-DATE
+
+> Task :android_app:app:configureCMakeDebug[arm64-v8a]
+[CXX5304] This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+[CXX5304] This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+
+> Task :android_app:app:buildCMakeDebug[arm64-v8a]
+> Task :android_app:app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :android_app:app:mergeDebugNativeLibs UP-TO-DATE
+> Task :android_app:app:stripDebugDebugSymbols UP-TO-DATE
+> Task :android_app:app:validateSigningDebug UP-TO-DATE
+> Task :android_app:app:writeDebugAppMetadata UP-TO-DATE
+> Task :android_app:app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :android_app:app:mergeExtDexDebug
+> Task :android_app:app:packageDebug
+> Task :android_app:app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :android_app:app:assembleDebug
+
+[Incubating] Problems report is available at: file:///E:/desktop1/ml/AuraMachina/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.3.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 6s
+44 actionable tasks: 5 executed, 39 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.0/userguide/configuration_cache_enabling.html

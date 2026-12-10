@@ -1,0 +1,5 @@
+path: E:/desktop1/ml/AuraMachina/dataset/yolo_clutch2_full
+train: images/train
+val: images/train
+nc: 1
+names: ['clutch']

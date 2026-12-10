@@ -1,0 +1,41 @@
+.gradle/
+build/
+**/build/
+.idea/
+local.properties
+.cxx/
+**/build/
+**/.cxx/
+
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+android_app/app/src/main/assets/models/*.tflite
+android_app/app/src/main/assets/models/*.task
+android_app/app/src/main/assets/knowledge_base/*.bin
+android_app/app/src/main/assets/model_manifest.json
+
+# Raw immutable dataset uploads
+dataset/raw/
+
+# Staged deduplicated dataset
+dataset/staging/
+
+# Excluded images (non-target classes and loose elements)
+dataset/excluded/
+
+# Image copies in prelabel versions
+dataset/prelabel/**/images/
+
+# PyTorch model weights
+*.pt
+
+# MediaPipe model tasks
+*.task
+
+# TensorFlow Lite models
+*.tflite
+
