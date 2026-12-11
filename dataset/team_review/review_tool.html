@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Machina - Team Review Tool v3</title>
+<style>
+  :root {
+    --bg-main: #121212;
+    --bg-panel: #1e1e1e;
+    --bg-header: #252525;
+    --border: #383838;
+    --text-main: #e0e0e0;
+    --text-muted: #9e9e9e;
+    --accent: #2196f3;
+    --ok-color: #4caf50;
+    --fix-color: #ff9800;
+    --exclude-color: #f44336;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  /* Top Banner & Rules */
+  #rules-banner {
+    background: #1a2733;
+    border-bottom: 1px solid #2c4763;
+    padding: 6px 16px;
+    font-size: 0.82rem;
+    color: #90caf9;
+    line-height: 1.35;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #rules-text { flex: 1; margin-right: 12px; }
+  /* Controls Header */
+  header {
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+  .header-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  label { font-weight: 600; color: var(--text-muted); }
+  input, select, button {
+    background: #2a2a2a;
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+  }
+  input[type="number"] { width: 55px; }
+  input[type="text"] { width: 120px; }
+  button {
+    cursor: pointer;
+    background: #333;
+    transition: background 0.15s;
+  }
+  button:hover { background: #444; }
+  button.primary { background: #1976d2; border-color: #2196f3; }
+  button.primary:hover { background: #1565c0; }
+
+  /* === v2: Class Palette Bar === */
+  #class-palette-bar {
+    background: #1a1a2e;
+    border-bottom: 1px solid var(--border);
+    padding: 4px 16px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+  #class-palette-bar .palette-label {
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+  .palette-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    background: #2a2a3e;
+    color: #ccc;
+    font-size: 0.82rem;
+    transition: all 0.12s;
+    white-space: nowrap;
+  }
+  .palette-btn:hover { background: #3a3a4e; }
+  .palette-btn.active { border-color: #64b5f6; background: #2a3a5e; color: #fff; }
+  .palette-swatch {
+    width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0;
+  }
+
+  /* Main workspace layout */
+  #workspace {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Image viewer container */
+  #viewer-container {
+    flex: 1;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #info-bar {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .info-tag {
+    background: rgba(0,0,0,0.75);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    pointer-events: auto;
+  }
+  .badge-verdict {
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .badge-unreviewed { background: #424242; color: #bbb; }
+  .badge-ok { background: var(--ok-color); color: #fff; }
+  .badge-fix { background: var(--fix-color); color: #fff; }
+  .badge-exclude { background: var(--exclude-color); color: #fff; }
+  .badge-prefilled { border: 1px dashed #ffd54f; color: #ffd54f; background: rgba(255,213,79,0.15); }
+
+  #canvas-wrapper {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    cursor: crosshair;
+  }
+  /* v2: draw mode hint */
+  #draw-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    color: #aaa;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    pointer-events: none;
+    z-index: 10;
+    white-space: nowrap;
+  }
+  /* v2: zoom indicator */
+  #zoom-indicator {
+    position: absolute;
+    bottom: 30px;
+    right: 12px;
+    background: rgba(0,0,0,0.7);
+    color: #aaa;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* v2: class picker popup */
+  #class-popup {
+    position: absolute;
+    display: none;
+    z-index: 100;
+    background: #2a2a3e;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+  }
+  #class-popup .popup-title {
+    font-size: 0.72rem;
+    color: #aaa;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  #class-popup .popup-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 260px;
+  }
+  .popup-class-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    border: 1px solid #555;
+    cursor: pointer;
+    background: #333;
+    color: #ddd;
+    font-size: 0.78rem;
+    transition: background 0.1s;
+    white-space: nowrap;
+  }
+  .popup-class-btn:hover { background: #444; border-color: #888; }
+
+  /* Right sidebar */
+  #sidebar {
+    width: 300px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+    font-size: 0.82rem;
+    overflow-y: auto;
+  }
+  .section-box {
+    background: #242424;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px;
+  }
+  .section-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #90caf9;
+    display: flex;
+    justify-content: space-between;
+  }
+  .class-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    margin-bottom: 3px;
+    cursor: pointer;
+  }
+  .class-legend-item.active {
+    background: #333;
+    outline: 1px solid #64b5f6;
+  }
+  .class-color-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+  }
+
+  /* v2: Box list panel */
+  #box-list-panel {
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .box-list-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 4px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    border: 1px solid transparent;
+  }
+  .box-list-row:hover { background: #333; }
+  .box-list-row.selected { background: #2a3a5e; border-color: #64b5f6; }
+  .box-list-row.highlighted { background: #3a3a2e; }
+  .box-list-row .box-swatch {
+    width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0;
+  }
+  .box-list-row select {
+    font-size: 0.75rem;
+    padding: 1px 4px;
+    max-width: 100px;
+  }
+  .box-list-row .btn-del-box {
+    background: #c62828;
+    border: none;
+    color: #fff;
+    padding: 1px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.72rem;
+    margin-left: auto;
+  }
+  .box-list-row .btn-del-box:hover { background: #e53935; }
+
+  /* Footer */
+  footer {
+    background: var(--bg-header);
+    border-top: 1px solid var(--border);
+    padding: 6px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  #folder-modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  .modal-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 8px;
+    max-width: 500px;
+    text-align: center;
+  }
+  .modal-card h2 { margin-bottom: 12px; color: #fff; }
+  .modal-card p { margin-bottom: 18px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.4; }
+  #folder-input { display: none; }
+  .btn-large {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background: #1976d2;
+    border-color: #2196f3;
+  }
+</style>
+</head>
+<body>
+
+<!-- Rules Banner -->
+<div id="rules-banner">
+  <div id="rules-text"><strong>Rules:</strong> spark_plug = plug itself. Only cap/boot = EXCLUDE (cap_only). Label every visible instance. Judge each image on its own; no model predictions.</div>
+  <div id="load-status" style="font-weight:bold; color:#81c784;">No folder loaded</div>
+</div>
+<!-- Labels Warning Banner (v3) -->
+<div id="labels-warning-banner" style="display:none; background:#b71c1c; color:#fff; padding:8px 16px; font-weight:bold; font-size:0.85rem; border-bottom:2px solid #ff5252; align-items:center; justify-content:space-between; z-index:100;">
+  <span>&#9888; Labels not loaded. Pick the folder that contains images/, labels/ and index.csv</span>
+  <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:normal; cursor:pointer;">
+    <input type="checkbox" id="chk-ignore-missing-labels" onchange="onOverrideCheckboxChanged()"> I know the draft boxes are missing
+  </label>
+</div>
+
+<!-- Header Controls -->
+<header>
+  <div class="header-group">
+    <button id="btn-pick-folder" onclick="document.getElementById('folder-input').click()">Pick Folder</button>
+    <input type="file" id="folder-input" webkitdirectory directory multiple>
+  </div>
+  <div class="header-group">
+    <label for="reviewer-name">Reviewer:</label>
+    <input type="text" id="reviewer-name" value="reviewer_1" onchange="onReviewerConfigChange()">
+  </div>
+  <div class="header-group">
+    <label>Shard:</label>
+    <span>k=</span><input type="number" id="shard-k" value="1" min="1" max="100" onchange="onReviewerConfigChange()">
+    <span>of N=</span><input type="number" id="shard-n" value="1" min="1" max="100" onchange="onReviewerConfigChange()">
+  </div>
+  <div class="header-group">
+    <label for="filter-split">Split:</label>
+    <select id="filter-split" onchange="applyFilters()">
+      <option value="all">All</option>
+      <option value="test">test</option>
+      <option value="val">val</option>
+      <option value="train">train</option>
+      <option value="clutch_set">clutch_set</option>
+    </select>
+  </div>
+  <div class="header-group">
+    <label for="filter-verdict">Verdict:</label>
+    <select id="filter-verdict" onchange="applyFilters()">
+      <option value="all">All</option>
+      <option value="unreviewed">Unreviewed</option>
+      <option value="OK">OK</option>
+      <option value="FIX">FIX</option>
+      <option value="EXCLUDE">EXCLUDE</option>
+    </select>
+  </div>
+  <div class="header-group" style="margin-left:auto;">
+    <button onclick="saveProgressJSON()">Save Progress</button>
+    <button onclick="document.getElementById('progress-file-input').click()">Load Progress</button>
+    <input type="file" id="progress-file-input" style="display:none" accept=".json" onchange="loadProgressJSON(event)">
+    <label style="display:flex; align-items:center; gap:4px; margin-left:6px; font-size:0.8rem;">
+      <input type="checkbox" id="chk-partial-export"> Partial
+    </label>
+    <button class="primary" id="btn-export" onclick="exportData()">Export</button>
+  </div>
+</header>
+
+<!-- v2: Class Palette Bar -->
+<div id="class-palette-bar">
+  <span class="palette-label">Class:</span>
+  <div id="palette-buttons"></div>
+</div>
+
+<!-- Main Workspace -->
+<div id="workspace">
+  <div id="viewer-container">
+    <div id="info-bar">
+      <div id="info-left" class="info-tag">No image loaded</div>
+      <div id="info-verdict" class="info-tag badge-verdict badge-unreviewed">UNREVIEWED</div>
+      <div id="info-right" class="info-tag">0 / 0</div>
+    </div>
+    <div id="canvas-wrapper">
+      <canvas id="main-canvas" width="640" height="480"></canvas>
+      <!-- v2: class picker popup -->
+      <div id="class-popup">
+        <div class="popup-title">Pick class (1-7 or click):</div>
+        <div class="popup-grid" id="popup-grid"></div>
+      </div>
+    </div>
+    <!-- v2: draw hint -->
+    <div id="draw-hint">Drag to draw a box · Click a box to select · Delete removes · 1-7 changes class · Scroll to zoom · Space+drag to pan · 0 resets zoom</div>
+    <!-- v2: zoom indicator -->
+    <div id="zoom-indicator">100%</div>
+  </div>
+
+  <div id="sidebar">
+    <!-- Verdict Controls -->
+    <div class="section-box">
+      <div class="section-title">Verdict</div>
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <button id="btn-ok" style="flex:1; background:#2e7d32; border-color:#4caf50;" onclick="setVerdict('OK')">OK (K)</button>
+        <button id="btn-fix" style="flex:1; background:#ef6c00; border-color:#ff9800;" onclick="setVerdict('FIX')">FIX (F)</button>
+        <button id="btn-exclude" style="flex:1; background:#c62828; border-color:#f44336;" onclick="setVerdict('EXCLUDE')">EXCLUDE (X)</button>
+      </div>
+      <div id="exclude-panel" style="display:none; flex-direction:column; gap:6px;">
+        <label for="exclude-reason">Exclude Reason:</label>
+        <select id="exclude-reason" onchange="updateExcludeData()">
+          <option value="cap_only">cap_only</option>
+          <option value="wrong_part">wrong_part</option>
+          <option value="not_in_classes">not_in_classes</option>
+          <option value="blurry">blurry</option>
+          <option value="duplicate">duplicate</option>
+          <option value="other">other</option>
+        </select>
+        <label for="exclude-note">Note:</label>
+        <input type="text" id="exclude-note" style="width:100%" placeholder="Optional note..." oninput="updateExcludeData()">
+      </div>
+    </div>
+
+    <!-- v2: Box List Panel -->
+    <div class="section-box">
+      <div class="section-title">
+        <span>Boxes</span>
+        <span id="box-count-label" style="font-size:0.75rem; color:#ffd54f;">0 boxes</span>
+      </div>
+      <div id="box-list-panel"></div>
+    </div>
+
+    <!-- Box Actions -->
+    <div class="section-box">
+      <div class="section-title">Box Editing</div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <div style="font-size:0.75rem; color:var(--text-muted);">
+          - Click box to select, <b>Del</b> to remove<br>
+          - <b>1-7</b> sets selected class<br>
+          - <b>Drag</b> empty space to draw new box<br>
+          - <b>Drag edge/corners</b> to resize<br>
+          - <b>Ctrl+Z / Ctrl+Y</b> to undo/redo
+        </div>
+        <div style="display:flex; gap:6px; margin-top:4px;">
+          <button style="flex:1" onclick="undo()">Undo</button>
+          <button style="flex:1" onclick="redo()">Redo</button>
+        </div>
+        <button style="margin-top:4px;" onclick="resetToDraft()">Reset to Draft</button>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="section-box">
+      <div class="section-title">Navigation</div>
+      <div style="display:flex; gap:6px; margin-bottom:6px;">
+        <button style="flex:1" onclick="prevImage()">&#8592; Prev (Left)</button>
+        <button style="flex:1" onclick="nextImage()">Next (Right) &#8594;</button>
+      </div>
+      <button style="width:100%; margin-bottom:6px;" onclick="nextUnreviewed()">Next Unreviewed (N)</button>
+      <div style="display:flex; gap:4px;">
+        <input type="text" id="goto-filename" placeholder="Jump to file..." style="flex:1;">
+        <button onclick="gotoFilename()">Go (G)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer (v2) -->
+<footer>
+  <div>Review Progress: <span id="progress-reviewed">0</span> / <span id="progress-total">0</span> reviewed (<span id="progress-percent">0%</span>)</div>
+  <div>Auto-saves to localStorage | Press <b>K</b>=OK, <b>F</b>=FIX, <b>X</b>=EXCLUDE, <b>N</b>=Next Unreviewed | v3</div>
+</footer>
+
+<!-- Initial Folder Picker Modal -->
+<div id="folder-modal">
+  <div class="modal-card">
+    <h2>Aura Machina Review Tool</h2>
+    <p>Please select the <b>team_review</b> folder to begin reviewing. The tool reads images, labels, index.csv, and rules directly in your browser without uploading to any server.</p>
+    <button class="btn-large" onclick="document.getElementById('folder-input').click()">Select team_review Folder</button>
+    <p id="browser-warning" style="margin-top:12px; color:#ef5350; font-size:0.8rem; display:none;">
+      Your browser may not support local folder selection. Please use Google Chrome or Microsoft Edge.
+    </p>
+  </div>
+</div>
+<!-- Startup Diagnostics Modal (v3) -->
+<div id="startup-report-modal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.85); align-items:center; justify-content:center; z-index:1100;">
+  <div class="modal-card" style="max-width:540px; text-align:left; background:var(--bg-panel); border:1px solid var(--border); padding:20px; border-radius:8px;">
+    <h2 style="margin-bottom:12px; color:#fff; font-size:1.2rem; border-bottom:1px solid var(--border); padding-bottom:8px;">Package Load Diagnostics</h2>
+    <div id="startup-report-content" style="font-size:0.85rem; line-height:1.6; color:#ccc; max-height:360px; overflow-y:auto; margin-bottom:16px;"></div>
+    <div style="text-align:right;">
+      <button class="primary" onclick="document.getElementById('startup-report-modal').style.display='none'">Dismiss</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- Global State ---
+const CLASS_NAMES_DEFAULT = [
+  "spark_plug", "carburetor", "air_filter", "exhaust", "drive_chain", "battery", "clutch"
+];
+const CLASS_COLORS = [
+  "#e91e63", "#9c27b0", "#3f51b5", "#00bcd4", "#4caf50", "#ffeb3b", "#ff9800"
+];
+
+let classNames = [...CLASS_NAMES_DEFAULT];
+let allImages = [];        // parsed from index.csv
+let imageBlobMap = {};     // name -> ObjectURL
+let draftLabelsMap = {};   // name -> array of {class_id, cx, cy, w, h}
+let activeClassId = 0;     // currently selected class (0..6)
+
+// Working set & Sharding
+let filteredImages = [];
+let currentIndex = -1;
+
+// Image review state: map of name -> {
+//   verdict: 'OK'|'FIX'|'EXCLUDE'|'',
+//   isPrefilled: boolean,
+//   reason: '',
+//   note: '',
+//   boxes: [{class_id, cx, cy, w, h}],
+//   boxesBefore: number,
+//   boxesDeleted: number,
+//   boxesAdded: number,
+//   classChanges: number,
+//   reviewedAt: string
+// }
+let reviewState = {};
+
+// Canvas interaction state
+const canvas = document.getElementById('main-canvas');
+const ctx = canvas.getContext('2d');
+let currentLoadedImage = null;
+let currentImageWidth = 1;
+let currentImageHeight = 1;
+
+let selectedBoxIndex = -1;
+let hoveredBoxIndex = -1;
+let hoverHandle = null;
+let isDragging = false;
+let isResizing = false;
+let dragStartX = 0, dragStartY = 0;
+let newBoxStart = null;
+let activeResizeHandle = null;
+
+// Undo/Redo history stack per image
+let undoStack = [];
+let redoStack = [];
+
+// v2: Zoom & Pan state
+let zoomLevel = 1;
+let panX = 0;  // in canvas logical pixels
+let panY = 0;
+let isSpacePanning = false;  // space held = pan mode
+let spaceHeld = false;
+let isPanning = false;
+let panStartX = 0, panStartY = 0;
+
+// v2: Class popup state
+let popupPendingBoxIndex = -1;  // index of the newly drawn box awaiting class pick
+let popupVisible = false;
+
+// v2: Box list hover tracking
+let boxListHoveredIndex = -1;
+
+// --- Check Browser Support ---
+if (!('webkitdirectory' in document.createElement('input'))) {
+  document.getElementById('browser-warning').style.display = 'block';
+}
+
+// Setup folder input listener
+document.getElementById('folder-input').addEventListener('change', handleFolderSelect);
+
+let currentPackageFingerprint = null;
+
+function onOverrideCheckboxChanged() {
+  const chk = document.getElementById('chk-ignore-missing-labels');
+  const exportBtn = document.getElementById('btn-export');
+  if (chk.checked) {
+    exportBtn.disabled = false;
+    exportBtn.title = '';
+  } else {
+    exportBtn.disabled = true;
+    exportBtn.title = 'Export disabled: labels not loaded';
+  }
+}
+
+async function handleFolderSelect(e) {
+  const files = Array.from(e.target.files);
+  if (!files.length) return;
+  
+  document.getElementById('load-status').textContent = `Loading ${files.length} files...`;
+  
+  // Normalize paths and detect package root
+  const fileItems = files.map(f => {
+    const rel = (f.webkitRelativePath || f.name).replace(/\\/g, '/');
+    return { file: f, name: f.name, rel: rel };
+  });
+
+  let detectedRoot = '';
+  // Check index.csv candidates
+  const indexCandidates = fileItems.filter(item => item.name.toLowerCase() === 'index.csv');
+  if (indexCandidates.length > 0) {
+    let best = indexCandidates[0];
+    let bestScore = -1;
+    for (const cand of indexCandidates) {
+      const dir = cand.rel.includes('/') ? cand.rel.slice(0, cand.rel.lastIndexOf('/') + 1) : '';
+      const score = fileItems.filter(it => it.rel.startsWith(dir) && (it.rel.includes('/images/') || it.rel.includes('/labels/'))).length;
+      if (score > bestScore) {
+        bestScore = score;
+        best = cand;
+      }
+    }
+    detectedRoot = best.rel.includes('/') ? best.rel.slice(0, best.rel.lastIndexOf('/') + 1) : '';
+  } else {
+    const dirCounts = {};
+    for (const it of fileItems) {
+      const idx = it.rel.lastIndexOf('/');
+      if (idx !== -1) {
+        const parent = it.rel.slice(0, idx + 1);
+        if (parent.endsWith('/images/') || parent.endsWith('/labels/')) {
+          const grand = parent.slice(0, parent.lastIndexOf('/', parent.length - 2) + 1);
+          dirCounts[grand] = (dirCounts[grand] || 0) + 1;
+        }
+      }
+    }
+    let maxCnt = 0;
+    for (const d in dirCounts) {
+      if (dirCounts[d] > maxCnt) {
+        maxCnt = dirCounts[d];
+        detectedRoot = d;
+      }
+    }
+  }
+
+  let indexFile = null;
+  let classesFile = null;
+  let rulesFile = null;
+  const imageFilesByStem = {};
+  const labelFilesByStem = {};
+
+  for (const item of fileItems) {
+    const f = item.file;
+    const name = item.name;
+    const lowerName = name.toLowerCase();
+    const rel = item.rel;
+
+    if (lowerName === 'index.csv' && (!detectedRoot || rel.startsWith(detectedRoot))) {
+      indexFile = f;
+    } else if (lowerName === 'classes.txt' && (!detectedRoot || rel.startsWith(detectedRoot))) {
+      classesFile = f;
+    } else if (lowerName === 'rules.txt' && (!detectedRoot || rel.startsWith(detectedRoot))) {
+      rulesFile = f;
+    } else if (name.match(/\.(jpe?g|png|webp)$/i)) {
+      const stem = name.replace(/\.[^/.]+$/, '').toLowerCase();
+      const inImagesDir = rel.includes('/images/') || rel.startsWith('images/');
+      const underRoot = !detectedRoot || rel.startsWith(detectedRoot);
+      if (!imageFilesByStem[stem] || (underRoot && inImagesDir) || (!imageFilesByStem[stem].inImagesDir && inImagesDir)) {
+        imageFilesByStem[stem] = { file: f, name: name, inImagesDir: inImagesDir, underRoot: underRoot };
+      }
+    } else if (name.match(/\.txt$/i) && lowerName !== 'classes.txt' && lowerName !== 'rules.txt' && !lowerName.startsWith('readme')) {
+      const stem = name.replace(/\.[^/.]+$/, '').toLowerCase();
+      const inLabelsDir = rel.includes('/labels/') || rel.startsWith('labels/');
+      const underRoot = !detectedRoot || rel.startsWith(detectedRoot);
+      if (!labelFilesByStem[stem] || (underRoot && inLabelsDir) || (!labelFilesByStem[stem].inLabelsDir && inLabelsDir)) {
+        labelFilesByStem[stem] = { file: f, name: name, inLabelsDir: inLabelsDir, underRoot: underRoot };
+      }
+    }
+  }
+
+  // Read rules.txt
+  if (rulesFile) {
+    try {
+      const text = await rulesFile.text();
+      document.getElementById('rules-text').innerHTML = `<strong>Rules:</strong> ${escapeHtml(text.trim())}`;
+    } catch(err) { console.warn(err); }
+  }
+
+  // Read classes.txt
+  if (classesFile) {
+    try {
+      const text = await classesFile.text();
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+      if (lines.length > 0) classNames = lines;
+    } catch(err) { console.warn(err); }
+  }
+  renderClassLegend();
+  renderPaletteBar();
+
+  // Create Object URLs for images
+  for (const stem in imageFilesByStem) {
+    const entry = imageFilesByStem[stem];
+    const blobUrl = URL.createObjectURL(entry.file);
+    imageBlobMap[entry.name] = blobUrl;
+    imageBlobMap[entry.name.toLowerCase()] = blobUrl;
+    imageBlobMap[stem] = blobUrl;
+  }
+
+  // Parse all label files with tolerant parser
+  draftLabelsMap = {};
+  let totalInvalidLines = 0;
+  for (const stem in labelFilesByStem) {
+    try {
+      const text = await labelFilesByStem[stem].file.text();
+      const boxes = [];
+      const lines = text.split(/\r?\n/);
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        const parts = trimmed.split(/\s+/);
+        if (parts.length === 5) {
+          const cid = parseInt(parts[0], 10);
+          const cx = parseFloat(parts[1]);
+          const cy = parseFloat(parts[2]);
+          const w = parseFloat(parts[3]);
+          const h = parseFloat(parts[4]);
+          if (!isNaN(cid) && cid >= 0 && cid <= 6 &&
+              !isNaN(cx) && cx >= 0.0 && cx <= 1.0 &&
+              !isNaN(cy) && cy >= 0.0 && cy <= 1.0 &&
+              !isNaN(w) && w > 0.0 && w <= 1.0 &&
+              !isNaN(h) && h > 0.0 && h <= 1.0) {
+            boxes.push({ class_id: cid, cx, cy, w, h });
+          } else {
+            totalInvalidLines++;
+          }
+        } else {
+          totalInvalidLines++;
+        }
+      }
+      draftLabelsMap[stem] = boxes;
+    } catch(err) { console.warn(err); }
+  }
+
+  // Parse index.csv
+  if (indexFile) {
+    const text = await indexFile.text();
+    allImages = parseCSV(text);
+  } else {
+    allImages = Object.values(imageFilesByStem).map(entry => ({
+      name: entry.name,
+      split: 'train',
+      tier: 'auto_cleaned',
+      prefill_verdict: ''
+    }));
+  }
+
+  // Compute Diagnostics
+  const totalImages = allImages.length;
+  const totalLabelFiles = Object.keys(labelFilesByStem).length;
+  let matchingCount = 0;
+  let imagesWithBoxes = 0;
+  let imagesWithEmptyLabel = 0;
+  const unmatchedImages = [];
+  for (const it of allImages) {
+    const st = it.name.replace(/\.[^/.]+$/, '').toLowerCase();
+    if (draftLabelsMap[st] !== undefined) {
+      matchingCount++;
+      if (draftLabelsMap[st].length > 0) imagesWithBoxes++;
+      else imagesWithEmptyLabel++;
+    } else {
+      unmatchedImages.push(it.name);
+    }
+  }
+
+  const unmatchedLabels = [];
+  const imageStems = new Set(allImages.map(it => it.name.replace(/\.[^/.]+$/, '').toLowerCase()));
+  for (const st in labelFilesByStem) {
+    if (!imageStems.has(st)) unmatchedLabels.push(labelFilesByStem[st].name);
+  }
+
+  // Display Startup Diagnostics Modal
+  const modalContent = document.getElementById('startup-report-content');
+  if (modalContent) {
+    modalContent.innerHTML = `
+      <table style="width:100%; border-collapse:collapse;">
+        <tr><td style="padding:4px 0; color:#aaa;">Images found:</td><td style="font-weight:bold; text-align:right;">${totalImages}</td></tr>
+        <tr><td style="padding:4px 0; color:#aaa;">Label files found:</td><td style="font-weight:bold; text-align:right;">${totalLabelFiles}</td></tr>
+        <tr><td style="padding:4px 0; color:#aaa;">Images with matching label:</td><td style="font-weight:bold; text-align:right; color:#81c784;">${matchingCount} / ${totalImages} (${totalImages ? Math.round(matchingCount*100/totalImages) : 0}%)</td></tr>
+        <tr><td style="padding:4px 0; color:#aaa;">Images with &ge; 1 box:</td><td style="font-weight:bold; text-align:right;">${imagesWithBoxes}</td></tr>
+        <tr><td style="padding:4px 0; color:#aaa;">Images with empty label (0 boxes):</td><td style="font-weight:bold; text-align:right;">${imagesWithEmptyLabel}</td></tr>
+        <tr><td style="padding:4px 0; color:#aaa;">Unmatched images:</td><td style="font-weight:bold; text-align:right; color:${unmatchedImages.length ? '#ffb74d' : '#81c784'};">${unmatchedImages.length}${unmatchedImages.length ? ' (first 5: ' + escapeHtml(unmatchedImages.slice(0, 5).join(', ')) + ')' : ''}</td></tr>
+        <tr><td style="padding:4px 0; color:#aaa;">Unmatched labels:</td><td style="font-weight:bold; text-align:right;">${unmatchedLabels.length}${unmatchedLabels.length ? ' (first 5: ' + escapeHtml(unmatchedLabels.slice(0, 5).join(', ')) + ')' : ''}</td></tr>
+        <tr><td style="padding:4px 0; color:#aaa;">Invalid label lines skipped:</td><td style="font-weight:bold; text-align:right;">${totalInvalidLines}</td></tr>
+        <tr><td style="padding:4px 0; color:#aaa;">index.csv found:</td><td style="font-weight:bold; text-align:right;">${indexFile ? 'Yes' : 'No (fallback)'}</td></tr>
+        <tr><td style="padding:4px 0; color:#aaa;">classes.txt found:</td><td style="font-weight:bold; text-align:right;">${classesFile ? 'Yes' : 'No'}</td></tr>
+        <tr><td style="padding:4px 0; color:#aaa;">Browser / Platform:</td><td style="font-size:0.75rem; text-align:right; color:#888;">${escapeHtml(navigator.userAgent)}</td></tr>
+      </table>
+    `;
+    document.getElementById('startup-report-modal').style.display = 'flex';
+  }
+
+  // Loud Failure & Export Lock
+  const labelsMissing = (totalLabelFiles === 0) || (totalImages > 0 && (matchingCount / totalImages) < 0.9);
+  const banner = document.getElementById('labels-warning-banner');
+  const exportBtn = document.getElementById('btn-export');
+  const chkOverride = document.getElementById('chk-ignore-missing-labels');
+  if (labelsMissing) {
+    banner.style.display = 'flex';
+    chkOverride.checked = false;
+    exportBtn.disabled = true;
+    exportBtn.title = 'Export disabled: labels not loaded';
+  } else {
+    banner.style.display = 'none';
+    exportBtn.disabled = false;
+    exportBtn.title = '';
+  }
+
+  // Initialise reviewState
+  initReviewState();
+
+  // Hide modal
+  document.getElementById('folder-modal').style.display = 'none';
+  document.getElementById('load-status').textContent = `Loaded (${allImages.length} images)`;
+
+  // Apply partition and filters
+  applyFilters();
+}
+
+function parseCSV(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+  if (!lines.length) return [];
+  const header = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+  const rows = [];
+  for (let i = 1; i < lines.length; i++) {
+    const regex = /(?:,|\n|^)("(?:(?:"")*[^"]*)*"|[^",\n]*|(?:\n|$))/g;
+    const values = [];
+    let match;
+    while ((match = regex.exec(lines[i])) !== null) {
+      let val = match[1];
+      if (val === undefined) break;
+      if (val.startsWith('"') && val.endsWith('"')) {
+        val = val.substring(1, val.length - 1).replace(/""/g, '"');
+      }
+      values.push(val.trim());
+      if (regex.lastIndex >= lines[i].length) break;
+    }
+    const row = {};
+    for (let c = 0; c < header.length; c++) {
+      row[header[c]] = values[c] || '';
+    }
+    if (row.name) rows.push(row);
+  }
+  return rows;
+}
+
+function initReviewState() {
+  const sortedNames = allImages.map(it => it.name).sort();
+  currentPackageFingerprint = {
+    imageCount: sortedNames.length,
+    firstImage: sortedNames[0] || '',
+    lastImage: sortedNames[sortedNames.length - 1] || ''
+  };
+
+  let saved = {};
+  try {
+    const raw = localStorage.getItem('aura_team_review_state');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.fingerprint) {
+        if (parsed.fingerprint.imageCount === currentPackageFingerprint.imageCount &&
+            parsed.fingerprint.firstImage === currentPackageFingerprint.firstImage &&
+            parsed.fingerprint.lastImage === currentPackageFingerprint.lastImage) {
+          saved = parsed.state || {};
+        } else {
+          console.warn('Ignoring localStorage: fingerprint mismatch', parsed.fingerprint, currentPackageFingerprint);
+        }
+      } else {
+        console.warn('Ignoring un-fingerprinted legacy localStorage to prevent data corruption');
+      }
+    }
+  } catch(e) { console.warn('Failed to load localStorage', e); }
+
+  for (const item of allImages) {
+    const name = item.name;
+    const stem = name.replace(/\.[^/.]+$/, '').toLowerCase();
+    const draftBoxes = draftLabelsMap[stem] ? JSON.parse(JSON.stringify(draftLabelsMap[stem])) : [];
+    const draftCount = draftBoxes.length;
+
+    if (saved[name]) {
+      reviewState[name] = saved[name];
+      // Ground truth draft count: ALWAYS use draftLabelsMap count
+      reviewState[name].boxesBefore = draftCount;
+    } else {
+      let v = '';
+      let isPrefilled = false;
+      if (item.prefill_verdict === 'OK' || item.prefill_verdict === 'FIX') {
+        v = item.prefill_verdict;
+        isPrefilled = true;
+      }
+      reviewState[name] = {
+        verdict: v,
+        isPrefilled: isPrefilled,
+        reason: '',
+        note: '',
+        boxes: draftBoxes,
+        boxesBefore: draftCount,
+        boxesDeleted: 0,
+        boxesAdded: 0,
+        classChanges: 0,
+        reviewedAt: ''
+      };
+    }
+  }
+}
+
+// --- Sharding & Filtering ---
+function onReviewerConfigChange() {
+  applyFilters();
+}
+
+function getSortedImages() {
+  const splitPriority = { 'test': 0, 'val': 1, 'train': 2, 'clutch_set': 3 };
+  const tierPriority = { 'manual_check': 0, 'manual_review': 1, 'auto_cleaned': 2 };
+
+  const sorted = [...allImages].sort((a, b) => {
+    const spA = splitPriority[a.split] !== undefined ? splitPriority[a.split] : 9;
+    const spB = splitPriority[b.split] !== undefined ? splitPriority[b.split] : 9;
+    if (spA !== spB) return spA - spB;
+
+    if (a.split === 'test') {
+      const trA = tierPriority[a.tier] !== undefined ? tierPriority[a.tier] : 9;
+      const trB = tierPriority[b.tier] !== undefined ? tierPriority[b.tier] : 9;
+      if (trA !== trB) return trA - trB;
+    }
+
+    return a.name.localeCompare(b.name);
+  });
+  return sorted;
+}
+
+function applyFilters() {
+  const sorted = getSortedImages();
+  const k = parseInt(document.getElementById('shard-k').value, 10) || 1;
+  const n = parseInt(document.getElementById('shard-n').value, 10) || 1;
+  const filterSplit = document.getElementById('filter-split').value;
+  const filterVerdict = document.getElementById('filter-verdict').value;
+
+  // 1. Sharding partition: position mod N == k - 1
+  const sharded = sorted.filter((item, idx) => (idx % n) === (k - 1));
+
+  // 2. Attribute filters
+  filteredImages = sharded.filter(item => {
+    if (filterSplit !== 'all' && item.split !== filterSplit) return false;
+    const st = reviewState[item.name] || {};
+    const curVerdict = st.verdict || '';
+    if (filterVerdict === 'unreviewed' && curVerdict !== '') return false;
+    if (filterVerdict !== 'all' && filterVerdict !== 'unreviewed' && curVerdict !== filterVerdict) return false;
+    return true;
+  });
+
+  updateProgressStats(sharded);
+
+  if (filteredImages.length > 0) {
+    currentIndex = 0;
+    loadImage(filteredImages[currentIndex]);
+  } else {
+    currentIndex = -1;
+    clearViewer();
+  }
+}
+
+function updateProgressStats(shardedList) {
+  let reviewed = 0;
+  for (const item of shardedList) {
+    const st = reviewState[item.name];
+    if (st && st.verdict && !st.isPrefilled) reviewed++;
+    else if (st && st.verdict && st.isPrefilled) reviewed++;
+  }
+  const total = shardedList.length;
+  const pct = total > 0 ? Math.round((reviewed / total) * 100) : 0;
+  document.getElementById('progress-reviewed').textContent = reviewed;
+  document.getElementById('progress-total').textContent = total;
+  document.getElementById('progress-percent').textContent = `${pct}%`;
+}
+
+// --- Canvas & Viewer ---
+function clearViewer() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  document.getElementById('info-left').textContent = 'No images match filter';
+  document.getElementById('info-verdict').textContent = '-';
+  document.getElementById('info-right').textContent = '0 / 0';
+  renderBoxList();
+}
+
+function loadImage(item) {
+  if (!item) return;
+  const blobUrl = imageBlobMap[item.name];
+  if (!blobUrl) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(`Image file not found: ${item.name}`, 20, 40);
+    updateHeaderInfo(item);
+    renderBoxList();
+    return;
+  }
+
+  const img = new Image();
+  img.onload = () => {
+    currentLoadedImage = img;
+    currentImageWidth = img.naturalWidth || img.width;
+    currentImageHeight = img.naturalHeight || img.height;
+    
+    // Fit canvas to viewport maintaining aspect ratio
+    const container = document.getElementById('viewer-container');
+    const maxW = container.clientWidth - 40;
+    const maxH = container.clientHeight - 60;
+    
+    let drawW = currentImageWidth;
+    let drawH = currentImageHeight;
+    const scale = Math.min(maxW / drawW, maxH / drawH, 1.0);
+    drawW = Math.round(drawW * scale);
+    drawH = Math.round(drawH * scale);
+
+    canvas.width = drawW;
+    canvas.height = drawH;
+    
+    selectedBoxIndex = -1;
+    hoveredBoxIndex = -1;
+    boxListHoveredIndex = -1;
+    undoStack = [];
+    redoStack = [];
+
+    // v2: reset zoom/pan on image change
+    zoomLevel = 1;
+    panX = 0;
+    panY = 0;
+    updateZoomIndicator();
+    hideClassPopup();
+
+    updateHeaderInfo(item);
+    drawScene();
+    renderBoxList();
+  };
+  img.src = blobUrl;
+}
+
+function updateHeaderInfo(item) {
+  const st = reviewState[item.name] || {};
+  document.getElementById('info-left').innerHTML = `<b>${item.name}</b> | split: ${item.split} | tier: ${item.tier || '-'} | low_res: ${item.low_res}`;
+  
+  const vEl = document.getElementById('info-verdict');
+  const v = st.verdict || '';
+  if (!v) {
+    vEl.textContent = 'UNREVIEWED';
+    vEl.className = 'info-tag badge-verdict badge-unreviewed';
+  } else {
+    vEl.textContent = st.isPrefilled ? `${v} (prefilled)` : v;
+    let badgeClass = 'badge-unreviewed';
+    if (v === 'OK') badgeClass = 'badge-ok';
+    else if (v === 'FIX') badgeClass = 'badge-fix';
+    else if (v === 'EXCLUDE') badgeClass = 'badge-exclude';
+    if (st.isPrefilled) badgeClass += ' badge-prefilled';
+    vEl.className = `info-tag badge-verdict ${badgeClass}`;
+  }
+
+  document.getElementById('info-right').textContent = `${currentIndex + 1} / ${filteredImages.length}`;
+
+  // Exclude panel visibility
+  const exPanel = document.getElementById('exclude-panel');
+  if (v === 'EXCLUDE') {
+    exPanel.style.display = 'flex';
+    document.getElementById('exclude-reason').value = st.reason || 'cap_only';
+    document.getElementById('exclude-note').value = st.note || '';
+  } else {
+    exPanel.style.display = 'none';
+  }
+}
+
+// --- v2: Zoom / Pan helpers ---
+function updateZoomIndicator() {
+  document.getElementById('zoom-indicator').textContent = `${Math.round(zoomLevel * 100)}%`;
+}
+
+// Convert mouse event to canvas logical coordinates (accounting for zoom/pan)
+function getCanvasCoords(e) {
+  const rect = canvas.getBoundingClientRect();
+  // Screen pixel on canvas element
+  const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
+  // Invert zoom/pan transform: logical = (screen - pan) / zoom
+  return {
+    x: (sx - panX) / zoomLevel,
+    y: (sy - panY) / zoomLevel
+  };
+}
+
+// Convert canvas logical coordinates to screen coordinates on canvas element
+function logicalToScreen(lx, ly) {
+  return {
+    x: lx * zoomLevel + panX,
+    y: ly * zoomLevel + panY
+  };
+}
+
+// --- v2: Draw Scene with Zoom/Pan ---
+function drawScene() {
+  if (!currentLoadedImage) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();
+  // Apply zoom/pan transform
+  ctx.translate(panX, panY);
+  ctx.scale(zoomLevel, zoomLevel);
+
+  ctx.drawImage(currentLoadedImage, 0, 0, canvas.width, canvas.height);
+
+  const item = filteredImages[currentIndex];
+  if (!item) { ctx.restore(); return; }
+  const st = reviewState[item.name];
+  if (!st || !st.boxes) { ctx.restore(); return; }
+
+  const boxes = st.boxes;
+  for (let i = 0; i < boxes.length; i++) {
+    const b = boxes[i];
+    const isSelected = (i === selectedBoxIndex);
+    const isHovered = (i === hoveredBoxIndex) || (i === boxListHoveredIndex);
+    drawBoundingBox(b, i, isSelected, isHovered);
+  }
+
+  // Draw in-progress new box if dragging (in logical coordinates)
+  if (isDragging && newBoxStart) {
+    ctx.strokeStyle = '#00e676';
+    ctx.lineWidth = 2 / zoomLevel;
+    ctx.setLineDash([4 / zoomLevel, 4 / zoomLevel]);
+    ctx.strokeRect(newBoxStart.x, newBoxStart.y, newBoxStart.w, newBoxStart.h);
+    ctx.setLineDash([]);
+  }
+
+  ctx.restore();
+}
+
+function drawBoundingBox(b, index, isSelected, isHovered) {
+  const x = (b.cx - b.w / 2) * canvas.width;
+  const y = (b.cy - b.h / 2) * canvas.height;
+  const w = b.w * canvas.width;
+  const h = b.h * canvas.height;
+
+  const color = CLASS_COLORS[b.class_id % CLASS_COLORS.length] || '#00e676';
+  const lw = (isSelected ? 3 : (isHovered ? 2.5 : 1.8)) / zoomLevel;
+
+  ctx.lineWidth = lw;
+  ctx.strokeStyle = isSelected ? '#ffffff' : color;
+  ctx.fillStyle = isSelected ? 'rgba(255, 255, 255, 0.12)' : (isHovered ? 'rgba(255,255,255,0.08)' : 'rgba(0, 0, 0, 0.05)');
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeRect(x, y, w, h);
+
+  // Class label badge
+  const className = classNames[b.class_id] || `cls_${b.class_id}`;
+  const labelText = `${b.class_id + 1}: ${className}`;
+  const fontSize = Math.max(10, 12 / zoomLevel);
+  ctx.font = `bold ${fontSize}px monospace`;
+  const textW = ctx.measureText(labelText).width + 8 / zoomLevel;
+  const textH = 18 / zoomLevel;
+  const labelY = Math.max(0, y - textH);
+
+  ctx.fillStyle = color;
+  ctx.fillRect(x, labelY, textW, textH);
+  ctx.fillStyle = '#000000';
+  ctx.fillText(labelText, x + 4 / zoomLevel, labelY + 13 / zoomLevel);
+
+  // v2: Resize handles (larger, more visible)
+  if (isSelected) {
+    const handleSize = 8 / zoomLevel;
+    drawHandle(x, y, handleSize);                 // NW
+    drawHandle(x + w, y, handleSize);             // NE
+    drawHandle(x + w, y + h, handleSize);         // SE
+    drawHandle(x, y + h, handleSize);             // SW
+    drawHandle(x + w/2, y, handleSize);           // N
+    drawHandle(x + w, y + h/2, handleSize);       // E
+    drawHandle(x + w/2, y + h, handleSize);       // S
+    drawHandle(x, y + h/2, handleSize);           // W
+  }
+}
+
+function drawHandle(hx, hy, size) {
+  if (size === undefined) size = 8 / zoomLevel;
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#1565c0';
+  ctx.lineWidth = 1.5 / zoomLevel;
+  ctx.fillRect(hx - size/2, hy - size/2, size, size);
+  ctx.strokeRect(hx - size/2, hy - size/2, size, size);
+}
+
+// --- v2: Class Palette Bar ---
+function renderPaletteBar() {
+  const container = document.getElementById('palette-buttons');
+  container.innerHTML = '';
+  container.style.display = 'flex';
+  container.style.gap = '6px';
+  classNames.forEach((name, i) => {
+    const btn = document.createElement('button');
+    btn.className = `palette-btn ${i === activeClassId ? 'active' : ''}`;
+    btn.innerHTML = `<span class="palette-swatch" style="background:${CLASS_COLORS[i % CLASS_COLORS.length]}"></span><b>${i + 1}</b> ${name}`;
+    btn.onclick = () => selectClass(i);
+    container.appendChild(btn);
+  });
+}
+
+// --- Class Legend UI (sidebar) ---
+function renderClassLegend() {
+  // v2: palette bar is the main legend; keep sidebar minimal
+}
+
+function selectClass(id) {
+  if (id >= 0 && id < classNames.length) {
+    activeClassId = id;
+    renderPaletteBar();
+    if (popupVisible) {
+      confirmPopupClass(id);
+      return;
+    }
+    if (selectedBoxIndex >= 0) {
+      const item = filteredImages[currentIndex];
+      const st = reviewState[item.name];
+      if (st && st.boxes[selectedBoxIndex]) {
+        if (st.boxes[selectedBoxIndex].class_id !== id) {
+          pushUndo();
+          st.classChanges++;
+          st.boxes[selectedBoxIndex].class_id = id;
+          markEdited(st);
+          drawScene();
+          renderBoxList();
+        }
+      }
+    }
+  }
+}
+
+// --- v2: Class Popup (after drawing a box) ---
+function showClassPopup(screenX, screenY) {
+  const popup = document.getElementById('class-popup');
+  const grid = document.getElementById('popup-grid');
+  grid.innerHTML = '';
+  classNames.forEach((name, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'popup-class-btn';
+    btn.innerHTML = `<span class="palette-swatch" style="background:${CLASS_COLORS[i % CLASS_COLORS.length]}; width:12px; height:12px; border-radius:2px; display:inline-block;"></span> <b>${i + 1}</b> ${name}`;
+    btn.onclick = (e) => { e.stopPropagation(); confirmPopupClass(i); };
+    grid.appendChild(btn);
+  });
+
+  // Position popup near the box
+  const wrapper = document.getElementById('canvas-wrapper');
+  const wrapRect = wrapper.getBoundingClientRect();
+  const canvasRect = canvas.getBoundingClientRect();
+  const relX = screenX - wrapRect.left;
+  const relY = screenY - wrapRect.top;
+  
+  popup.style.left = Math.min(relX + 10, wrapRect.width - 280) + 'px';
+  popup.style.top = Math.min(relY + 10, wrapRect.height - 120) + 'px';
+  popup.style.display = 'block';
+  popupVisible = true;
+}
+
+function hideClassPopup() {
+  document.getElementById('class-popup').style.display = 'none';
+  popupVisible = false;
+  popupPendingBoxIndex = -1;
+}
+
+function confirmPopupClass(classId) {
+  if (popupPendingBoxIndex >= 0) {
+    const item = filteredImages[currentIndex];
+    const st = reviewState[item.name];
+    if (st && st.boxes[popupPendingBoxIndex]) {
+      st.boxes[popupPendingBoxIndex].class_id = classId;
+      activeClassId = classId;
+      renderPaletteBar();
+      markEdited(st);
+      drawScene();
+      renderBoxList();
+    }
+  }
+  hideClassPopup();
+}
+
+function cancelPopupBox() {
+  // Remove the pending box
+  if (popupPendingBoxIndex >= 0) {
+    const item = filteredImages[currentIndex];
+    const st = reviewState[item.name];
+    if (st && st.boxes[popupPendingBoxIndex]) {
+      st.boxes.splice(popupPendingBoxIndex, 1);
+      st.boxesAdded--;
+      selectedBoxIndex = -1;
+      markEdited(st);
+      drawScene();
+      renderBoxList();
+    }
+  }
+  hideClassPopup();
+}
+
+// --- v2: Box List Panel ---
+function renderBoxList() {
+  const panel = document.getElementById('box-list-panel');
+  const countLabel = document.getElementById('box-count-label');
+  panel.innerHTML = '';
+
+  const item = filteredImages[currentIndex];
+  if (!item) { countLabel.textContent = '0 boxes'; return; }
+  const st = reviewState[item.name];
+  if (!st || !st.boxes) { countLabel.textContent = '0 boxes'; return; }
+
+  countLabel.textContent = `${st.boxes.length} boxes`;
+
+  st.boxes.forEach((b, i) => {
+    const row = document.createElement('div');
+    row.className = `box-list-row ${i === selectedBoxIndex ? 'selected' : ''} ${i === boxListHoveredIndex ? 'highlighted' : ''}`;
+    row.dataset.idx = i;
+
+    const swatch = document.createElement('span');
+    swatch.className = 'box-swatch';
+    swatch.style.background = CLASS_COLORS[b.class_id % CLASS_COLORS.length];
+    row.appendChild(swatch);
+
+    const sel = document.createElement('select');
+    classNames.forEach((name, ci) => {
+      const opt = document.createElement('option');
+      opt.value = ci;
+      opt.textContent = `${ci + 1}: ${name}`;
+      if (ci === b.class_id) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.onchange = (e) => {
+      e.stopPropagation();
+      const newCid = parseInt(sel.value, 10);
+      if (newCid !== b.class_id) {
+        pushUndo();
+        st.classChanges++;
+        b.class_id = newCid;
+        markEdited(st);
+        drawScene();
+        renderBoxList();
+      }
+    };
+    row.appendChild(sel);
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'btn-del-box';
+    delBtn.textContent = '✕';
+    delBtn.title = 'Delete box';
+    delBtn.onclick = (e) => {
+      e.stopPropagation();
+      pushUndo();
+      st.boxes.splice(i, 1);
+      st.boxesDeleted++;
+      if (selectedBoxIndex === i) selectedBoxIndex = -1;
+      else if (selectedBoxIndex > i) selectedBoxIndex--;
+      markEdited(st);
+      drawScene();
+      renderBoxList();
+    };
+    row.appendChild(delBtn);
+
+    // Click to select
+    row.onclick = () => {
+      selectedBoxIndex = i;
+      drawScene();
+      renderBoxList();
+    };
+
+    // Hover to highlight
+    row.onmouseenter = () => {
+      boxListHoveredIndex = i;
+      drawScene();
+    };
+    row.onmouseleave = () => {
+      boxListHoveredIndex = -1;
+      drawScene();
+    };
+
+    panel.appendChild(row);
+  });
+}
+
+// --- Box Editing & Interaction ---
+canvas.addEventListener('mousedown', onMouseDown);
+canvas.addEventListener('mousemove', onMouseMove);
+canvas.addEventListener('mouseup', onMouseUp);
+canvas.addEventListener('wheel', onWheel, { passive: false });
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+window.addEventListener('keydown', onKeyDown);
+window.addEventListener('keyup', onKeyUp);
+
+function onMouseDown(e) {
+  // v2: middle button or space+left = start pan
+  if (e.button === 1 || (spaceHeld && e.button === 0)) {
+    e.preventDefault();
+    isPanning = true;
+    panStartX = e.clientX;
+    panStartY = e.clientY;
+    canvas.style.cursor = 'grabbing';
+    return;
+  }
+
+  if (e.button !== 0) return;
+
+  // If popup is visible, starting another action applies active class first
+  if (popupVisible) {
+    confirmPopupClass(activeClassId);
+  }
+
+  const { x, y } = getCanvasCoords(e);
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+  if (!st) return;
+
+  // 1. Check if clicking on resize handle of selected box
+  if (selectedBoxIndex >= 0 && selectedBoxIndex < st.boxes.length) {
+    const handle = getHandleUnderPoint(st.boxes[selectedBoxIndex], x, y);
+    if (handle) {
+      pushUndo();
+      isResizing = true;
+      activeResizeHandle = handle;
+      dragStartX = x;
+      dragStartY = y;
+      return;
+    }
+  }
+
+  // 2. Check if clicking an existing box to select/move
+  const clickedIdx = getBoxUnderPoint(st.boxes, x, y);
+  if (clickedIdx >= 0) {
+    selectedBoxIndex = clickedIdx;
+    isDragging = true;
+    dragStartX = x;
+    dragStartY = y;
+    pushUndo();
+    drawScene();
+    renderBoxList();
+    return;
+  }
+
+  // 3. Otherwise start drawing new box
+  selectedBoxIndex = -1;
+  isDragging = true;
+  dragStartX = x;
+  dragStartY = y;
+  newBoxStart = { x, y, w: 0, h: 0 };
+  drawScene();
+  renderBoxList();
+}
+
+function onMouseMove(e) {
+  // v2: panning
+  if (isPanning) {
+    const dx = e.clientX - panStartX;
+    const dy = e.clientY - panStartY;
+    panX += dx;
+    panY += dy;
+    panStartX = e.clientX;
+    panStartY = e.clientY;
+    drawScene();
+    return;
+  }
+
+  const { x, y } = getCanvasCoords(e);
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+  if (!st) return;
+
+  if (isResizing && selectedBoxIndex >= 0) {
+    resizeSelectedBox(st.boxes[selectedBoxIndex], activeResizeHandle, x, y);
+    markEdited(st);
+    drawScene();
+    return;
+  }
+
+  if (isDragging) {
+    if (newBoxStart) {
+      // Drawing new box (in logical coords)
+      newBoxStart.w = x - newBoxStart.x;
+      newBoxStart.h = y - newBoxStart.y;
+      drawScene();
+    } else if (selectedBoxIndex >= 0) {
+      // Moving selected box
+      const dx = (x - dragStartX) / canvas.width;
+      const dy = (y - dragStartY) / canvas.height;
+      const b = st.boxes[selectedBoxIndex];
+      b.cx = Math.max(b.w/2, Math.min(1 - b.w/2, b.cx + dx));
+      b.cy = Math.max(b.h/2, Math.min(1 - b.h/2, b.cy + dy));
+      dragStartX = x;
+      dragStartY = y;
+      markEdited(st);
+      drawScene();
+    }
+    return;
+  }
+
+  // Hover detection
+  if (spaceHeld) {
+    canvas.style.cursor = 'grab';
+    return;
+  }
+
+  if (selectedBoxIndex >= 0 && selectedBoxIndex < st.boxes.length) {
+    const handle = getHandleUnderPoint(st.boxes[selectedBoxIndex], x, y);
+    if (handle) {
+      canvas.style.cursor = getHandleCursor(handle);
+      return;
+    }
+  }
+
+  const hoverIdx = getBoxUnderPoint(st.boxes, x, y);
+  if (hoverIdx !== hoveredBoxIndex) {
+    hoveredBoxIndex = hoverIdx;
+    canvas.style.cursor = hoverIdx >= 0 ? 'pointer' : 'crosshair';
+    drawScene();
+  }
+}
+
+function onMouseUp(e) {
+  // v2: end pan
+  if (isPanning) {
+    isPanning = false;
+    canvas.style.cursor = spaceHeld ? 'grab' : 'crosshair';
+    return;
+  }
+
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+
+  if (isDragging && newBoxStart) {
+    const { x, y } = getCanvasCoords(e);
+    let rx = Math.min(newBoxStart.x, x);
+    let ry = Math.min(newBoxStart.y, y);
+    let rw = Math.abs(x - newBoxStart.x);
+    let rh = Math.abs(y - newBoxStart.y);
+
+    // v2: 8x8 pixel minimum (in screen pixels, scale by zoom)
+    if (rw * zoomLevel > 8 && rh * zoomLevel > 8) {
+      pushUndo();
+      const newBox = {
+        class_id: activeClassId,
+        cx: (rx + rw / 2) / canvas.width,
+        cy: (ry + rh / 2) / canvas.height,
+        w: rw / canvas.width,
+        h: rh / canvas.height
+      };
+      st.boxes.push(newBox);
+      st.boxesAdded++;
+      const newIdx = st.boxes.length - 1;
+      selectedBoxIndex = newIdx;
+      markEdited(st);
+
+      // v2: Show class picker popup
+      popupPendingBoxIndex = newIdx;
+      const canvasRect = canvas.getBoundingClientRect();
+      const screenBoxX = canvasRect.left + (rx * zoomLevel + panX) * (canvasRect.width / canvas.width);
+      const screenBoxY = canvasRect.top + (ry * zoomLevel + panY) * (canvasRect.height / canvas.height);
+      showClassPopup(screenBoxX, screenBoxY);
+    }
+    newBoxStart = null;
+  }
+
+  isDragging = false;
+  isResizing = false;
+  activeResizeHandle = null;
+  drawScene();
+  renderBoxList();
+}
+
+// v2: Zoom with scroll wheel
+function onWheel(e) {
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+  const oldZoom = zoomLevel;
+  const delta = e.deltaY > 0 ? 0.9 : 1.1;
+  zoomLevel = Math.max(0.5, Math.min(10, zoomLevel * delta));
+
+  // Zoom around mouse pointer
+  panX = mx - (mx - panX) * (zoomLevel / oldZoom);
+  panY = my - (my - panY) * (zoomLevel / oldZoom);
+
+  updateZoomIndicator();
+  drawScene();
+}
+
+function getBoxUnderPoint(boxes, x, y) {
+  // Check in reverse to pick top-most box
+  for (let i = boxes.length - 1; i >= 0; i--) {
+    const b = boxes[i];
+    const bx = (b.cx - b.w / 2) * canvas.width;
+    const by = (b.cy - b.h / 2) * canvas.height;
+    const bw = b.w * canvas.width;
+    const bh = b.h * canvas.height;
+    if (x >= bx && x <= bx + bw && y >= by && y <= by + bh) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function getHandleUnderPoint(b, x, y) {
+  if (!b) return null;
+  const bx = (b.cx - b.w / 2) * canvas.width;
+  const by = (b.cy - b.h / 2) * canvas.height;
+  const bw = b.w * canvas.width;
+  const bh = b.h * canvas.height;
+  const tol = 10 / zoomLevel;  // v2: scale tolerance with zoom
+
+  const pts = {
+    'nw': [bx, by],
+    'ne': [bx + bw, by],
+    'se': [bx + bw, by + bh],
+    'sw': [bx, by + bh],
+    'n': [bx + bw/2, by],
+    'e': [bx + bw, by + bh/2],
+    's': [bx + bw/2, by + bh],
+    'w': [bx, by + bh/2]
+  };
+
+  for (const h in pts) {
+    const [px, py] = pts[h];
+    if (Math.abs(x - px) <= tol && Math.abs(y - py) <= tol) {
+      return h;
+    }
+  }
+  return null;
+}
+
+function getHandleCursor(handle) {
+  switch(handle) {
+    case 'nw': case 'se': return 'nwse-resize';
+    case 'ne': case 'sw': return 'nesw-resize';
+    case 'n': case 's': return 'ns-resize';
+    case 'e': case 'w': return 'ew-resize';
+    default: return 'crosshair';
+  }
+}
+
+function resizeSelectedBox(b, handle, curX, curY) {
+  let x1 = (b.cx - b.w / 2) * canvas.width;
+  let y1 = (b.cy - b.h / 2) * canvas.height;
+  let x2 = (b.cx + b.w / 2) * canvas.width;
+  let y2 = (b.cy + b.h / 2) * canvas.height;
+
+  curX = Math.max(0, Math.min(canvas.width, curX));
+  curY = Math.max(0, Math.min(canvas.height, curY));
+
+  if (handle.includes('w')) x1 = Math.min(curX, x2 - 5);
+  if (handle.includes('e')) x2 = Math.max(curX, x1 + 5);
+  if (handle.includes('n')) y1 = Math.min(curY, y2 - 5);
+  if (handle.includes('s')) y2 = Math.max(curY, y1 + 5);
+
+  b.w = (x2 - x1) / canvas.width;
+  b.h = (y2 - y1) / canvas.height;
+  b.cx = (x1 + x2) / (2 * canvas.width);
+  b.cy = (y1 + y2) / (2 * canvas.height);
+}
+
+// --- Undo / Redo ---
+function pushUndo() {
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+  if (st) {
+    undoStack.push(JSON.stringify(st.boxes));
+    redoStack = [];
+  }
+}
+
+function undo() {
+  const item = filteredImages[currentIndex];
+  if (!item || !undoStack.length) return;
+  const st = reviewState[item.name];
+  redoStack.push(JSON.stringify(st.boxes));
+  st.boxes = JSON.parse(undoStack.pop());
+  markEdited(st);
+  drawScene();
+  renderBoxList();
+}
+
+function redo() {
+  const item = filteredImages[currentIndex];
+  if (!item || !redoStack.length) return;
+  const st = reviewState[item.name];
+  undoStack.push(JSON.stringify(st.boxes));
+  st.boxes = JSON.parse(redoStack.pop());
+  markEdited(st);
+  drawScene();
+  renderBoxList();
+}
+
+function resetToDraft() {
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const stem = item.name.replace(/\.[^/.]+$/, '');
+  const draft = draftLabelsMap[stem] ? JSON.parse(JSON.stringify(draftLabelsMap[stem])) : [];
+  pushUndo();
+  const st = reviewState[item.name];
+  st.boxes = draft;
+  st.boxesDeleted = 0;
+  st.boxesAdded = 0;
+  st.classChanges = 0;
+  selectedBoxIndex = -1;
+  drawScene();
+  renderBoxList();
+}
+
+// --- Verdict Handling & Persistence ---
+function markEdited(st) {
+  st.verdict = 'FIX';
+  st.isPrefilled = false;
+  st.reviewedAt = new Date().toISOString();
+  saveStateToStorage();
+  updateHeaderInfo(filteredImages[currentIndex]);
+  updateProgressStats(allImages);
+}
+
+function setVerdict(v) {
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+  if (!st) return;
+
+  st.verdict = v;
+  st.isPrefilled = false;
+  st.reviewedAt = new Date().toISOString();
+
+  if (v === 'EXCLUDE' && !st.reason) {
+    st.reason = 'cap_only';
+  }
+
+  saveStateToStorage();
+  updateHeaderInfo(item);
+  updateProgressStats(allImages);
+}
+
+function updateExcludeData() {
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+  if (!st) return;
+  st.reason = document.getElementById('exclude-reason').value;
+  st.note = document.getElementById('exclude-note').value;
+  saveStateToStorage();
+}
+
+function saveStateToStorage() {
+  try {
+    const payload = {
+      fingerprint: currentPackageFingerprint,
+      state: reviewState
+    };
+    localStorage.setItem('aura_team_review_state', JSON.stringify(payload));
+  } catch(e) {
+    console.warn('localStorage autosave failed', e);
+  }
+}
+
+function saveProgressJSON() {
+  const reviewer = document.getElementById('reviewer-name').value || 'reviewer';
+  const data = {
+    reviewer: reviewer,
+    savedAt: new Date().toISOString(),
+    state: reviewState
+  };
+  const jsonStr = JSON.stringify(data, null, 2);
+  const blob = new Blob([jsonStr], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `progress_${reviewer}.json`;
+  a.click();
+}
+
+function loadProgressJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (event) => {
+    try {
+      const data = JSON.parse(event.target.result);
+      if (data && data.state) {
+        reviewState = Object.assign(reviewState, data.state);
+        saveStateToStorage();
+        applyFilters();
+        alert('Progress file loaded successfully!');
+      }
+    } catch(err) {
+      alert('Failed to parse progress JSON: ' + err);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// --- Keyboard Navigation ---
+function onKeyDown(e) {
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+    if (e.key === 'Escape') document.activeElement.blur();
+    return;
+  }
+
+  // v2: Space key for pan mode
+  if (e.key === ' ' || e.code === 'Space') {
+    e.preventDefault();
+    if (!spaceHeld) {
+      spaceHeld = true;
+      canvas.style.cursor = 'grab';
+    }
+    return;
+  }
+
+  // v2: Escape cancels popup or deselects
+  if (e.key === 'Escape') {
+    if (popupVisible) {
+      cancelPopupBox();
+      return;
+    }
+    selectedBoxIndex = -1;
+    drawScene();
+    renderBoxList();
+    return;
+  }
+
+  // 1-7: set class (or confirm popup)
+  if (e.key >= '1' && e.key <= '7') {
+    e.preventDefault();
+    if (popupVisible) {
+      confirmPopupClass(parseInt(e.key, 10) - 1);
+    } else {
+      selectClass(parseInt(e.key, 10) - 1);
+    }
+    return;
+  }
+
+  // v2: Key 0 resets zoom/pan
+  if (e.key === '0') {
+    e.preventDefault();
+    zoomLevel = 1;
+    panX = 0;
+    panY = 0;
+    updateZoomIndicator();
+    drawScene();
+    return;
+  }
+
+  if (e.key === 'Delete' || e.key === 'Backspace') {
+    if (selectedBoxIndex >= 0) {
+      e.preventDefault();
+      const item = filteredImages[currentIndex];
+      const st = reviewState[item.name];
+      pushUndo();
+      st.boxes.splice(selectedBoxIndex, 1);
+      st.boxesDeleted++;
+      selectedBoxIndex = -1;
+      markEdited(st);
+      drawScene();
+      renderBoxList();
+    }
+    return;
+  }
+
+  if (e.ctrlKey && (e.key === 'z' || e.key === 'Z')) {
+    e.preventDefault();
+    undo();
+    return;
+  }
+  if (e.ctrlKey && (e.key === 'y' || e.key === 'Y')) {
+    e.preventDefault();
+    redo();
+    return;
+  }
+
+  if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    nextImage();
+    return;
+  }
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prevImage();
+    return;
+  }
+  if (e.key === 'k' || e.key === 'K') {
+    e.preventDefault();
+    setVerdict('OK');
+    return;
+  }
+  if (e.key === 'f' || e.key === 'F') {
+    e.preventDefault();
+    setVerdict('FIX');
+    return;
+  }
+  if (e.key === 'x' || e.key === 'X') {
+    e.preventDefault();
+    setVerdict('EXCLUDE');
+    return;
+  }
+  if (e.key === 'n' || e.key === 'N') {
+    e.preventDefault();
+    nextUnreviewed();
+    return;
+  }
+  if (e.key === 'g' || e.key === 'G') {
+    e.preventDefault();
+    document.getElementById('goto-filename').focus();
+    return;
+  }
+}
+
+// v2: Key up handler for space
+function onKeyUp(e) {
+  if (e.key === ' ' || e.code === 'Space') {
+    spaceHeld = false;
+    if (!isPanning) {
+      canvas.style.cursor = 'crosshair';
+    }
+  }
+}
+
+function nextImage() {
+  if (currentIndex < filteredImages.length - 1) {
+    hideClassPopup();
+    currentIndex++;
+    loadImage(filteredImages[currentIndex]);
+  }
+}
+
+function prevImage() {
+  if (currentIndex > 0) {
+    hideClassPopup();
+    currentIndex--;
+    loadImage(filteredImages[currentIndex]);
+  }
+}
+
+function nextUnreviewed() {
+  for (let i = currentIndex + 1; i < filteredImages.length; i++) {
+    const item = filteredImages[i];
+    const st = reviewState[item.name];
+    if (!st || !st.verdict) {
+      hideClassPopup();
+      currentIndex = i;
+      loadImage(item);
+      return;
+    }
+  }
+  // wrap around
+  for (let i = 0; i <= currentIndex; i++) {
+    const item = filteredImages[i];
+    const st = reviewState[item.name];
+    if (!st || !st.verdict) {
+      hideClassPopup();
+      currentIndex = i;
+      loadImage(item);
+      return;
+    }
+  }
+  alert('All images in current view have verdicts!');
+}
+
+function gotoFilename() {
+  const query = document.getElementById('goto-filename').value.trim().toLowerCase();
+  if (!query) return;
+  const idx = filteredImages.findIndex(item => item.name.toLowerCase().includes(query));
+  if (idx >= 0) {
+    hideClassPopup();
+    currentIndex = idx;
+    loadImage(filteredImages[currentIndex]);
+  } else {
+    alert(`File matching "${query}" not found in current view.`);
+  }
+}
+
+// --- Export System ---
+function exportData() {
+  const reviewer = document.getElementById('reviewer-name').value.trim() || 'reviewer';
+  const allowPartial = document.getElementById('chk-partial-export').checked;
+
+  // Check if any shown/assigned image is unreviewed
+  const unreviewed = [];
+  for (const item of filteredImages) {
+    const st = reviewState[item.name];
+    if (!st || !st.verdict) {
+      unreviewed.push(item.name);
+    }
+  }
+
+  if (unreviewed.length > 0 && !allowPartial) {
+    alert(`Export Refused: ${unreviewed.length} images are still unreviewed in your current view (e.g. ${unreviewed[0]}).\nComplete all reviews or check "Partial" to export anyway.`);
+    return;
+  }
+
+  // Export Guard (v3): Check for suspicious OK verdicts with 0 boxesBefore
+  let suspiciousOkCount = 0;
+  const suspiciousOkNames = [];
+  for (const item of filteredImages) {
+    const st = reviewState[item.name];
+    if (!st || st.verdict !== 'OK') continue;
+    const stem = item.name.replace(/\.[^/.]+$/, '').toLowerCase();
+    const draftHasBoxes = draftLabelsMap[stem] && draftLabelsMap[stem].length > 0;
+    const noLabelMatched = (draftLabelsMap[stem] === undefined);
+    if (st.boxesBefore === 0 && (draftHasBoxes || noLabelMatched)) {
+      suspiciousOkCount++;
+      suspiciousOkNames.push(item.name);
+    }
+  }
+  if (suspiciousOkCount > 0) {
+    const sample = suspiciousOkNames.slice(0, 5).join(', ');
+    const proceed = confirm(`WARNING: ${suspiciousOkCount} images marked OK have boxes_before=0 but had draft boxes (or missing draft labels)!\nExamples: ${sample}\n\nExporting this may corrupt labels. Do you still wish to proceed?`);
+    if (!proceed) return;
+  }
+
+  // Build verdicts_<reviewer>.csv
+  // Columns: name, split, verdict, reason, note, reviewer, boxes_before, boxes_after, boxes_deleted, boxes_added, class_changes, reviewed_at
+  const verdictRows = [
+    ['name', 'split', 'verdict', 'reason', 'note', 'reviewer', 'boxes_before', 'boxes_after', 'boxes_deleted', 'boxes_added', 'class_changes', 'reviewed_at']
+  ];
+
+  // Build boxes_<reviewer>.csv
+  // Columns: name, class_id, cx, cy, w, h
+  const boxRows = [
+    ['name', 'class_id', 'cx', 'cy', 'w', 'h']
+  ];
+
+  for (const item of filteredImages) {
+    const st = reviewState[item.name];
+    if (!st || !st.verdict) continue;
+
+    const v = st.verdict;
+    const boxesAfter = (v === 'EXCLUDE') ? 0 : st.boxes.length;
+    const noteEscaped = `"${(st.note || '').replace(/"/g, '""')}"`;
+    const reason = st.reason || '';
+    const reviewedAt = st.reviewedAt || new Date().toISOString();
+
+    verdictRows.push([
+      item.name,
+      item.split,
+      v,
+      reason,
+      noteEscaped,
+      reviewer,
+      st.boxesBefore,
+      boxesAfter,
+      st.boxesDeleted,
+      st.boxesAdded,
+      st.classChanges,
+      reviewedAt
+    ]);
+
+    // Add boxes if OK or FIX
+    if (v === 'OK' || v === 'FIX') {
+      for (const b of st.boxes) {
+        boxRows.push([
+          item.name,
+          b.class_id,
+          b.cx.toFixed(6),
+          b.cy.toFixed(6),
+          b.w.toFixed(6),
+          b.h.toFixed(6)
+        ]);
+      }
+    }
+  }
+
+  const verdictsCSV = verdictRows.map(r => r.join(',')).join('\n');
+  const boxesCSV = boxRows.map(r => r.join(',')).join('\n');
+
+  downloadFile(`verdicts_${reviewer}.csv`, verdictsCSV, 'text/csv;charset=utf-8;');
+  setTimeout(() => {
+    downloadFile(`boxes_${reviewer}.csv`, boxesCSV, 'text/csv;charset=utf-8;');
+  }, 250);
+}
+
+function downloadFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// v2: initial palette render
+renderPaletteBar();
+</script>
+</body>
+</html>

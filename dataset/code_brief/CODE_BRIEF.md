@@ -1,0 +1,202 @@
+# Aura Machina — Training & Pipeline Code Brief (For Colab Port)
+
+Generated from live repository and `C:\aura_train` files on 2026-11-29. All numbers in Sections A, C, and E include exact `file:line` citations.
+
+---
+
+## A. Training Settings (`train_full.py`, `args_aura_v1_full.yaml`, `args_aura_clutch_v2_full.yaml`)
+
+| Parameter | `train_full.py` (Model A, 6-class) | `args_aura_v1_full.yaml` | `args_aura_clutch_v2_full.yaml` (Model B, 1-class) |
+| :--- | :--- | :--- | :--- |
+| **Model weights** | `C:\aura_train\weights\yolov10n.pt` (`train_full.py:7`) | `C:\aura_train\weights\yolov10n.pt` (`args_aura_v1_full.yaml:3`) | `C:\aura_train\weights\yolov10n.pt` (`args_aura_clutch_v2_full.yaml:3`) |
+| **Data YAML** | `E:\desktop1\ml\AuraMachina\dataset\yolo_full\data.yaml` (`train_full.py:8`) | `E:\desktop1\ml\AuraMachina\dataset\yolo_full\data.yaml` (`args_aura_v1_full.yaml:4`) | `E:\desktop1\ml\AuraMachina\dataset\yolo_clutch2_full\data.yaml` (`args_aura_clutch_v2_full.yaml:4`) |
+| **imgsz** | `640` (`train_full.py:13`) | `640` (`args_aura_v1_full.yaml:9`) | `640` (`args_aura_clutch_v2_full.yaml:9`) |
+| **epochs** | `81` (`train_full.py:12`) | `81` (`args_aura_v1_full.yaml:5`) | `67` (`args_aura_clutch_v2_full.yaml:5`) |
+| **batch** | `8` (`train_full.py:14`) | `8` (`args_aura_v1_full.yaml:8`) | `8` (`args_aura_clutch_v2_full.yaml:8`) |
+| **workers** | `2` (`train_full.py:15`) | `2` (`args_aura_v1_full.yaml:14`) | `2` (`args_aura_clutch_v2_full.yaml:14`) |
+| **device** | *(not passed; defaults to auto)* | `''` (`args_aura_v1_full.yaml:13`) | `''` (`args_aura_clutch_v2_full.yaml:13`) |
+| **amp** | `True` (`train_full.py:16`) | `true` (`args_aura_v1_full.yaml:29`) | `true` (`args_aura_clutch_v2_full.yaml:29`) |
+| **seed** | `42` (`train_full.py:17`) | `42` (`args_aura_v1_full.yaml:22`) | `0` (`args_aura_clutch_v2_full.yaml:22`) |
+| **deterministic** | *(default)* | `true` (`args_aura_v1_full.yaml:23`) | `true` (`args_aura_clutch_v2_full.yaml:23`) |
+| **val** | `False` (`train_full.py:20`) | `false` (`args_aura_v1_full.yaml:39`) | `false` (`args_aura_clutch_v2_full.yaml:39`) |
+| **patience** | `0` (`train_full.py:21`) | `0` (`args_aura_v1_full.yaml:7`) | `0` (`args_aura_clutch_v2_full.yaml:7`) |
+| **cache** | *(default)* | `false` (`args_aura_v1_full.yaml:12`) | `false` (`args_aura_clutch_v2_full.yaml:12`) |
+| **optimizer** | *(default)* | `auto` (`args_aura_v1_full.yaml:20`) | `auto` (`args_aura_clutch_v2_full.yaml:20`) |
+| **lr0 / lrf** | *(default)* | `0.01` / `0.01` (`args_aura_v1_full.yaml:73-74`) | `0.01` / `0.01` (`args_aura_clutch_v2_full.yaml:73-74`) |
+| **momentum / weight_decay** | *(default)* | `0.937` / `0.0005` (`args_aura_v1_full.yaml:75-76`) | `0.937` / `0.0005` (`args_aura_clutch_v2_full.yaml:75-76`) |
+| **warmup_epochs / momentum / bias_lr** | *(default)* | `3.0` / `0.8` / `0.1` (`args_aura_v1_full.yaml:77-79`) | `3.0` / `0.8` / `0.1` (`args_aura_clutch_v2_full.yaml:77-79`) |
+| **close_mosaic** | *(default)* | `10` (`args_aura_v1_full.yaml:27`) | `10` (`args_aura_clutch_v2_full.yaml:27`) |
+| **mosaic / mixup / cutmix / copy_paste** | *(default)* | `1.0` / `0.0` / `0.0` / `0.0` (`args_aura_v1_full.yaml:105-108`) | `1.0` / `0.0` / `0.0` / `0.0` (`args_aura_clutch_v2_full.yaml:105-108`) |
+| **hsv_h / hsv_s / hsv_v** | *(default)* | `0.015` / `0.7` / `0.4` (`args_aura_v1_full.yaml:94-96`) | `0.015` / `0.7` / `0.4` (`args_aura_clutch_v2_full.yaml:94-96`) |
+| **degrees / translate / scale / shear / perspective** | *(default)* | `0.0` / `0.1` / `0.5` / `0.0` / `0.0` (`args_aura_v1_full.yaml:97-101`) | `0.0` / `0.1` / `0.5` / `0.0` / `0.0` (`args_aura_clutch_v2_full.yaml:97-101`) |
+| **flipud / fliplr / bgr** | *(default)* | `0.0` / `0.5` / `0.0` (`args_aura_v1_full.yaml:102-104`) | `0.0` / `0.5` / `0.0` (`args_aura_clutch_v2_full.yaml:102-104`) |
+| **auto_augment / erasing** | *(default)* | `randaugment` / `0.4` (`args_aura_v1_full.yaml:110-111`) | `randaugment` / `0.4` (`args_aura_clutch_v2_full.yaml:110-111`) |
+| **Custom callbacks / hacks** | None (`train_full.py:1-25`) | `cls_remap: true` (`args_aura_v1_full.yaml:19`) | `cls_remap: true` (`args_aura_clutch_v2_full.yaml:19`) |
+
+Note on other `C:\aura_train\train_*.py` scripts: `train_draft.py`, `train_e1.py`, `train_e2.py`, and `train_e3.py` all use `epochs=100`, `imgsz=640`, `batch=8`, `device=0`, `workers=2`, `amp=True`, `patience=30`, `seed=0`, `deterministic=True`, `plots=True`. `train_e2.py:4` uses `yolov8n.pt` and `train_e3.py:4` uses `yolo11n.pt`; all others use `yolov10n.pt`.
+
+---
+
+## B. Data Layout
+
+Ultralytics expects standard YOLO directory layout under the `path:` root:
+```
+<dataset_root>/
+  data.yaml
+  images/
+    train/   (*.jpg)
+    val/     (*.jpg)
+    test/    (*.jpg, optional)
+  labels/
+    train/   (*.txt, YOLO format: <class_id> <cx> <cy> <w> <h>)
+    val/     (*.txt)
+    test/    (*.txt, optional)
+```
+
+### Exact `data.yaml` Contents
+1. **`dataset/yolo_draft/data.yaml`** (generated by `dataset/make_split.py:530-544`):
+   - `path: E:/desktop1/ml/AuraMachina/dataset/yolo_draft`
+   - `train: images/train`, `val: images/val`, `test: images/test`
+   - `nc: 6`
+   - `names:` `{0: spark_plug, 1: carburetor, 2: air_filter, 3: exhaust, 4: drive_chain, 5: battery}`
+2. **`dataset/yolo_full/data.yaml`** (generated by `reproduction/prepare_full_dataset.py:66-78`):
+   - `path: E:/desktop1/ml/AuraMachina/dataset/yolo_full`
+   - `train: images/train`, `val: images/train` *(points `val` to `images/train` because `train_full.py` sets `val=False`)*
+   - `nc: 6`
+   - `names: ['spark_plug', 'carburetor', 'air_filter', 'exhaust', 'drive_chain', 'battery']`
+3. **`dataset/yolo_clutch2/data.yaml`** (generated by `reproduction/prepare_clutch2_dataset.py:100-108`):
+   - `path: E:/desktop1/ml/AuraMachina/dataset/yolo_clutch2`
+   - `train: images/train`, `val: images/val`
+   - `nc: 1`
+   - `names: ['clutch']`
+
+---
+
+## C. Split Logic (`dataset/make_split.py`)
+
+- **Group formation (`partition_groups`, `make_split.py:158-183`)**:
+  - If there are `>= 3` distinct non-empty `bike` values (`make_split.py:172`), units are grouped by `bike_<bike>` (`make_split.py:180`); otherwise grouped by `grp_<group_id>` (`make_split.py:182`).
+  - `contributor` is explicitly NOT a hard grouping constraint (`make_split.py:164`).
+  - Target split ratios: `10%` test (`0.10`, `make_split.py:186`), `20%` val (`0.20`, `make_split.py:187`), `70%` train (`total - val - test`, `make_split.py:188`), provided there are `>= 3` units (`make_split.py:185`); otherwise `100%` goes to train (`make_split.py:190-192`).
+- **Seed**: Default `seed=42` (`make_split.py:158`, `make_split.py:311`, `make_split.py:399`).
+- **Low-res rule (`make_split.py:195-238`)**:
+  - A unit is `low_res` if `'low_res'` is in `flags` OR `min(width, height) < 640` (`make_split.py:198`).
+  - `low_res` units are excluded from `test` (`make_split.py:206-207`) **unless** `c_test < 10` (`make_split.py:224`) and `target_test > 0` (`c_test < target_test`), in which case `low_res` units are admitted to `test` and tagged `low_res_test` (`make_split.py:230-232`).
+  - `verify_split_constraints` asserts no `group_id` overlap (`make_split.py:282-284`), no `bike` overlap when `>= 3` bikes (`make_split.py:287-293`), and no `low_res` in `test` without `low_res_test` (`make_split.py:274-276`).
+- **`multi_class` handling**: `make_split.py` does **NOT** reference or handle a `multi_class` flag anywhere in the file; it groups each manifest row by its single `r['class']` column (`make_split.py:324`, `make_split.py:446`).
+- **Per-class test minimums**: In `make_splits`, classes with `< 5` test images are flagged `FLAG: test < 5` (`make_split.py:563-564`). In `--dry-run`, any active class with `0` images in `val` or `test` causes `sys.exit(1)` (`make_split.py:384-393`).
+- **Output folders**: Default `--output-dir` is `dataset/yolo` (`make_split.py:740`); when `--allow-unreviewed` is passed, it overrides `output_dir` to `dataset/yolo_draft` (`make_split.py:402`). Creates `images/{train,val,test}` and `labels/{train,val,test}` (`make_split.py:464-466`).
+- **CLI flags (`make_split.py:737-745`)**:
+  - `--roboflow-dir`: Path to Roboflow/prelabel YOLO export folder
+  - `--manifest`: Path to `manifest.csv` (default `'dataset/manifest.csv'`)
+  - `--output-dir`: Output directory (default `'dataset/yolo'`)
+  - `--allow-unreviewed`: Boolean flag; bypasses human-verified check and writes 6-class draft dataset to `dataset/yolo_draft/`
+  - `--self-test`: Run 6 internal self-tests
+  - `--dry-run`: Run dry-run split table from `manifest.csv` only
+
+---
+
+## D. Class Handling
+
+- **Single source of truth for 7-class inference**: `dataset/pipeline/class_names.json` (`["spark_plug", "carburetor", "air_filter", "exhaust", "drive_chain", "battery", "clutch"]`, IDs `0..6`).
+- **Remapping by name**:
+  - `make_split.py:106-122` (`build_class_remap`): maps source `data.yaml` class IDs to `target_classes` by **name** (`target_lookup = {name: idx ...}`), setting dropped classes (e.g. `clutch`, `cdi_unit` in 6-class draft mode) to `None` so their label lines are omitted (`make_split.py:515-517`).
+  - `aura_pipeline.py:68-89`: keeps Model A IDs `0..5` as-is and hard-maps Model B ID `0` to `cid = 6` (`clutch`).
+- **Files with hard-coded class lists (file & line numbers)**:
+  - `dataset/pipeline/class_names.json:1-9` (7-class list)
+  - `dataset/pipeline/aura_pipeline.py:35` (7-class fallback list) and `aura_pipeline.py:98` (`["carburetor", "air_filter"]`)
+  - `dataset/make_split.py:29-38` (`FROZEN_CLASSES`, 8 classes including `cdi_unit` at index 6) and `make_split.py:40-47` (`DRAFT_6_CLASSES`, 6 classes)
+  - `dataset/stage_and_manifest.py:12-33` (`FROZEN_CLASSES`, `CLASS_MAP_P1`, `CLASS_MAP_P2`)
+  - `dataset/check_package.py:35` (7-class `expected_classes`)
+  - `dataset/team_review/classes.txt:1-7` (7-class list)
+  - `dataset/team_review/merge_team_review.py:23-24` (`CLASS_NAMES_6`, `CLASS_NAMES_7`)
+  - `dataset/team_review/review_tool.html:552-554` and `dataset/team_review/personal_template.html:530` (7-class `CLASS_NAMES_DEFAULT`)
+  - `dataset/yolo_draft/data.yaml:6-12` (6 classes), `dataset/yolo_full/data.yaml:9` (6 classes), `dataset/yolo_clutch2/data.yaml:5` (1 class `['clutch']`)
+  - `model_prep/scripts/prepare_yolo_tflite.py:17` (stale 8-class list: `["Bearing", "Gear", "Shaft", "Bolt", "Coupling", "Seal", "Pulley", "Bracket"]`)
+  - `android_app/.../domain/model/Detection.kt:17-26` (`MachineComponent` enum: `Alternator`, `Radiator`, `TimingChainCover`, `AirFilterBox`, `SparkPlug`, `DriveBelt`, `OilFilter`, `Battery` — mismatches the 7-class bike-part names except `SparkPlug`/`Battery`/`AirFilterBox`)
+
+---
+
+## E. Pipeline (`dataset/pipeline/aura_pipeline.py`)
+
+- **Model loading (`DualModelDetector.__init__`, `aura_pipeline.py:189-218`)**:
+  - Uses `from ultralytics import YOLO` (`aura_pipeline.py:190`).
+  - Model A default: `<repo_root>/dataset/models/aura_v1_full_20261101_last.pt` (`aura_pipeline.py:194`).
+  - Model B default: globs `*clutch_v2_full*last.pt` in `dataset/models/` (`aura_pipeline.py:197`), falls back to `*clutch*last.pt` (`aura_pipeline.py:201`), then `C:\aura_train\runs\aura_clutch_v2_full\weights\last.pt` (`aura_pipeline.py:205`).
+- **Inference (`detect`, `aura_pipeline.py:220-243`)**:
+  - Both models run `predict(img_input, conf=..., imgsz=640, verbose=False)` (`aura_pipeline.py:225, 234`).
+  - Default confidence thresholds: `conf_a=0.25`, `conf_b=0.25` (`aura_pipeline.py:220`, CLI `--conf-a` `0.25` at `aura_pipeline.py:265`, `--conf-b` `0.25` at `aura_pipeline.py:266`).
+  - Input size: `imgsz=640` (`aura_pipeline.py:225, 234`).
+  - Ultralytics `predict` returns post-NMS `res.boxes` (`xyxy`, `conf`, `cls`). Underlying ONNX export shapes noted in `RUNLOG.md` are `[1, 10, 8400]` (Model A, 6 classes) and `[1, 5, 8400]` (Model B, 1 class).
+- **Merge & NMS thresholds (`cross_model_nms`, `aura_pipeline.py:58-122`)**:
+  - Model B `class_id` is remapped to `6` (`clutch`) (`aura_pipeline.py:81`).
+  - **Rule (i) Engine Cover Override**: Any Model B box with `conf >= t_b` (default `0.5`, `aura_pipeline.py:58`, CLI `--tb 0.5` at `aura_pipeline.py:267`) suppresses any Model A box of class `carburetor` or `air_filter` (`aura_pipeline.py:98`) with `IoU >= 0.5` (`iou_override_thresh=0.5`, `aura_pipeline.py:58, 100`).
+  - **Rule (ii) Standard Cross-Model NMS**: Remaining overlapping A/B pairs with `IoU >= 0.6` (`iou_cross_thresh=0.6`, `aura_pipeline.py:58, 111`) keep the higher-confidence detection (`aura_pipeline.py:112-115`).
+  - Merged detections are sorted descending by `conf` (`aura_pipeline.py:121`).
+
+---
+
+## F. Export (`model_prep/scripts/prepare_yolo_tflite.py` & ONNX Export)
+
+Step-by-step in `model_prep/scripts/prepare_yolo_tflite.py:28-49`:
+1. Parses `--weights` (required `.pt`), `--calibration-data` (required Ultralytics `.yaml`), and `--image-size` (default `640`, `prepare_yolo_tflite.py:22-24`).
+2. Validates both files exist via `require_file` and ensures `android_app/app/src/main/assets/models` exists (`prepare_yolo_tflite.py:30-32`, `config.py:9`).
+3. Loads `YOLO(str(weights))` and calls `model.export(format="tflite", int8=True, imgsz=args.image_size, data=str(calibration), nms=True)` (`prepare_yolo_tflite.py:34-43`).
+   - **opset**: Not set in `prepare_yolo_tflite.py` (TFLite export). Separately, ONNX export in `reproduction/train_clutch_v2_full.py:43` uses `format="onnx", opset=12, imgsz=640`.
+   - **INT8 calibration source**: Passed via `--calibration-data` YAML (`prepare_yolo_tflite.py:23, 40`).
+   - **Output file name**: Copies exported `.tflite` to `android_app/app/src/main/assets/models/yolov10n_int8.tflite` (`prepare_yolo_tflite.py:45-46`, `config.py:15`) and updates `model_manifest.json`.
+   - **Note**: `prepare_yolo_tflite.py:17` prints stale `CLASSES` (`Bearing`, `Gear`, etc.), though `model.export` embeds whatever the `.pt` was trained on. No Windows-only calls in `prepare_yolo_tflite.py` itself, though TFLite export requires `tensorflow` (which is **NOT** installed in `C:\aura_train\venv`).
+
+---
+
+## G. Android (`TfliteVisionModule.kt`, `ModelConfig.kt`, `Detection.kt`)
+
+- **Model & Labels**: `models/yolov10n_int8.tflite` (`ModelConfig.kt:4`) and `labels/coco_labels.txt` (`ModelConfig.kt:5`).
+- **Input**: `visionInputSize = 640` (`ModelConfig.kt:10`), `640 x 640 x 3` RGB `ByteBuffer` (`uint8` bytes, `TfliteVisionModule.kt:68-78`).
+- **Expected Output Tensor Shape**: `Array(1) { Array(300) { FloatArray(6) } }` -> **`[1, 300, 6]`** (`TfliteVisionModule.kt:54`).
+- **Box Decoding**: Expects **post-NMS** detections (`nms=True` during export, NOT raw `[1, N, 8400]`). Each of the 300 rows is `[left, top, right, bottom, confidence, classIndex]` normalized `0..1`, scaled by `imageWidth` / `imageHeight` (`TfliteVisionModule.kt:85-102`).
+- **Threshold**: `confidence < 0.35f` is filtered out (`TfliteVisionModule.kt:88`).
+- **Class Mapping**: `classIndex = row[5].toInt()` indexes `labels` loaded from `labels/coco_labels.txt` (`TfliteVisionModule.kt:40, 86-87`), then matches against `MachineComponent.entries` by `displayName` or `name` (`TfliteVisionModule.kt:89-92`).
+- **Shape Compatibility**:
+  - **Does NOT match raw `[1, 10, 8400]` (6 classes) or `[1, 5, 8400]` (1 class)** — Android expects `[1, 300, 6]` (post-NMS). Exporting with `nms=True` (as `prepare_yolo_tflite.py:41` does) produces `[1, 300, 6]` regardless of class count (`6`, `1`, or `13`).
+  - **What must change for `[1, 17, 8400]` (13 classes)**: If exported with `nms=True`, output stays `[1, 300, 6]`, so only `labels/coco_labels.txt` and `MachineComponent` enum (`Detection.kt:17-26`) need the 13 class names. If consuming raw `[1, 17, 8400]` without `nms=True`, `TfliteVisionModule.kt` would need to change `output` shape to `Array(1) { Array(17) { FloatArray(8400) } }` and implement `[cx, cy, w, h, class_0..class_12]` decoding + NMS in Kotlin.
+
+---
+
+## H. Hard-Coded Paths and Platform Assumptions
+
+- **Absolute Windows paths**:
+  - `C:\aura_train\train_full.py:7, 8, 19` (`C:\aura_train\weights\yolov10n.pt`, `E:\desktop1\ml\AuraMachina\dataset\yolo_full\data.yaml`, `C:\aura_train\runs`)
+  - `C:\aura_train\train_draft.py:4, 6, 16`, `train_e1.py:4, 6, 16`, `train_e2.py:4, 6, 17`, `train_e3.py:4, 6, 17` (same `C:\aura_train\...` and `E:/desktop1/ml/...` paths)
+  - `dataset/yolo_draft/data.yaml:1`, `dataset/yolo_full/data.yaml:4`, `dataset/yolo_clutch2/data.yaml:1` (`path: E:/desktop1/ml/AuraMachina/dataset/...` — **must be rewritten for Colab Linux paths!**)
+  - `dataset/pipeline/aura_pipeline.py:205` (fallback `C:\aura_train\runs\aura_clutch_v2_full\weights\last.pt`)
+  - `reproduction/train_clutch_v2_full.py:17, 30, 37` (`C:\aura_train\...`)
+- **`if __name__ == "__main__"`**: Present in `train_full.py:4`, `train_draft.py:3`, `train_e1.py:3`, `train_e2.py:3`, `train_e3.py:3`, `make_split.py:766`, `aura_pipeline.py:296`, `prepare_yolo_tflite.py:52`, `train_yolo.py:30` (required on Windows for multiprocessing DataLoader; harmless on Linux).
+- **Windows-only / Colab breakage risks**:
+  1. `data.yaml` `path:` fields point to `E:/desktop1/ml/AuraMachina/...` (will fail on Colab unless updated to `/content/...`).
+  2. `train_*.py` scripts hard-code `C:\aura_train\weights\...` and `C:\aura_train\runs`.
+  3. `train_full.py` relies on `workers=2` and `batch=8` for local GPU; Colab T4 can use `workers=2` (Linux fork/spawn works).
+
+---
+
+## I. Dependencies (`C:\aura_train\venv`)
+
+Saved in [`dataset/code_brief/pip_freeze.txt`](file:///E:/desktop1/ml/AuraMachina/dataset/code_brief/pip_freeze.txt) (72 packages). Key versions:
+- **Python**: `3.13.9`
+- **ultralytics**: `8.4.194` (`ultralytics-platform==0.1.102`, `ultralytics-thop==2.2.3`)
+- **torch**: `2.14.1+cu130` (`torchvision==0.29.1+cu130`)
+- **onnx**: `1.23.2` (`onnxslim==0.1.98`)
+- **onnxruntime**: `1.31.1`
+- **opencv-python**: `5.0.0.93`
+- **numpy**: `2.5.4`
+- **pillow**: `13.0.0`
+- **PyYAML**: `6.0.3`
+- **tensorflow**: **NOT INSTALLED** in `C:\aura_train\venv`.
+
+---
+
+## J. What I Could Not Determine / NOT RUN
+
+- `C:\aura_train\dataset\yolo_clutch2_full\data.yaml` (referenced by `args_aura_clutch_v2_full.yaml:4` at `E:\desktop1\ml\AuraMachina\dataset\yolo_clutch2_full\data.yaml`): let's note that only `yolo_draft`, `yolo_full`, and `yolo_clutch2` `data.yaml` files were requested and copied.
+- No training or TFLite export was run (per read-only brief rules).
+- `tensorflow` version is unknown in `C:\aura_train\venv` because it is not installed there.

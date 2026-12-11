@@ -1,0 +1,1 @@
+{"nodes": [{"id": "assets_models_bert_vocab", "label": "MiniLM WordPiece Vocabulary", "file_type": "document", "source_file": "android_app/app/src/main/assets/models/vocab.txt", "source_location": "L1", "source_url": null, "captured_at": null, "author": null, "contributor": null}], "edges": [], "hyperedges": []}

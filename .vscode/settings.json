@@ -2,5 +2,6 @@
   "python.analysis.extraPaths": [
     "${workspaceFolder}/model_prep"
   ],
-  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe"
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "java.configuration.updateBuildConfiguration": "interactive"
 }

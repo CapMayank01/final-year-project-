@@ -1,0 +1,6 @@
+WARNING: UNREVIEWED DRAFT LABELS
+================================
+This dataset was created with --allow-unreviewed from model-drafted prelabels.
+These labels have NOT been human-verified and are intended solely for pipeline validation,
+draft training, and end-to-end integration testing.
+Classes (6): spark_plug, carburetor, air_filter, exhaust, drive_chain, battery.

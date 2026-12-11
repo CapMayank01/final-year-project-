@@ -1,0 +1,1 @@
+{"nodes": [{"id": "assets_labels_coco_and_k10b", "label": "Object Detection Label Sets", "file_type": "document", "source_file": "android_app/app/src/main/assets/labels/k10b_labels.txt", "source_location": "L1", "source_url": null, "captured_at": null, "author": null, "contributor": null}], "edges": [], "hyperedges": []}

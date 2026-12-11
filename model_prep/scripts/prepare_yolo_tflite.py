@@ -9,12 +9,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ultralytics import YOLO
 
-from aura_model_prep.config import ASSETS, MODEL_ASSETS, ensure_asset_dirs
+from aura_model_prep.config import ANDROID_ASSETS, ASSETS, MODEL_ASSETS, ensure_asset_dirs
 from aura_model_prep.io import require_file
 from aura_model_prep.manifest import manifest_entry, update_manifest
-
-
-CLASSES = ["Bearing", "Gear", "Shaft", "Bolt", "Coupling", "Seal", "Pulley", "Bracket"]
 
 
 def parse_args() -> argparse.Namespace:
@@ -46,7 +43,9 @@ def main() -> None:
     shutil.copy2(exported, target)
     update_manifest(manifest_entry("yolo_vision", target, "YOLOv10n INT8 TFLite component detector"))
     print(f"Exported {target}")
-    print(f"Classes: {', '.join(CLASSES)}")
+    labels_path = ANDROID_ASSETS / "labels" / "coco_labels.txt"
+    labels = [line.strip() for line in labels_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    print(f"Classes ({len(labels)}): {', '.join(labels)}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,193 @@
+[
+  {
+    "name": "audit_yolo_draft.py",
+    "location": "_archive/2026-11-17/scripts/",
+    "uses_rel_to_self": false,
+    "issues": [],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "build_review_pack.py",
+    "location": "_archive/2026-11-17/scripts/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L11: BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\"))"
+    ],
+    "status": "BREAKS from _archive (expects __file__/.. to be repo root, but is 3 levels deep)"
+  },
+  {
+    "name": "build_test_triage.py",
+    "location": "_archive/2026-11-17/scripts/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L11: project_root = Path(__file__).resolve().parent.parent",
+      "L271: <div id=\"filename\" class=\"filename\">loading...</div>"
+    ],
+    "status": "BREAKS from _archive (expects __file__/.. to be repo root, but is 3 levels deep)"
+  },
+  {
+    "name": "clean_train_labels.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L10: BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\"))"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "eval_and_export_run.py",
+    "location": "_archive/2026-11-17/scripts/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L99: print(f\"\\nExporting ONNX for {run_name} (imgsz=640, opset=12)...\")"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "finalize_phase3.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L17: project_root = Path(__file__).resolve().parent.parent"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "label_clutch.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L50: project_root = Path(__file__).resolve().parent.parent"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "monitor_run.py",
+    "location": "_archive/2026-11-17/scripts/",
+    "uses_rel_to_self": false,
+    "issues": [],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "prepare_clutch2_dataset.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L9: repo_root = Path(__file__).resolve().parent.parent"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "prepare_clutch2_full.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L6: repo_root = Path(__file__).resolve().parent.parent"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "prepare_clutch_yolo.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L6: repo_root = Path(__file__).resolve().parent.parent"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "prepare_full_dataset.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L16: project_root = Path(__file__).resolve().parent.parent",
+      "L28: print(f\"Building dataset/yolo_full using winner_source={args.winner_source}...\")"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "prepare_roboflow_upload.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L10: BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\"))",
+      "L84: print(\"\\nROBOFLOW_API_KEY detected. Attempting automated upload...\")"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "run_pipeline_eval.py",
+    "location": "_archive/2026-11-17/scripts/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L10: repo_root = Path(__file__).resolve().parent.parent",
+      "L11: sys.path.insert(0, str(repo_root / \"dataset\" / \"pipeline\"))"
+    ],
+    "status": "BREAKS from _archive (expects __file__/.. to be repo root, but is 3 levels deep)"
+  },
+  {
+    "name": "run_pipeline_eval_v2.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L9: repo_root = Path(__file__).resolve().parent.parent",
+      "L10: sys.path.insert(0, str(repo_root / \"dataset\" / \"pipeline\"))"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "stage_clutch.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L64: project_root = Path(__file__).resolve().parent.parent",
+      "L85: print(\"Extracting untouched originals to dataset/raw/engine_cover/...\")"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "test_triage_playwright.py",
+    "location": "_archive/2026-11-17/scripts/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L15: project_root = Path(__file__).resolve().parent.parent"
+    ],
+    "status": "BREAKS from _archive (expects __file__/.. to be repo root, but is 3 levels deep)"
+  },
+  {
+    "name": "train_clutch_full.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L9: repo_root = Path(__file__).resolve().parent.parent"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "train_clutch_v0.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": false,
+    "issues": [],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "train_clutch_v2.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L8: repo_root = Path(__file__).resolve().parent.parent",
+      "L33: print(f\"\\nEvaluating {best_pt}...\")",
+      "L48: print(f\"\\nFound {len(negative_images)} val negative images. Evaluating false positives...\")"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  },
+  {
+    "name": "train_clutch_v2_full.py",
+    "location": "reproduction/",
+    "uses_rel_to_self": true,
+    "issues": [
+      "L9: repo_root = Path(__file__).resolve().parent.parent"
+    ],
+    "status": "WORKS (CWD-dependent or same depth in reproduction/)"
+  }
+]

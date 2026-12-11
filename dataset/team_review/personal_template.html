@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Machina - Personal Review Tool</title>
+<style>
+  :root {
+    --bg-main: #121212;
+    --bg-panel: #1e1e1e;
+    --bg-header: #252525;
+    --border: #383838;
+    --text-main: #e0e0e0;
+    --text-muted: #9e9e9e;
+    --accent: #2196f3;
+    --ok-color: #4caf50;
+    --fix-color: #ff9800;
+    --exclude-color: #f44336;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  /* Personal Identity Bar */
+  #personal-identity-bar {
+    background: #1a2a1a;
+    border-bottom: 2px solid #4caf50;
+    padding: 8px 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #81c784;
+    letter-spacing: 0.03em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #personal-identity-bar .identity-sub {
+    font-size: 0.72rem;
+    font-weight: normal;
+    color: #a5d6a7;
+    margin-top: 2px;
+  }
+  #personal-identity-bar .identity-left {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Top Banner & Rules */
+  #rules-banner {
+    background: #1a2733;
+    border-bottom: 1px solid #2c4763;
+    padding: 6px 16px;
+    font-size: 0.82rem;
+    color: #90caf9;
+    line-height: 1.35;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #rules-text { flex: 1; margin-right: 12px; }
+  /* Controls Header */
+  header {
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+  .header-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  label { font-weight: 600; color: var(--text-muted); }
+  input, select, button {
+    background: #2a2a2a;
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+  }
+  input[type="number"] { width: 55px; }
+  input[type="text"] { width: 120px; }
+  button {
+    cursor: pointer;
+    background: #333;
+    transition: background 0.15s;
+  }
+  button:hover { background: #444; }
+  button.primary { background: #1976d2; border-color: #2196f3; }
+  button.primary:hover { background: #1565c0; }
+
+  /* === Class Palette Bar === */
+  #class-palette-bar {
+    background: #1a1a2e;
+    border-bottom: 1px solid var(--border);
+    padding: 4px 16px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+  #class-palette-bar .palette-label {
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+  .palette-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    background: #2a2a3e;
+    color: #ccc;
+    font-size: 0.82rem;
+    transition: all 0.12s;
+    white-space: nowrap;
+  }
+  .palette-btn:hover { background: #3a3a4e; }
+  .palette-btn.active { border-color: #64b5f6; background: #2a3a5e; color: #fff; }
+  .palette-swatch {
+    width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0;
+  }
+
+  /* Main workspace layout */
+  #workspace {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Image viewer container */
+  #viewer-container {
+    flex: 1;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #info-bar {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .info-tag {
+    background: rgba(0,0,0,0.75);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    pointer-events: auto;
+  }
+  .badge-verdict {
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .badge-unreviewed { background: #424242; color: #bbb; }
+  .badge-suggested { background: #ff9800; color: #fff; font-weight: bold; }
+  .badge-ok { background: var(--ok-color); color: #fff; }
+  .badge-fix { background: var(--fix-color); color: #fff; }
+  .badge-exclude { background: var(--exclude-color); color: #fff; }
+  .badge-prefilled { border: 1px dashed #ffd54f; color: #ffd54f; background: rgba(255,213,79,0.15); }
+
+  #canvas-wrapper {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    cursor: crosshair;
+  }
+  #draw-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    color: #aaa;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    pointer-events: none;
+    z-index: 10;
+    white-space: nowrap;
+  }
+  #zoom-indicator {
+    position: absolute;
+    bottom: 30px;
+    right: 12px;
+    background: rgba(0,0,0,0.7);
+    color: #aaa;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* class picker popup */
+  #class-popup {
+    position: absolute;
+    display: none;
+    z-index: 100;
+    background: #2a2a3e;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+  }
+  #class-popup .popup-title {
+    font-size: 0.72rem;
+    color: #aaa;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  #class-popup .popup-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 260px;
+  }
+  .popup-class-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    border: 1px solid #555;
+    cursor: pointer;
+    background: #333;
+    color: #ddd;
+    font-size: 0.78rem;
+    transition: background 0.1s;
+    white-space: nowrap;
+  }
+  .popup-class-btn:hover { background: #444; border-color: #888; }
+
+  /* Right sidebar */
+  #sidebar {
+    width: 300px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+    font-size: 0.82rem;
+    overflow-y: auto;
+  }
+  .section-box {
+    background: #242424;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px;
+  }
+  .section-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #90caf9;
+    display: flex;
+    justify-content: space-between;
+  }
+  .class-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    margin-bottom: 3px;
+    cursor: pointer;
+  }
+  .class-legend-item.active {
+    background: #333;
+    outline: 1px solid #64b5f6;
+  }
+  .class-color-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+  }
+
+  /* Box list panel */
+  #box-list-panel {
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .box-list-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 4px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    border: 1px solid transparent;
+  }
+  .box-list-row:hover { background: #333; }
+  .box-list-row.selected { background: #2a3a5e; border-color: #64b5f6; }
+  .box-list-row.highlighted { background: #3a3a2e; }
+  .box-list-row .box-swatch {
+    width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0;
+  }
+  .box-list-row select {
+    font-size: 0.75rem;
+    padding: 1px 4px;
+    max-width: 100px;
+  }
+  .box-list-row .btn-del-box {
+    background: #c62828;
+    border: none;
+    color: #fff;
+    padding: 1px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.72rem;
+    margin-left: auto;
+  }
+  .box-list-row .btn-del-box:hover { background: #e53935; }
+
+  /* Footer */
+  footer {
+    background: var(--bg-header);
+    border-top: 1px solid var(--border);
+    padding: 6px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- Personal Identity Bar -->
+<div id="personal-identity-bar">
+  <div class="identity-left">
+    <span id="identity-main-text">Loading...</span>
+    <span class="identity-sub">Your progress is saved only in this browser. Use Save progress file and Export to move it.</span>
+  </div>
+  <div id="load-status" style="font-weight:bold; color:#81c784;">Initialising...</div>
+</div>
+
+<!-- Rules Banner -->
+<div id="rules-banner">
+  <div id="rules-text"><strong>Rules:</strong> Loading...</div>
+</div>
+
+<!-- Header Controls -->
+<header>
+  <div class="header-group">
+    <label>Reviewer:</label>
+    <span id="reviewer-name-display" style="font-weight:bold; color:#fff; font-size:0.9rem;"></span>
+  </div>
+  <div class="header-group">
+    <label for="filter-split">Split:</label>
+    <select id="filter-split" onchange="applyFilters()">
+      <option value="all">All</option>
+      <option value="test">test</option>
+      <option value="val">val</option>
+      <option value="train">train</option>
+      <option value="clutch_set">clutch_set</option>
+    </select>
+  </div>
+  <div class="header-group">
+    <label for="filter-verdict">Verdict:</label>
+    <select id="filter-verdict" onchange="applyFilters()">
+      <option value="all">All</option>
+      <option value="unreviewed">Unreviewed</option>
+      <option value="OK">OK</option>
+      <option value="FIX">FIX</option>
+      <option value="EXCLUDE">EXCLUDE</option>
+    </select>
+  </div>
+  <div class="header-group" style="margin-left:auto;">
+    <button onclick="saveProgressJSON()">Save Progress</button>
+    <button onclick="document.getElementById('progress-file-input').click()">Load Progress</button>
+    <input type="file" id="progress-file-input" style="display:none" accept=".json" onchange="loadProgressJSON(event)">
+    <label style="display:flex; align-items:center; gap:4px; margin-left:6px; font-size:0.8rem;">
+      <input type="checkbox" id="chk-partial-export"> Partial
+    </label>
+    <button class="primary" id="btn-export" onclick="exportData()">Export</button>
+  </div>
+</header>
+
+<!-- Class Palette Bar -->
+<div id="class-palette-bar">
+  <span class="palette-label">Class:</span>
+  <div id="palette-buttons"></div>
+</div>
+
+<!-- Main Workspace -->
+<div id="workspace">
+  <div id="viewer-container">
+    <div id="info-bar">
+      <div id="info-left" class="info-tag">No image loaded</div>
+      <div id="info-verdict" class="info-tag badge-verdict badge-unreviewed">UNREVIEWED</div>
+      <div id="info-right" class="info-tag">0 / 0</div>
+    </div>
+    <div id="canvas-wrapper">
+      <canvas id="main-canvas" width="640" height="480"></canvas>
+      <!-- class picker popup -->
+      <div id="class-popup">
+        <div class="popup-title">Pick class (1-7 or click):</div>
+        <div class="popup-grid" id="popup-grid"></div>
+      </div>
+    </div>
+    <!-- draw hint -->
+    <div id="draw-hint">Drag to draw a box · Click a box to select · Delete removes · 1-7 changes class · Scroll to zoom · Space+drag to pan · 0 resets zoom</div>
+    <!-- zoom indicator -->
+    <div id="zoom-indicator">100%</div>
+  </div>
+
+  <div id="sidebar">
+    <!-- Verdict Controls -->
+    <div class="section-box">
+      <div class="section-title">Verdict</div>
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <button id="btn-ok" style="flex:1; background:#2e7d32; border-color:#4caf50;" onclick="setVerdict('OK')">OK (K)</button>
+        <button id="btn-fix" style="flex:1; background:#ef6c00; border-color:#ff9800;" onclick="setVerdict('FIX')">FIX (F)</button>
+        <button id="btn-exclude" style="flex:1; background:#c62828; border-color:#f44336;" onclick="setVerdict('EXCLUDE')">EXCLUDE (X)</button>
+      </div>
+      <div id="exclude-panel" style="display:none; flex-direction:column; gap:6px;">
+        <label for="exclude-reason">Exclude Reason:</label>
+        <select id="exclude-reason" onchange="updateExcludeData()">
+          <option value="cap_only">cap_only</option>
+          <option value="wrong_part">wrong_part</option>
+          <option value="not_in_classes">not_in_classes</option>
+          <option value="blurry">blurry</option>
+          <option value="duplicate">duplicate</option>
+          <option value="other">other</option>
+        </select>
+        <label for="exclude-note">Note:</label>
+        <input type="text" id="exclude-note" style="width:100%" placeholder="Optional note..." oninput="updateExcludeData()">
+      </div>
+    </div>
+
+    <!-- Box List Panel -->
+    <div class="section-box">
+      <div class="section-title">
+        <span>Boxes</span>
+        <span id="box-count-label" style="font-size:0.75rem; color:#ffd54f;">0 boxes</span>
+      </div>
+      <div id="box-list-panel"></div>
+    </div>
+
+    <!-- Box Editing -->
+    <div class="section-box">
+      <div class="section-title">Box Editing</div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <div style="font-size:0.75rem; color:var(--text-muted);">
+          - Click box to select, <b>Del</b> to remove<br>
+          - <b>1-7</b> sets selected class<br>
+          - <b>Drag</b> empty space to draw new box<br>
+          - <b>Drag edge/corners</b> to resize<br>
+          - <b>Ctrl+Z / Ctrl+Y</b> to undo/redo
+        </div>
+        <div style="display:flex; gap:6px; margin-top:4px;">
+          <button style="flex:1" onclick="undo()">Undo</button>
+          <button style="flex:1" onclick="redo()">Redo</button>
+        </div>
+        <button style="margin-top:4px;" onclick="resetToDraft()">Reset to Draft</button>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="section-box">
+      <div class="section-title">Navigation</div>
+      <div style="display:flex; gap:6px; margin-bottom:6px;">
+        <button style="flex:1" onclick="prevImage()">&#8592; Prev (Left)</button>
+        <button style="flex:1" onclick="nextImage()">Next (Right) &#8594;</button>
+      </div>
+      <button style="width:100%; margin-bottom:6px;" onclick="nextUnreviewed()">Next Unreviewed (N)</button>
+      <div style="display:flex; gap:4px;">
+        <input type="text" id="goto-filename" placeholder="Jump to file..." style="flex:1;">
+        <button onclick="gotoFilename()">Go (G)</button>
+      </div>
+    </div>
+
+    <!-- Data & Diagnostics -->
+    <div class="section-box">
+      <div class="section-title">Data</div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <button onclick="copyDiagnostics()">Copy Diagnostics</button>
+        <button onclick="clearSavedProgress()" style="background:#5a2020; border-color:#c62828;">Clear Saved Progress</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer (personal v1) -->
+<footer>
+  <div id="progress-container">Confirmed: <span id="progress-reviewed">0</span> / <span id="progress-total">0</span> (<span id="progress-percent">0%</span>) &nbsp;|&nbsp; <span style="color:#ffb74d;">Suggestions not yet confirmed: <span id="progress-suggestions">0</span></span></div>
+  <div>Auto-saves to localStorage | Press <b>K</b>=OK, <b>F</b>=FIX, <b>X</b>=EXCLUDE, <b>N</b>=Next Unreviewed | personal v1</div>
+</footer>
+
+<script>
+/*__EMBEDDED_DATA__*/
+
+// --- Global State ---
+const CLASS_NAMES_DEFAULT = [
+  "spark_plug", "carburetor", "air_filter", "exhaust", "drive_chain", "battery", "clutch"
+];
+const CLASS_COLORS = [
+  "#e91e63", "#9c27b0", "#3f51b5", "#00bcd4", "#4caf50", "#ffeb3b", "#ff9800"
+];
+
+let classNames = [...CLASS_NAMES_DEFAULT];
+let allImages = [];        // items from EMBEDDED
+let draftLabelsMap = {};   // stem -> array of {class_id, cx, cy, w, h}
+let activeClassId = 0;     // currently selected class (0..6)
+
+// 2.3 Images decoded lazily via Map, at most 5 decoded images
+const imgUrlCache = new Map();           // index -> blob url
+function getImageUrl(i) {
+  if (imgUrlCache.has(i)) return imgUrlCache.get(i);
+  const bin = atob(window.EMBEDDED.items[i].b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+  const url = URL.createObjectURL(new Blob([bytes], {type: "image/jpeg"}));
+  imgUrlCache.set(i, url);
+  // keep at most 5 decoded images: release the oldest
+  if (imgUrlCache.size > 5) {
+    const first = imgUrlCache.keys().next().value;
+    URL.revokeObjectURL(imgUrlCache.get(first));
+    imgUrlCache.delete(first);
+  }
+  return url;
+}
+
+// Working set
+let filteredImages = [];
+let currentIndex = -1;
+
+// Image review state
+let reviewState = {};
+
+// Canvas interaction state
+const canvas = document.getElementById('main-canvas');
+const ctx = canvas.getContext('2d');
+let currentLoadedImage = null;
+let currentImageWidth = 1;
+let currentImageHeight = 1;
+
+let selectedBoxIndex = -1;
+let hoveredBoxIndex = -1;
+let hoverHandle = null;
+let isDragging = false;
+let isResizing = false;
+let dragStartX = 0, dragStartY = 0;
+let newBoxStart = null;
+let activeResizeHandle = null;
+
+// Undo/Redo history stack per image
+let undoStack = [];
+let redoStack = [];
+
+// Zoom & Pan state
+let zoomLevel = 1;
+let panX = 0;
+let panY = 0;
+let isSpacePanning = false;
+let spaceHeld = false;
+let isPanning = false;
+let panStartX = 0, panStartY = 0;
+
+// Class popup state
+let popupPendingBoxIndex = -1;
+let popupVisible = false;
+
+// Box list hover tracking
+let boxListHoveredIndex = -1;
+
+// Fingerprint and reviewer
+let currentPackageFingerprint = '';
+let embeddedReviewer = '';
+
+// --- 2.2 Load Embedded Data ---
+function loadEmbedded() {
+  const E = window.EMBEDDED;
+  if (!E) {
+    document.getElementById('load-status').textContent = 'ERROR: No embedded data!';
+    return;
+  }
+
+  classNames = [...E.classes];
+  currentPackageFingerprint = E.fingerprint;
+  embeddedReviewer = E.reviewer;
+
+  // 2.11 Top bar
+  document.getElementById('identity-main-text').textContent =
+    `REVIEWER: ${E.reviewer} - shard ${E.k} of ${E.n} - personal v1`;
+  document.getElementById('reviewer-name-display').textContent = E.reviewer;
+
+  // Rules banner
+  document.getElementById('rules-text').innerHTML =
+    '<strong>Rules:</strong> ' + escapeHtml(E.rules);
+
+  // Build allImages from E.items keeping item order as given
+  allImages = E.items.map(function(it, idx) {
+    return {
+      _embeddedIndex: idx,
+      name: it.name,
+      split: it.split,
+      class_folder: it.class_folder || '',
+      source_type: it.source_type || '',
+      tier: it.tier || '',
+      low_res: it.low_res,
+      synthetic_suspected: it.synthetic_suspected,
+      prefill_verdict: it.prefill_verdict || ''
+    };
+  });
+
+  // Build draftLabelsMap from embedded boxes (deep copy)
+  draftLabelsMap = {};
+  E.items.forEach(function(it) {
+    const stem = it.name.replace(/\.[^/.]+$/, '').toLowerCase();
+    draftLabelsMap[stem] = (it.boxes || []).map(function(b) {
+      return { class_id: b[0], cx: b[1], cy: b[2], w: b[3], h: b[4] };
+    });
+  });
+
+  renderClassLegend();
+  renderPaletteBar();
+  initReviewState();
+
+  document.getElementById('load-status').textContent = `Loaded (${allImages.length} images)`;
+  applyFilters();
+}
+
+// --- 2.4, 2.5, 2.8 Init Review State ---
+function initReviewState() {
+  const E = window.EMBEDDED;
+  const storageKey = 'aura_personal_' + currentPackageFingerprint;
+  let saved = {};
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.fingerprint === currentPackageFingerprint && parsed.state) {
+        saved = parsed.state;
+      }
+    }
+  } catch(e) { console.warn('Failed to load localStorage', e); }
+
+  for (let idx = 0; idx < allImages.length; idx++) {
+    const item = allImages[idx];
+    const name = item.name;
+    const stem = name.replace(/\.[^/.]+$/, '').toLowerCase();
+    const draftBoxes = draftLabelsMap[stem] ? JSON.parse(JSON.stringify(draftLabelsMap[stem])) : [];
+    // 2.4 boxes_before is the number of items in the embedded draft boxes (E.items[idx].boxes.length)
+    const embeddedDraftCount = (E.items[idx].boxes || []).length;
+
+    if (saved[name]) {
+      const sv = saved[name];
+      reviewState[name] = {
+        verdict: sv.verdict || null,
+        confirmed: !!sv.confirmed,
+        suggested: item.prefill_verdict || null,
+        reason: sv.reason || '',
+        note: sv.note || '',
+        boxes: sv.edited && sv.boxes ? JSON.parse(JSON.stringify(sv.boxes)) : draftBoxes,
+        boxesBefore: embeddedDraftCount,
+        boxesDeleted: sv.boxesDeleted || 0,
+        boxesAdded: sv.boxesAdded || 0,
+        classChanges: sv.classChanges || 0,
+        edited: !!sv.edited,
+        reviewedAt: sv.reviewedAt || ''
+      };
+    } else {
+      // 2.5 Suggestions: prefill_verdict is only a SUGGESTION.
+      // At load set confirmed=false and verdict=null, keep suggested=prefill_verdict.
+      reviewState[name] = {
+        verdict: null,
+        confirmed: false,
+        suggested: item.prefill_verdict || null,
+        reason: '',
+        note: '',
+        boxes: draftBoxes,
+        boxesBefore: embeddedDraftCount,
+        boxesDeleted: 0,
+        boxesAdded: 0,
+        classChanges: 0,
+        edited: false,
+        reviewedAt: ''
+      };
+    }
+  }
+}
+
+// --- Filtering (keeps file's item order, no shard logic) ---
+function applyFilters() {
+  const filterSplit = document.getElementById('filter-split').value;
+  const filterVerdict = document.getElementById('filter-verdict').value;
+
+  filteredImages = allImages.filter(function(item) {
+    if (filterSplit !== 'all' && item.split !== filterSplit) return false;
+    const st = reviewState[item.name] || {};
+    if (filterVerdict === 'unreviewed') {
+      if (st.confirmed) return false;
+    } else if (filterVerdict !== 'all') {
+      if (!st.confirmed || st.verdict !== filterVerdict) return false;
+    }
+    return true;
+  });
+
+  updateProgressStats();
+
+  if (filteredImages.length > 0) {
+    currentIndex = 0;
+    loadImage(filteredImages[currentIndex]);
+  } else {
+    currentIndex = -1;
+    clearViewer();
+  }
+}
+
+// --- 2.6 Progress Counting ---
+function updateProgressStats() {
+  let confirmedCount = 0;
+  let unconfirmedSuggestions = 0;
+  for (let i = 0; i < allImages.length; i++) {
+    const st = reviewState[allImages[i].name];
+    if (st && st.confirmed) {
+      confirmedCount++;
+    } else if (st && !st.confirmed && st.suggested) {
+      unconfirmedSuggestions++;
+    }
+  }
+  const total = allImages.length;
+  const pct = total > 0 ? Math.round((confirmedCount / total) * 100) : 0;
+  document.getElementById('progress-reviewed').textContent = confirmedCount;
+  document.getElementById('progress-total').textContent = total;
+  document.getElementById('progress-percent').textContent = pct + '%';
+  const sugEl = document.getElementById('progress-suggestions');
+  if (sugEl) sugEl.textContent = unconfirmedSuggestions;
+}
+
+// --- Canvas & Viewer ---
+function clearViewer() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  document.getElementById('info-left').textContent = 'No images match filter';
+  document.getElementById('info-verdict').textContent = '-';
+  document.getElementById('info-right').textContent = '0 / 0';
+  renderBoxList();
+}
+
+function loadImage(item) {
+  if (!item) return;
+  const url = getImageUrl(item._embeddedIndex);
+  if (!url) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#fff';
+    ctx.fillText('Image data not found: ' + item.name, 20, 40);
+    updateHeaderInfo(item);
+    renderBoxList();
+    return;
+  }
+
+  const img = new Image();
+  img.onload = function() {
+    currentLoadedImage = img;
+    currentImageWidth = img.naturalWidth || img.width;
+    currentImageHeight = img.naturalHeight || img.height;
+
+    // Fit canvas to viewport
+    const container = document.getElementById('viewer-container');
+    const maxW = container.clientWidth - 40;
+    const maxH = container.clientHeight - 60;
+
+    let drawW = currentImageWidth;
+    let drawH = currentImageHeight;
+    const scale = Math.min(maxW / drawW, maxH / drawH, 1.0);
+    drawW = Math.round(drawW * scale);
+    drawH = Math.round(drawH * scale);
+
+    canvas.width = drawW;
+    canvas.height = drawH;
+
+    selectedBoxIndex = -1;
+    hoveredBoxIndex = -1;
+    boxListHoveredIndex = -1;
+    undoStack = [];
+    redoStack = [];
+
+    zoomLevel = 1;
+    panX = 0;
+    panY = 0;
+    updateZoomIndicator();
+    hideClassPopup();
+
+    updateHeaderInfo(item);
+    drawScene();
+    renderBoxList();
+  };
+  img.src = url;
+}
+
+// --- 2.5 Verdict Badge Display ---
+function updateHeaderInfo(item) {
+  const st = reviewState[item.name] || {};
+  document.getElementById('info-left').innerHTML =
+    `<b>${item.name}</b> | split: ${item.split} | tier: ${item.tier || '-'} | low_res: ${item.low_res}`;
+
+  const vEl = document.getElementById('info-verdict');
+  if (!st.confirmed) {
+    if (st.suggested === 'OK') {
+      vEl.textContent = 'SUGGESTED: OK - confirm';
+      vEl.className = 'info-tag badge-verdict badge-suggested';
+    } else if (st.suggested === 'FIX') {
+      vEl.textContent = 'SUGGESTED: FIX - confirm';
+      vEl.className = 'info-tag badge-verdict badge-suggested';
+    } else {
+      vEl.textContent = 'UNREVIEWED';
+      vEl.className = 'info-tag badge-verdict badge-unreviewed';
+    }
+  } else {
+    const v = st.verdict || 'UNREVIEWED';
+    vEl.textContent = v;
+    let badgeClass = 'badge-unreviewed';
+    if (v === 'OK') badgeClass = 'badge-ok';
+    else if (v === 'FIX') badgeClass = 'badge-fix';
+    else if (v === 'EXCLUDE') badgeClass = 'badge-exclude';
+    vEl.className = `info-tag badge-verdict ${badgeClass}`;
+  }
+
+  document.getElementById('info-right').textContent = `${currentIndex + 1} / ${filteredImages.length}`;
+
+  const exPanel = document.getElementById('exclude-panel');
+  if (st.confirmed && st.verdict === 'EXCLUDE') {
+    exPanel.style.display = 'flex';
+    document.getElementById('exclude-reason').value = st.reason || 'cap_only';
+    document.getElementById('exclude-note').value = st.note || '';
+  } else {
+    exPanel.style.display = 'none';
+  }
+}
+
+// --- Zoom / Pan helpers ---
+function updateZoomIndicator() {
+  document.getElementById('zoom-indicator').textContent = Math.round(zoomLevel * 100) + '%';
+}
+
+function getCanvasCoords(e) {
+  const rect = canvas.getBoundingClientRect();
+  const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
+  return {
+    x: (sx - panX) / zoomLevel,
+    y: (sy - panY) / zoomLevel
+  };
+}
+
+function logicalToScreen(lx, ly) {
+  return {
+    x: lx * zoomLevel + panX,
+    y: ly * zoomLevel + panY
+  };
+}
+
+// --- Draw Scene with Zoom/Pan ---
+function drawScene() {
+  if (!currentLoadedImage) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();
+  ctx.translate(panX, panY);
+  ctx.scale(zoomLevel, zoomLevel);
+
+  ctx.drawImage(currentLoadedImage, 0, 0, canvas.width, canvas.height);
+
+  const item = filteredImages[currentIndex];
+  if (!item) { ctx.restore(); return; }
+  const st = reviewState[item.name];
+  if (!st || !st.boxes) { ctx.restore(); return; }
+
+  const boxes = st.boxes;
+  for (let i = 0; i < boxes.length; i++) {
+    const b = boxes[i];
+    const isSelected = (i === selectedBoxIndex);
+    const isHovered = (i === hoveredBoxIndex) || (i === boxListHoveredIndex);
+    drawBoundingBox(b, i, isSelected, isHovered);
+  }
+
+  if (isDragging && newBoxStart) {
+    ctx.strokeStyle = '#00e676';
+    ctx.lineWidth = 2 / zoomLevel;
+    ctx.setLineDash([4 / zoomLevel, 4 / zoomLevel]);
+    ctx.strokeRect(newBoxStart.x, newBoxStart.y, newBoxStart.w, newBoxStart.h);
+    ctx.setLineDash([]);
+  }
+
+  ctx.restore();
+}
+
+function drawBoundingBox(b, index, isSelected, isHovered) {
+  const x = (b.cx - b.w / 2) * canvas.width;
+  const y = (b.cy - b.h / 2) * canvas.height;
+  const w = b.w * canvas.width;
+  const h = b.h * canvas.height;
+
+  const color = CLASS_COLORS[b.class_id % CLASS_COLORS.length] || '#00e676';
+  const lw = (isSelected ? 3 : (isHovered ? 2.5 : 1.8)) / zoomLevel;
+
+  ctx.lineWidth = lw;
+  ctx.strokeStyle = isSelected ? '#ffffff' : color;
+  ctx.fillStyle = isSelected ? 'rgba(255, 255, 255, 0.12)' : (isHovered ? 'rgba(255,255,255,0.08)' : 'rgba(0, 0, 0, 0.05)');
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeRect(x, y, w, h);
+
+  const className = classNames[b.class_id] || (`cls_${b.class_id}`);
+  const labelText = `${b.class_id + 1}: ${className}`;
+  const fontSize = Math.max(10, 12 / zoomLevel);
+  ctx.font = `bold ${fontSize}px monospace`;
+  const textW = ctx.measureText(labelText).width + 8 / zoomLevel;
+  const textH = 18 / zoomLevel;
+  const labelY = Math.max(0, y - textH);
+
+  ctx.fillStyle = color;
+  ctx.fillRect(x, labelY, textW, textH);
+  ctx.fillStyle = '#000000';
+  ctx.fillText(labelText, x + 4 / zoomLevel, labelY + 13 / zoomLevel);
+
+  if (isSelected) {
+    const handleSize = 8 / zoomLevel;
+    drawHandle(x, y, handleSize);
+    drawHandle(x + w, y, handleSize);
+    drawHandle(x + w, y + h, handleSize);
+    drawHandle(x, y + h, handleSize);
+    drawHandle(x + w/2, y, handleSize);
+    drawHandle(x + w, y + h/2, handleSize);
+    drawHandle(x + w/2, y + h, handleSize);
+    drawHandle(x, y + h/2, handleSize);
+  }
+}
+
+function drawHandle(hx, hy, size) {
+  if (size === undefined) size = 8 / zoomLevel;
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#1565c0';
+  ctx.lineWidth = 1.5 / zoomLevel;
+  ctx.fillRect(hx - size/2, hy - size/2, size, size);
+  ctx.strokeRect(hx - size/2, hy - size/2, size, size);
+}
+
+// --- Class Palette Bar ---
+function renderPaletteBar() {
+  const container = document.getElementById('palette-buttons');
+  container.innerHTML = '';
+  container.style.display = 'flex';
+  container.style.gap = '6px';
+  classNames.forEach(function(name, i) {
+    const btn = document.createElement('button');
+    btn.className = 'palette-btn' + (i === activeClassId ? ' active' : '');
+    btn.innerHTML = `<span class="palette-swatch" style="background:${CLASS_COLORS[i % CLASS_COLORS.length]}"></span><b>${i + 1}</b> ${name}`;
+    btn.onclick = function() { selectClass(i); };
+    container.appendChild(btn);
+  });
+}
+
+function renderClassLegend() {}
+
+function selectClass(id) {
+  if (id >= 0 && id < classNames.length) {
+    activeClassId = id;
+    renderPaletteBar();
+    if (popupVisible) {
+      confirmPopupClass(id);
+      return;
+    }
+    if (selectedBoxIndex >= 0) {
+      const item = filteredImages[currentIndex];
+      const st = reviewState[item.name];
+      if (st && st.boxes[selectedBoxIndex]) {
+        if (st.boxes[selectedBoxIndex].class_id !== id) {
+          pushUndo();
+          st.classChanges++;
+          st.boxes[selectedBoxIndex].class_id = id;
+          markEdited(st);
+          drawScene();
+          renderBoxList();
+        }
+      }
+    }
+  }
+}
+
+// --- Class Popup ---
+function showClassPopup(screenX, screenY) {
+  const popup = document.getElementById('class-popup');
+  const grid = document.getElementById('popup-grid');
+  grid.innerHTML = '';
+  classNames.forEach(function(name, i) {
+    const btn = document.createElement('button');
+    btn.className = 'popup-class-btn';
+    btn.innerHTML = `<span class="palette-swatch" style="background:${CLASS_COLORS[i % CLASS_COLORS.length]}; width:12px; height:12px; border-radius:2px; display:inline-block;"></span> <b>${i + 1}</b> ${name}`;
+    btn.onclick = function(e) { e.stopPropagation(); confirmPopupClass(i); };
+    grid.appendChild(btn);
+  });
+
+  const wrapper = document.getElementById('canvas-wrapper');
+  const wrapRect = wrapper.getBoundingClientRect();
+  const relX = screenX - wrapRect.left;
+  const relY = screenY - wrapRect.top;
+
+  popup.style.left = Math.min(relX + 10, wrapRect.width - 280) + 'px';
+  popup.style.top = Math.min(relY + 10, wrapRect.height - 120) + 'px';
+  popup.style.display = 'block';
+  popupVisible = true;
+}
+
+function hideClassPopup() {
+  document.getElementById('class-popup').style.display = 'none';
+  popupVisible = false;
+  popupPendingBoxIndex = -1;
+}
+
+function confirmPopupClass(classId) {
+  if (popupPendingBoxIndex >= 0) {
+    const item = filteredImages[currentIndex];
+    const st = reviewState[item.name];
+    if (st && st.boxes[popupPendingBoxIndex]) {
+      st.boxes[popupPendingBoxIndex].class_id = classId;
+      activeClassId = classId;
+      renderPaletteBar();
+      markEdited(st);
+      drawScene();
+      renderBoxList();
+    }
+  }
+  hideClassPopup();
+}
+
+function cancelPopupBox() {
+  if (popupPendingBoxIndex >= 0) {
+    const item = filteredImages[currentIndex];
+    const st = reviewState[item.name];
+    if (st && st.boxes[popupPendingBoxIndex]) {
+      st.boxes.splice(popupPendingBoxIndex, 1);
+      st.boxesAdded--;
+      selectedBoxIndex = -1;
+      markEdited(st);
+      drawScene();
+      renderBoxList();
+    }
+  }
+  hideClassPopup();
+}
+
+// --- Box List Panel ---
+function renderBoxList() {
+  const panel = document.getElementById('box-list-panel');
+  const countLabel = document.getElementById('box-count-label');
+  panel.innerHTML = '';
+
+  const item = filteredImages[currentIndex];
+  if (!item) { countLabel.textContent = '0 boxes'; return; }
+  const st = reviewState[item.name];
+  if (!st || !st.boxes) { countLabel.textContent = '0 boxes'; return; }
+
+  countLabel.textContent = `${st.boxes.length} boxes`;
+
+  st.boxes.forEach(function(b, i) {
+    const row = document.createElement('div');
+    row.className = `box-list-row ${i === selectedBoxIndex ? 'selected' : ''} ${i === boxListHoveredIndex ? 'highlighted' : ''}`;
+    row.dataset.idx = i;
+
+    const swatch = document.createElement('span');
+    swatch.className = 'box-swatch';
+    swatch.style.background = CLASS_COLORS[b.class_id % CLASS_COLORS.length];
+    row.appendChild(swatch);
+
+    const sel = document.createElement('select');
+    classNames.forEach(function(name, ci) {
+      const opt = document.createElement('option');
+      opt.value = ci;
+      opt.textContent = `${ci + 1}: ${name}`;
+      if (ci === b.class_id) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.onchange = function(e) {
+      e.stopPropagation();
+      const newCid = parseInt(sel.value, 10);
+      if (newCid !== b.class_id) {
+        pushUndo();
+        st.classChanges++;
+        b.class_id = newCid;
+        markEdited(st);
+        drawScene();
+        renderBoxList();
+      }
+    };
+    row.appendChild(sel);
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'btn-del-box';
+    delBtn.textContent = '✕';
+    delBtn.title = 'Delete box';
+    delBtn.onclick = function(e) {
+      e.stopPropagation();
+      pushUndo();
+      st.boxes.splice(i, 1);
+      st.boxesDeleted++;
+      if (selectedBoxIndex === i) selectedBoxIndex = -1;
+      else if (selectedBoxIndex > i) selectedBoxIndex--;
+      markEdited(st);
+      drawScene();
+      renderBoxList();
+    };
+    row.appendChild(delBtn);
+
+    row.onclick = function() {
+      selectedBoxIndex = i;
+      drawScene();
+      renderBoxList();
+    };
+
+    row.onmouseenter = function() {
+      boxListHoveredIndex = i;
+      drawScene();
+    };
+    row.onmouseleave = function() {
+      boxListHoveredIndex = -1;
+      drawScene();
+    };
+
+    panel.appendChild(row);
+  });
+}
+
+// --- Box Editing & Interaction ---
+canvas.addEventListener('mousedown', onMouseDown);
+canvas.addEventListener('mousemove', onMouseMove);
+canvas.addEventListener('mouseup', onMouseUp);
+canvas.addEventListener('wheel', onWheel, { passive: false });
+canvas.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+window.addEventListener('keydown', onKeyDown);
+window.addEventListener('keyup', onKeyUp);
+
+function onMouseDown(e) {
+  if (e.button === 1 || (spaceHeld && e.button === 0)) {
+    e.preventDefault();
+    isPanning = true;
+    panStartX = e.clientX;
+    panStartY = e.clientY;
+    canvas.style.cursor = 'grabbing';
+    return;
+  }
+
+  if (e.button !== 0) return;
+
+  if (popupVisible) {
+    confirmPopupClass(activeClassId);
+  }
+
+  const { x, y } = getCanvasCoords(e);
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+  if (!st) return;
+
+  if (selectedBoxIndex >= 0 && selectedBoxIndex < st.boxes.length) {
+    const handle = getHandleUnderPoint(st.boxes[selectedBoxIndex], x, y);
+    if (handle) {
+      pushUndo();
+      isResizing = true;
+      activeResizeHandle = handle;
+      dragStartX = x;
+      dragStartY = y;
+      return;
+    }
+  }
+
+  const clickedIdx = getBoxUnderPoint(st.boxes, x, y);
+  if (clickedIdx >= 0) {
+    selectedBoxIndex = clickedIdx;
+    isDragging = true;
+    dragStartX = x;
+    dragStartY = y;
+    pushUndo();
+    drawScene();
+    renderBoxList();
+    return;
+  }
+
+  selectedBoxIndex = -1;
+  isDragging = true;
+  dragStartX = x;
+  dragStartY = y;
+  newBoxStart = { x: x, y: y, w: 0, h: 0 };
+  drawScene();
+  renderBoxList();
+}
+
+function onMouseMove(e) {
+  if (isPanning) {
+    const dx = e.clientX - panStartX;
+    const dy = e.clientY - panStartY;
+    panX += dx;
+    panY += dy;
+    panStartX = e.clientX;
+    panStartY = e.clientY;
+    drawScene();
+    return;
+  }
+
+  const { x, y } = getCanvasCoords(e);
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+  if (!st) return;
+
+  if (isResizing && selectedBoxIndex >= 0) {
+    resizeSelectedBox(st.boxes[selectedBoxIndex], activeResizeHandle, x, y);
+    markEdited(st);
+    drawScene();
+    return;
+  }
+
+  if (isDragging) {
+    if (newBoxStart) {
+      newBoxStart.w = x - newBoxStart.x;
+      newBoxStart.h = y - newBoxStart.y;
+      drawScene();
+    } else if (selectedBoxIndex >= 0) {
+      const ddx = (x - dragStartX) / canvas.width;
+      const ddy = (y - dragStartY) / canvas.height;
+      const b = st.boxes[selectedBoxIndex];
+      b.cx = Math.max(b.w/2, Math.min(1 - b.w/2, b.cx + ddx));
+      b.cy = Math.max(b.h/2, Math.min(1 - b.h/2, b.cy + ddy));
+      dragStartX = x;
+      dragStartY = y;
+      markEdited(st);
+      drawScene();
+    }
+    return;
+  }
+
+  if (spaceHeld) {
+    canvas.style.cursor = 'grab';
+    return;
+  }
+
+  if (selectedBoxIndex >= 0 && selectedBoxIndex < st.boxes.length) {
+    const hnd = getHandleUnderPoint(st.boxes[selectedBoxIndex], x, y);
+    if (hnd) {
+      canvas.style.cursor = getHandleCursor(hnd);
+      return;
+    }
+  }
+
+  const hoverIdx = getBoxUnderPoint(st.boxes, x, y);
+  if (hoverIdx !== hoveredBoxIndex) {
+    hoveredBoxIndex = hoverIdx;
+    canvas.style.cursor = hoverIdx >= 0 ? 'pointer' : 'crosshair';
+    drawScene();
+  }
+}
+
+function onMouseUp(e) {
+  if (isPanning) {
+    isPanning = false;
+    canvas.style.cursor = spaceHeld ? 'grab' : 'crosshair';
+    return;
+  }
+
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+
+  if (isDragging && newBoxStart) {
+    const { x, y } = getCanvasCoords(e);
+    const rx = Math.min(newBoxStart.x, x);
+    const ry = Math.min(newBoxStart.y, y);
+    const rw = Math.abs(x - newBoxStart.x);
+    const rh = Math.abs(y - newBoxStart.y);
+
+    if (rw * zoomLevel > 8 && rh * zoomLevel > 8) {
+      pushUndo();
+      const newBox = {
+        class_id: activeClassId,
+        cx: (rx + rw / 2) / canvas.width,
+        cy: (ry + rh / 2) / canvas.height,
+        w: rw / canvas.width,
+        h: rh / canvas.height
+      };
+      st.boxes.push(newBox);
+      st.boxesAdded++;
+      const newIdx = st.boxes.length - 1;
+      selectedBoxIndex = newIdx;
+      markEdited(st);
+
+      popupPendingBoxIndex = newIdx;
+      const canvasRect = canvas.getBoundingClientRect();
+      const screenBoxX = canvasRect.left + (rx * zoomLevel + panX) * (canvasRect.width / canvas.width);
+      const screenBoxY = canvasRect.top + (ry * zoomLevel + panY) * (canvasRect.height / canvas.height);
+      showClassPopup(screenBoxX, screenBoxY);
+    }
+    newBoxStart = null;
+  }
+
+  isDragging = false;
+  isResizing = false;
+  activeResizeHandle = null;
+  drawScene();
+  renderBoxList();
+}
+
+function onWheel(e) {
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+  const oldZoom = zoomLevel;
+  const delta = e.deltaY > 0 ? 0.9 : 1.1;
+  zoomLevel = Math.max(0.5, Math.min(10, zoomLevel * delta));
+
+  panX = mx - (mx - panX) * (zoomLevel / oldZoom);
+  panY = my - (my - panY) * (zoomLevel / oldZoom);
+
+  updateZoomIndicator();
+  drawScene();
+}
+
+function getBoxUnderPoint(boxes, x, y) {
+  for (let i = boxes.length - 1; i >= 0; i--) {
+    const b = boxes[i];
+    const bx = (b.cx - b.w / 2) * canvas.width;
+    const by = (b.cy - b.h / 2) * canvas.height;
+    const bw = b.w * canvas.width;
+    const bh = b.h * canvas.height;
+    if (x >= bx && x <= bx + bw && y >= by && y <= by + bh) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function getHandleUnderPoint(b, x, y) {
+  if (!b) return null;
+  const bx = (b.cx - b.w / 2) * canvas.width;
+  const by = (b.cy - b.h / 2) * canvas.height;
+  const bw = b.w * canvas.width;
+  const bh = b.h * canvas.height;
+  const tol = 10 / zoomLevel;
+
+  const pts = {
+    'nw': [bx, by],
+    'ne': [bx + bw, by],
+    'se': [bx + bw, by + bh],
+    'sw': [bx, by + bh],
+    'n': [bx + bw/2, by],
+    'e': [bx + bw, by + bh/2],
+    's': [bx + bw/2, by + bh],
+    'w': [bx, by + bh/2]
+  };
+
+  for (const h in pts) {
+    const [px, py] = pts[h];
+    if (Math.abs(x - px) <= tol && Math.abs(y - py) <= tol) {
+      return h;
+    }
+  }
+  return null;
+}
+
+function getHandleCursor(handle) {
+  switch(handle) {
+    case 'nw': case 'se': return 'nwse-resize';
+    case 'ne': case 'sw': return 'nesw-resize';
+    case 'n': case 's': return 'ns-resize';
+    case 'e': case 'w': return 'ew-resize';
+    default: return 'crosshair';
+  }
+}
+
+function resizeSelectedBox(b, handle, curX, curY) {
+  let x1 = (b.cx - b.w / 2) * canvas.width;
+  let y1 = (b.cy - b.h / 2) * canvas.height;
+  let x2 = (b.cx + b.w / 2) * canvas.width;
+  let y2 = (b.cy + b.h / 2) * canvas.height;
+
+  curX = Math.max(0, Math.min(canvas.width, curX));
+  curY = Math.max(0, Math.min(canvas.height, curY));
+
+  if (handle.indexOf('w') >= 0) x1 = Math.min(curX, x2 - 5);
+  if (handle.indexOf('e') >= 0) x2 = Math.max(curX, x1 + 5);
+  if (handle.indexOf('n') >= 0) y1 = Math.min(curY, y2 - 5);
+  if (handle.indexOf('s') >= 0) y2 = Math.max(curY, y1 + 5);
+
+  b.w = (x2 - x1) / canvas.width;
+  b.h = (y2 - y1) / canvas.height;
+  b.cx = (x1 + x2) / (2 * canvas.width);
+  b.cy = (y1 + y2) / (2 * canvas.height);
+}
+
+// --- Undo / Redo ---
+function pushUndo() {
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+  if (st) {
+    undoStack.push(JSON.stringify(st.boxes));
+    redoStack = [];
+  }
+}
+
+function undo() {
+  const item = filteredImages[currentIndex];
+  if (!item || !undoStack.length) return;
+  const st = reviewState[item.name];
+  redoStack.push(JSON.stringify(st.boxes));
+  st.boxes = JSON.parse(undoStack.pop());
+  markEdited(st);
+  drawScene();
+  renderBoxList();
+}
+
+function redo() {
+  const item = filteredImages[currentIndex];
+  if (!item || !redoStack.length) return;
+  const st = reviewState[item.name];
+  undoStack.push(JSON.stringify(st.boxes));
+  st.boxes = JSON.parse(redoStack.pop());
+  markEdited(st);
+  drawScene();
+  renderBoxList();
+}
+
+function resetToDraft() {
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const stem = item.name.replace(/\.[^/.]+$/, '').toLowerCase();
+  const draft = draftLabelsMap[stem] ? JSON.parse(JSON.stringify(draftLabelsMap[stem])) : [];
+  pushUndo();
+  const st = reviewState[item.name];
+  st.boxes = draft;
+  st.boxesDeleted = 0;
+  st.boxesAdded = 0;
+  st.classChanges = 0;
+  st.edited = false;
+  selectedBoxIndex = -1;
+  drawScene();
+  renderBoxList();
+}
+
+// --- 2.5 Verdict Handling & Persistence ---
+// Editing a box sets verdict to FIX and confirmed=true
+function markEdited(st) {
+  st.verdict = 'FIX';
+  st.confirmed = true;
+  st.edited = true;
+  st.reviewedAt = new Date().toISOString();
+  saveStateToStorage();
+  updateHeaderInfo(filteredImages[currentIndex]);
+  updateProgressStats();
+}
+
+// Pressing K, F or X confirms the verdict
+function setVerdict(v) {
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+  if (!st) return;
+
+  st.verdict = v;
+  st.confirmed = true;
+  st.reviewedAt = new Date().toISOString();
+
+  if (v === 'EXCLUDE' && !st.reason) {
+    st.reason = 'cap_only';
+  }
+
+  saveStateToStorage();
+  updateHeaderInfo(item);
+  updateProgressStats();
+}
+
+function updateExcludeData() {
+  const item = filteredImages[currentIndex];
+  if (!item) return;
+  const st = reviewState[item.name];
+  if (!st) return;
+  st.reason = document.getElementById('exclude-reason').value;
+  st.note = document.getElementById('exclude-note').value;
+  saveStateToStorage();
+}
+
+// --- 2.8 Progress storage ---
+function saveStateToStorage() {
+  try {
+    const storageKey = 'aura_personal_' + currentPackageFingerprint;
+    const minimalState = {};
+    for (const name in reviewState) {
+      const st = reviewState[name];
+      if (st.confirmed || st.edited || st.note || st.reason) {
+        minimalState[name] = {
+          verdict: st.verdict,
+          confirmed: st.confirmed,
+          reason: st.reason,
+          note: st.note,
+          boxes: st.edited ? st.boxes : undefined,
+          edited: !!st.edited,
+          boxesDeleted: st.boxesDeleted,
+          boxesAdded: st.boxesAdded,
+          classChanges: st.classChanges,
+          reviewedAt: st.reviewedAt
+        };
+      }
+    }
+    const payload = {
+      fingerprint: currentPackageFingerprint,
+      reviewer: embeddedReviewer,
+      state: minimalState
+    };
+    localStorage.setItem(storageKey, JSON.stringify(payload));
+  } catch(e) {
+    console.warn('localStorage autosave failed', e);
+  }
+}
+
+function saveProgressJSON() {
+  const minimalState = {};
+  for (const name in reviewState) {
+    const st = reviewState[name];
+    if (st.confirmed || st.edited || st.note || st.reason) {
+      minimalState[name] = {
+        verdict: st.verdict,
+        confirmed: st.confirmed,
+        reason: st.reason,
+        note: st.note,
+        boxes: st.edited ? st.boxes : undefined,
+        edited: !!st.edited,
+        boxesDeleted: st.boxesDeleted,
+        boxesAdded: st.boxesAdded,
+        classChanges: st.classChanges,
+        reviewedAt: st.reviewedAt
+      };
+    }
+  }
+  const data = {
+    version: 'personal v1',
+    reviewer: embeddedReviewer,
+    fingerprint: currentPackageFingerprint,
+    savedAt: new Date().toISOString(),
+    state: minimalState
+  };
+  const jsonStr = JSON.stringify(data, null, 2);
+  downloadFile(`progress_${embeddedReviewer}.json`, jsonStr, 'application/json;');
+}
+
+function loadProgressJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(event) {
+    try {
+      const data = JSON.parse(event.target.result);
+      if (data && data.fingerprint && data.fingerprint !== currentPackageFingerprint) {
+        alert('Progress file refused: fingerprint mismatch! (File belongs to a different reviewer or package)');
+        return;
+      }
+      if (data && data.state) {
+        for (const name in data.state) {
+          const sv = data.state[name];
+          if (reviewState[name]) {
+            reviewState[name].verdict = sv.verdict;
+            reviewState[name].confirmed = !!sv.confirmed;
+            reviewState[name].reason = sv.reason || '';
+            reviewState[name].note = sv.note || '';
+            reviewState[name].edited = !!sv.edited;
+            if (sv.edited && sv.boxes) {
+              reviewState[name].boxes = JSON.parse(JSON.stringify(sv.boxes));
+            }
+            reviewState[name].boxesDeleted = sv.boxesDeleted || 0;
+            reviewState[name].boxesAdded = sv.boxesAdded || 0;
+            reviewState[name].classChanges = sv.classChanges || 0;
+            reviewState[name].reviewedAt = sv.reviewedAt || '';
+          }
+        }
+        saveStateToStorage();
+        applyFilters();
+        alert('Progress loaded successfully!');
+      }
+    } catch(err) {
+      alert('Failed to parse progress JSON: ' + err);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// --- Keyboard Navigation ---
+function onKeyDown(e) {
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+    if (e.key === 'Escape') document.activeElement.blur();
+    return;
+  }
+
+  if (e.key === ' ' || e.code === 'Space') {
+    e.preventDefault();
+    if (!spaceHeld) {
+      spaceHeld = true;
+      canvas.style.cursor = 'grab';
+    }
+    return;
+  }
+
+  if (e.key === 'Escape') {
+    if (popupVisible) {
+      cancelPopupBox();
+      return;
+    }
+    selectedBoxIndex = -1;
+    drawScene();
+    renderBoxList();
+    return;
+  }
+
+  if (e.key >= '1' && e.key <= '7') {
+    e.preventDefault();
+    if (popupVisible) {
+      confirmPopupClass(parseInt(e.key, 10) - 1);
+    } else {
+      selectClass(parseInt(e.key, 10) - 1);
+    }
+    return;
+  }
+
+  if (e.key === '0') {
+    e.preventDefault();
+    zoomLevel = 1;
+    panX = 0;
+    panY = 0;
+    updateZoomIndicator();
+    drawScene();
+    return;
+  }
+
+  if (e.key === 'Delete' || e.key === 'Backspace') {
+    if (selectedBoxIndex >= 0) {
+      e.preventDefault();
+      const item = filteredImages[currentIndex];
+      const st = reviewState[item.name];
+      pushUndo();
+      st.boxes.splice(selectedBoxIndex, 1);
+      st.boxesDeleted++;
+      selectedBoxIndex = -1;
+      markEdited(st);
+      drawScene();
+      renderBoxList();
+    }
+    return;
+  }
+
+  if (e.ctrlKey && (e.key === 'z' || e.key === 'Z')) {
+    e.preventDefault();
+    undo();
+    return;
+  }
+  if (e.ctrlKey && (e.key === 'y' || e.key === 'Y')) {
+    e.preventDefault();
+    redo();
+    return;
+  }
+
+  if (e.key === 'ArrowRight') { e.preventDefault(); nextImage(); return; }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prevImage(); return; }
+  if (e.key === 'k' || e.key === 'K') { e.preventDefault(); setVerdict('OK'); return; }
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); setVerdict('FIX'); return; }
+  if (e.key === 'x' || e.key === 'X') { e.preventDefault(); setVerdict('EXCLUDE'); return; }
+  // 2.6 N jumps to next item with confirmed=false
+  if (e.key === 'n' || e.key === 'N') { e.preventDefault(); nextUnreviewed(); return; }
+  if (e.key === 'g' || e.key === 'G') {
+    e.preventDefault();
+    document.getElementById('goto-filename').focus();
+    return;
+  }
+}
+
+function onKeyUp(e) {
+  if (e.key === ' ' || e.code === 'Space') {
+    spaceHeld = false;
+    if (!isPanning) {
+      canvas.style.cursor = 'crosshair';
+    }
+  }
+}
+
+function nextImage() {
+  if (currentIndex < filteredImages.length - 1) {
+    hideClassPopup();
+    currentIndex++;
+    loadImage(filteredImages[currentIndex]);
+  }
+}
+
+function prevImage() {
+  if (currentIndex > 0) {
+    hideClassPopup();
+    currentIndex--;
+    loadImage(filteredImages[currentIndex]);
+  }
+}
+
+// 2.6 jumps to next item with confirmed=false
+function nextUnreviewed() {
+  for (let i = currentIndex + 1; i < filteredImages.length; i++) {
+    const item = filteredImages[i];
+    const st = reviewState[item.name];
+    if (!st || !st.confirmed) {
+      hideClassPopup();
+      currentIndex = i;
+      loadImage(item);
+      return;
+    }
+  }
+  for (let j = 0; j <= currentIndex; j++) {
+    const item2 = filteredImages[j];
+    const st2 = reviewState[item2.name];
+    if (!st2 || !st2.confirmed) {
+      hideClassPopup();
+      currentIndex = j;
+      loadImage(item2);
+      return;
+    }
+  }
+  alert('All images in current view have confirmed verdicts!');
+}
+
+function gotoFilename() {
+  const query = document.getElementById('goto-filename').value.trim().toLowerCase();
+  if (!query) return;
+  let idx = -1;
+  for (let i = 0; i < filteredImages.length; i++) {
+    if (filteredImages[i].name.toLowerCase().indexOf(query) >= 0) { idx = i; break; }
+  }
+  if (idx >= 0) {
+    hideClassPopup();
+    currentIndex = idx;
+    loadImage(filteredImages[currentIndex]);
+  } else {
+    alert(`File matching "${query}" not found in current view.`);
+  }
+}
+
+// --- 2.7 Export System ---
+function exportData() {
+  const reviewer = embeddedReviewer;
+  const allowPartial = document.getElementById('chk-partial-export').checked;
+
+  const unconfirmed = [];
+  for (let i = 0; i < filteredImages.length; i++) {
+    const item = filteredImages[i];
+    const st = reviewState[item.name];
+    if (!st || !st.confirmed) {
+      unconfirmed.push(item.name);
+    }
+  }
+
+  if (unconfirmed.length > 0 && !allowPartial) {
+    alert(`Export Refused: ${unconfirmed.length} images are still unconfirmed in your current view (e.g. ${unconfirmed[0]}).\nComplete all reviews or check "Partial" to export anyway.`);
+    return;
+  }
+
+  // Build verdicts_<reviewer>.csv
+  // name,split,verdict,reason,note,reviewer,boxes_before,boxes_after,boxes_deleted,boxes_added,class_changes,reviewed_at
+  const verdictRows = [
+    ['name', 'split', 'verdict', 'reason', 'note', 'reviewer', 'boxes_before', 'boxes_after', 'boxes_deleted', 'boxes_added', 'class_changes', 'reviewed_at']
+  ];
+  // Build boxes_<reviewer>.csv
+  // name,class_id,cx,cy,w,h
+  const boxRows = [
+    ['name', 'class_id', 'cx', 'cy', 'w', 'h']
+  ];
+
+  for (let ri = 0; ri < filteredImages.length; ri++) {
+    const ritem = filteredImages[ri];
+    const rst = reviewState[ritem.name];
+    if (!rst || !rst.confirmed) continue; // Partial export omits unconfirmed items!
+
+    const v = rst.verdict;
+    const boxesAfter = (v === 'EXCLUDE') ? 0 : rst.boxes.length;
+    const noteEscaped = `"${(rst.note || '').replace(/"/g, '""')}"`;
+    const reason = rst.reason || '';
+    const reviewedAt = rst.reviewedAt || new Date().toISOString();
+
+    verdictRows.push([
+      ritem.name,
+      ritem.split,
+      v,
+      reason,
+      noteEscaped,
+      reviewer,
+      rst.boxesBefore,
+      boxesAfter,
+      rst.boxesDeleted,
+      rst.boxesAdded,
+      rst.classChanges,
+      reviewedAt
+    ]);
+
+    if (v === 'OK' || v === 'FIX') {
+      for (let bi = 0; bi < rst.boxes.length; bi++) {
+        const b = rst.boxes[bi];
+        boxRows.push([
+          ritem.name,
+          b.class_id,
+          b.cx.toFixed(6),
+          b.cy.toFixed(6),
+          b.w.toFixed(6),
+          b.h.toFixed(6)
+        ]);
+      }
+    }
+  }
+
+  const verdictsCSV = verdictRows.map(function(r) { return r.join(','); }).join('\n');
+  const boxesCSV = boxRows.map(function(r) { return r.join(','); }).join('\n');
+
+  downloadFile(`verdicts_${reviewer}.csv`, verdictsCSV, 'text/csv;charset=utf-8;');
+  setTimeout(function() {
+    downloadFile(`boxes_${reviewer}.csv`, boxesCSV, 'text/csv;charset=utf-8;');
+  }, 250);
+}
+
+function downloadFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+// --- 2.9 Diagnostics & 2.10 Utilities ---
+function copyDiagnostics() {
+  const E = window.EMBEDDED;
+  let confirmedCount = 0;
+  for (let i = 0; i < allImages.length; i++) {
+    const st = reviewState[allImages[i].name];
+    if (st && st.confirmed) confirmedCount++;
+  }
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    keys.push([k, localStorage.getItem(k).length]);
+  }
+  const diag = {
+    version: 'personal v1',
+    reviewer: E.reviewer,
+    k: E.k,
+    n: E.n,
+    fingerprint: E.fingerprint,
+    itemCount: allImages.length,
+    confirmedCount: confirmedCount,
+    decodedImages: imgUrlCache.size,
+    localStorageKeys: keys,
+    userAgent: navigator.userAgent
+  };
+  const diagStr = JSON.stringify(diag, null, 2);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(diagStr).catch(function() {});
+  }
+  downloadFile('diagnostics.json', diagStr, 'application/json');
+}
+
+function clearSavedProgress() {
+  if (confirm('Clear saved progress on this computer?')) {
+    localStorage.removeItem('aura_personal_' + currentPackageFingerprint);
+    alert('Progress cleared.');
+    location.reload();
+  }
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// --- Boot ---
+loadEmbedded();
+</script>
+</body>
+</html>

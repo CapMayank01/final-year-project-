@@ -1,0 +1,39 @@
+{
+  "cross_check_a": {
+    "type_a": {
+      "total": 66,
+      "fp_25": 0,
+      "fp_50": 0
+    },
+    "type_b": {
+      "total": 89,
+      "fp_25": 0,
+      "fp_50": 0
+    },
+    "grand_total": {
+      "total": 155,
+      "fp_25": 0,
+      "fp_50": 0
+    }
+  },
+  "cross_check_b": {
+    "images_detected": 183,
+    "classes": {
+      "air_filter": 106,
+      "carburetor": 149,
+      "spark_plug": 6,
+      "drive_chain": 6,
+      "battery": 2
+    }
+  },
+  "cross_check_c": {
+    "recall_25": 182,
+    "recall_50": 174,
+    "total": 183
+  },
+  "pipeline_cost": {
+    "total_a_carb_air": 208,
+    "removed_carb_air": 0,
+    "removed_matching_gt": 0
+  }
+}

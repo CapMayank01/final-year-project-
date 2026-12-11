@@ -1,0 +1,65 @@
+=== DEPENDENCY AUDIT ===
+[USED] implementation("androidx.core:core-ktx:1.13.1")
+   Matched: android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/main/MainScreenViewModel.kt -> androidx.core.
+   Matched: android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/theme/Theme.kt -> androidx.core.
+   Matched: android_app/app/src/main/java/com/auramachina/data/speech/AndroidAudioProcessor.kt -> androidx.core.
+[UNUSED] implementation("androidx.activity:activity-ktx:1.9.2")
+[UNUSED] implementation("androidx.appcompat:appcompat:1.7.0")
+[UNUSED] implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+[UNUSED] implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.4")
+[USED] implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
+   Matched: android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/main/MainScreenViewModel.kt -> androidx.lifecycle.
+   Matched: android_app/app/src/main/java/com/auramachina/presentation/AuraViewModel.kt -> androidx.lifecycle.
+   Matched: android_app/app/src/main/java/com/auramachina/presentation/MainActivity.kt -> androidx.lifecycle.
+[UNUSED] implementation("com.google.android.material:material:1.12.0")
+[UNUSED] implementation("androidx.camera:camera-core:1.4.2")
+[UNUSED] implementation("androidx.camera:camera-camera2:1.4.2")
+[USED] implementation("androidx.camera:camera-lifecycle:1.4.2")
+   Matched: android_app/app/src/main/java/com/auramachina/presentation/camera/AuraCameraManager.kt -> androidx.camera.lifecycle
+[USED] implementation("androidx.camera:camera-view:1.4.2")
+   Matched: android_app/app/src/main/java/com/auramachina/presentation/MainActivity.kt -> androidx.camera.view
+   Matched: android_app/app/src/main/java/com/auramachina/presentation/camera/AuraCameraManager.kt -> androidx.camera.view
+[USED] implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+   Matched: android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/recorder/Recorder.kt -> kotlinx.coroutines
+   Matched: android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/main/MainScreenViewModel.kt -> kotlinx.coroutines
+   Matched: android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/lib/src/main/java/com/whispercpp/whisper/LibWhisper.kt -> kotlinx.coroutines
+[UNUSED] implementation("com.google.code.gson:gson:2.11.0")
+[USED] implementation("com.google.dagger:hilt-android:2.51.1")
+   Matched: android_app/app/src/main/java/com/auramachina/AuraMachinaApplication.kt -> dagger.hilt
+   Matched: android_app/app/src/main/java/com/auramachina/AuraMachinaApplication.kt -> @HiltAndroidApp
+   Matched: android_app/app/src/main/java/com/auramachina/data/di/AuraModule.kt -> dagger.hilt
+[UNUSED] implementation("com.google.ai.edge.litert:litert:1.4.0")
+[UNUSED] implementation("com.google.ai.edge.litert:litert-api:1.4.0")
+[UNUSED] implementation("com.google.ai.edge.litert:litert-gpu:1.4.0")
+[UNUSED] implementation("com.google.ai.edge.litert:litert-support:1.4.0")
+[USED] implementation("com.google.mediapipe:tasks-genai:0.10.14")
+   Matched: android_app/app/src/main/java/com/auramachina/data/llm/MediaPipeLlmEngine.kt -> com.google.mediapipe.tasks.genai
+[UNUSED] implementation("com.github.equationl:paddleocr4android:v1.1.0")
+
+=== ASSETS AUDIT ===
+Asset: model_manifest.json - Refs (0): 
+Asset: knowledge_base/.gitkeep - Refs (0): 
+Asset: knowledge_base/knowledge_base.bin - Refs (2): android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt, assets/model_manifest.json
+Asset: labels/coco_labels.txt - Refs (1): android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt
+Asset: labels/k10b_labels.txt - Refs (0): 
+Asset: models/.gitkeep - Refs (0): 
+Asset: models/gemma_3_1b_int4.task - Refs (1): android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt
+Asset: models/minilm_l6_v2_int8.tflite - Refs (2): android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt, assets/model_manifest.json
+Asset: models/vocab.txt - Refs (1): android_app/app/src/main/java/com/auramachina/data/text/BertTokenizer.kt
+Asset: models/whisper_tiny_int8.tflite - Refs (2): android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt, assets/model_manifest.json
+Asset: models/yolov10n_int8.tflite - Refs (2): android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt, assets/model_manifest.json
+
+=== PLACEHOLDERS / TODOS ===
+
+=== RESOURCES AUDIT ===
+[USED] android_app/app/src/main/res/drawable/ic_launcher.xml (1 refs)
+   Refs: android_app/app/src/main/AndroidManifest.xml
+[USED] android_app/app/src/main/res/values/colors.xml (1 refs)
+   Refs: android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/theme/Theme.kt
+[UNUSED] android_app/app/src/main/res/values/strings.xml (0 refs)
+[USED] android_app/app/src/main/res/values/styles.xml (1 refs)
+   Refs: android_app/app/.cxx/Debug/3j291k70/arm64-v8a/_deps/whisper-src/examples/whisper.android/app/src/main/java/com/whispercppdemo/ui/theme/Type.kt
+[USED] android_app/app/src/main/res/xml/backup_rules.xml (1 refs)
+   Refs: android_app/app/src/main/AndroidManifest.xml
+[USED] android_app/app/src/main/res/xml/data_extraction_rules.xml (1 refs)
+   Refs: android_app/app/src/main/AndroidManifest.xml

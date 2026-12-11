@@ -1,0 +1,15 @@
+image,draft_box_idx,draft_class,draft_box,pred_class,pred_conf,iou,flag
+air_filter_p1_A_056.jpg,2,air_filter,"0.7149,0.2760,0.5433,0.3980",carburetor,0.7576,0.9861,wrong_class_overlap
+air_filter_p1_B_045.jpg,1,spark_plug,"0.4750,0.4880,0.6180,0.9160",air_filter,0.9199,0.9793,wrong_class_overlap
+battery_p2_A_008.jpg,1,air_filter,"0.4983,0.4969,0.9966,0.7188",battery,0.6507,0.9669,wrong_class_overlap
+carburetor_p1_A_019.jpg,1,spark_plug,"0.7397,0.6018,0.3618,0.5203",carburetor,0.8153,0.9823,wrong_class_overlap
+carburetor_p1_A_026.jpg,1,spark_plug,"0.4930,0.7000,0.3580,0.3040",carburetor,0.6343,0.9739,wrong_class_overlap
+drive_chain_p2_B_043.jpg,2,exhaust,"0.1631,0.5252,0.1800,0.2503",battery,0.8346,0.9420,wrong_class_overlap
+exhaust_p2_B_032.jpg,2,drive_chain,"0.0723,0.5219,0.1446,0.1562",spark_plug,0.6368,0.9484,wrong_class_overlap
+exhaust_p2_B_041.jpg,2,exhaust,"0.2524,0.6813,0.5048,0.2875",battery,0.6335,0.9702,wrong_class_overlap
+spark_plug_p1_A_036.jpg,1,spark_plug,"0.4995,0.5005,0.9970,0.9970",air_filter,0.7721,0.9657,wrong_class_overlap
+spark_plug_p1_A_052.jpg,2,carburetor,"0.6050,0.7953,0.7727,0.4024",spark_plug,0.6485,0.9321,wrong_class_overlap
+spark_plug_p1_A_061.jpg,3,spark_plug,"0.1580,0.4150,0.2840,0.3780",carburetor,0.6898,0.9799,wrong_class_overlap
+spark_plug_p1_A_061.jpg,6,spark_plug,"0.6470,0.6210,0.1300,0.1340",carburetor,0.6034,0.9811,wrong_class_overlap
+spark_plug_p1_A_073.jpg,1,carburetor,"0.8180,0.4580,0.2840,0.4560",spark_plug,0.6890,0.9637,wrong_class_overlap
+spark_plug_p1_B_060.jpg,3,spark_plug,"0.2683,0.3150,0.3456,0.6299",carburetor,0.7154,0.9860,wrong_class_overlap

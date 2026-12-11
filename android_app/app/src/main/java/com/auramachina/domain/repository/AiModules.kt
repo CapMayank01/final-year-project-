@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface VisionModule {
     suspend fun initialize()
+    fun isInitialized(): Boolean
     suspend fun detect(bitmap: Bitmap, timestampMs: Long): List<Detection>
     fun close()
 }

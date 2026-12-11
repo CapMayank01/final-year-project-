@@ -1,0 +1,107 @@
+[
+  {
+    "scenario": "(a) correct folder",
+    "boxes_loaded": 21,
+    "boxes_expected": 21,
+    "current_boxes": 21,
+    "passed": true,
+    "reason": "OK",
+    "details": {
+      "imagesCount": 12,
+      "draftStemsCount": 12,
+      "totalBoxesBefore": 21,
+      "totalCurrentBoxes": 21,
+      "statusText": "Loaded (12 images)"
+    }
+  },
+  {
+    "scenario": "(b) parent of team_review",
+    "boxes_loaded": 21,
+    "boxes_expected": 21,
+    "current_boxes": 21,
+    "passed": true,
+    "reason": "OK",
+    "details": {
+      "imagesCount": 12,
+      "draftStemsCount": 12,
+      "totalBoxesBefore": 21,
+      "totalCurrentBoxes": 21,
+      "statusText": "Loaded (12 images)"
+    }
+  },
+  {
+    "scenario": "(c) nested team_review/team_review",
+    "boxes_loaded": 21,
+    "boxes_expected": 21,
+    "current_boxes": 21,
+    "passed": true,
+    "reason": "OK",
+    "details": {
+      "imagesCount": 12,
+      "draftStemsCount": 12,
+      "totalBoxesBefore": 21,
+      "totalCurrentBoxes": 21,
+      "statusText": "Loaded (12 images)"
+    }
+  },
+  {
+    "scenario": "(d) CRLF line endings",
+    "boxes_loaded": 21,
+    "boxes_expected": 21,
+    "current_boxes": 21,
+    "passed": true,
+    "reason": "OK",
+    "details": {
+      "imagesCount": 12,
+      "draftStemsCount": 12,
+      "totalBoxesBefore": 21,
+      "totalCurrentBoxes": 21,
+      "statusText": "Loaded (12 images)"
+    }
+  },
+  {
+    "scenario": "(e) upper-case extensions (.JPG, .TXT)",
+    "boxes_loaded": 21,
+    "boxes_expected": 21,
+    "current_boxes": 21,
+    "passed": true,
+    "reason": "OK",
+    "details": {
+      "imagesCount": 12,
+      "draftStemsCount": 12,
+      "totalBoxesBefore": 21,
+      "totalCurrentBoxes": 21,
+      "statusText": "Loaded (12 images)"
+    }
+  },
+  {
+    "scenario": "(f) labels/ folder missing",
+    "boxes_loaded": 0,
+    "boxes_expected": 0,
+    "current_boxes": 0,
+    "passed": true,
+    "reason": "OK",
+    "details": {
+      "imagesCount": 12,
+      "draftStemsCount": 0,
+      "totalBoxesBefore": 0,
+      "totalCurrentBoxes": 0,
+      "statusText": "Loaded (12 images)"
+    }
+  },
+  {
+    "scenario": "(g) stale localStorage from different package",
+    "boxes_loaded": 21,
+    "boxes_expected": 21,
+    "current_boxes": 21,
+    "passed": false,
+    "reason": "Stale localStorage directly overwrites reviewState with 0 boxes; ignores draftLabelsMap",
+    "details": {
+      "imagesCount": 12,
+      "draftStemsCount": 12,
+      "totalBoxesBefore": 21,
+      "totalCurrentBoxes": 21,
+      "statusText": "Loaded (12 images)"
+    }
+  }
+]

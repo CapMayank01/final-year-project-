@@ -1,0 +1,15 @@
+path: E:/desktop1/ml/AuraMachina/dataset/prelabel/v1_draft_labels
+train: images
+val: images
+test: images
+
+nc: 8
+names:
+  0: spark_plug
+  1: carburetor
+  2: air_filter
+  3: exhaust
+  4: clutch
+  5: drive_chain
+  6: cdi_unit
+  7: battery

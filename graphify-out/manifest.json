@@ -1,0 +1,356 @@
+{
+  ".vscode/settings.json": {
+    "mtime": 1783868499.0696285,
+    "seen": 1792420522.3310657,
+    "ast_hash": "b0ce788baea29757db0e3ee27dd9c1ff",
+    "semantic_hash": "b0ce788baea29757db0e3ee27dd9c1ff"
+  },
+  "android_app/app/build.gradle.kts": {
+    "mtime": 1784283243.9880314,
+    "seen": 1792420522.3310711,
+    "ast_hash": "f6efb28f7f53d391005bd832dbc2db21",
+    "semantic_hash": "f6efb28f7f53d391005bd832dbc2db21"
+  },
+  "android_app/app/src/main/cpp/whisper-jni.cpp": {
+    "mtime": 1783596093.453102,
+    "seen": 1792420522.331074,
+    "ast_hash": "2a02f0c3aede85cf25c7a93acc4b46d4",
+    "semantic_hash": "2a02f0c3aede85cf25c7a93acc4b46d4"
+  },
+  "android_app/app/src/main/java/com/auramachina/AuraMachinaApplication.kt": {
+    "mtime": 1781958063.3590882,
+    "seen": 1792420522.3310757,
+    "ast_hash": "5d04a0ac0c1776030c9892043f76d06a",
+    "semantic_hash": "5d04a0ac0c1776030c9892043f76d06a"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/config/ModelConfig.kt": {
+    "mtime": 1787465901.3574173,
+    "seen": 1792420522.3310773,
+    "ast_hash": "a88d1547a40ebb2fd2c5f2da28e0557a",
+    "semantic_hash": "a88d1547a40ebb2fd2c5f2da28e0557a"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/di/AuraModule.kt": {
+    "mtime": 1783596636.8132234,
+    "seen": 1792420522.331079,
+    "ast_hash": "362b7df5e20de5bdd5bab0b6b1b389a7",
+    "semantic_hash": "362b7df5e20de5bdd5bab0b6b1b389a7"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/fusion/DefaultMultimodalFusion.kt": {
+    "mtime": 1787465962.4486587,
+    "seen": 1792420522.3310804,
+    "ast_hash": "2576c555f83e5bc0acdc089cc7c64d85",
+    "semantic_hash": "2576c555f83e5bc0acdc089cc7c64d85"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/llm/MediaPipeLlmEngine.kt": {
+    "mtime": 1784283236.1008933,
+    "seen": 1792420522.3310816,
+    "ast_hash": "7c274c74a9ff9d1a44edb58974c9a2cd",
+    "semantic_hash": "7c274c74a9ff9d1a44edb58974c9a2cd"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/ocr/PaddleOcrModule.kt": {
+    "mtime": 1783863627.2040093,
+    "seen": 1792420522.331083,
+    "ast_hash": "2aa30b23f8c34b9e2f492d3a88423a55",
+    "semantic_hash": "2aa30b23f8c34b9e2f492d3a88423a55"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/rag/BinaryKnowledgeBase.kt": {
+    "mtime": 1781958507.3031812,
+    "seen": 1792420522.3310843,
+    "ast_hash": "fbd2b34a851f3bc14a6c19c0cb5bc075",
+    "semantic_hash": "fbd2b34a851f3bc14a6c19c0cb5bc075"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/speech/AndroidAudioProcessor.kt": {
+    "mtime": 1783596078.1553159,
+    "seen": 1792420522.3310857,
+    "ast_hash": "cdcc4fe7d2376062754b65aae0ff48a4",
+    "semantic_hash": "cdcc4fe7d2376062754b65aae0ff48a4"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/speech/WhisperCppSpeechToTextModule.kt": {
+    "mtime": 1783867257.329132,
+    "seen": 1792420522.331087,
+    "ast_hash": "199590f7e5f7ff739a4346eaf1393876",
+    "semantic_hash": "199590f7e5f7ff739a4346eaf1393876"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/text/BertTokenizer.kt": {
+    "mtime": 1783526767.062028,
+    "seen": 1792420522.3310883,
+    "ast_hash": "7ec0810dfe8e261ab3a5cce9a4fc641c",
+    "semantic_hash": "7ec0810dfe8e261ab3a5cce9a4fc641c"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/text/TfliteEmbeddingModule.kt": {
+    "mtime": 1783526482.5674675,
+    "seen": 1792420522.3310897,
+    "ast_hash": "399e22dda7c6e1909d6738800fd2f10c",
+    "semantic_hash": "399e22dda7c6e1909d6738800fd2f10c"
+  },
+  "android_app/app/src/main/java/com/auramachina/data/vision/TfliteVisionModule.kt": {
+    "mtime": 1787465920.251022,
+    "seen": 1792420522.331091,
+    "ast_hash": "039a76bf78ec069a86874bca83704d69",
+    "semantic_hash": "039a76bf78ec069a86874bca83704d69"
+  },
+  "android_app/app/src/main/java/com/auramachina/domain/model/AuraResult.kt": {
+    "mtime": 1781958063.8103776,
+    "seen": 1792420522.3310921,
+    "ast_hash": "1d388359603db33084d37046237fc640",
+    "semantic_hash": "1d388359603db33084d37046237fc640"
+  },
+  "android_app/app/src/main/java/com/auramachina/domain/model/Detection.kt": {
+    "mtime": 1787465905.7703195,
+    "seen": 1792420522.3310935,
+    "ast_hash": "4125a155ba9d527c65cd93451e9c9cb5",
+    "semantic_hash": "4125a155ba9d527c65cd93451e9c9cb5"
+  },
+  "android_app/app/src/main/java/com/auramachina/domain/model/FusionResult.kt": {
+    "mtime": 1781958063.74201,
+    "seen": 1792420522.3310947,
+    "ast_hash": "8444b11f76f6fff55b359f46924b9917",
+    "semantic_hash": "8444b11f76f6fff55b359f46924b9917"
+  },
+  "android_app/app/src/main/java/com/auramachina/domain/model/OcrText.kt": {
+    "mtime": 1783596597.3798144,
+    "seen": 1792420522.3310962,
+    "ast_hash": "e35f46f540f31c09b0e7d6ad3ecbd6c4",
+    "semantic_hash": "e35f46f540f31c09b0e7d6ad3ecbd6c4"
+  },
+  "android_app/app/src/main/java/com/auramachina/domain/model/RetrievedChunk.kt": {
+    "mtime": 1781958063.6576388,
+    "seen": 1792420522.3310974,
+    "ast_hash": "1a08620fd666877151502d0dfa248d1a",
+    "semantic_hash": "1a08620fd666877151502d0dfa248d1a"
+  },
+  "android_app/app/src/main/java/com/auramachina/domain/model/VisualContext.kt": {
+    "mtime": 1787465925.8438609,
+    "seen": 1792420522.3310986,
+    "ast_hash": "e345328453b050a75d323b63f0002e49",
+    "semantic_hash": "e345328453b050a75d323b63f0002e49"
+  },
+  "android_app/app/src/main/java/com/auramachina/domain/repository/AiModules.kt": {
+    "mtime": 1784281922.2843382,
+    "seen": 1792420522.3311,
+    "ast_hash": "78d320206bf0d7f6f001c71f4f8b4c19",
+    "semantic_hash": "78d320206bf0d7f6f001c71f4f8b4c19"
+  },
+  "android_app/app/src/main/java/com/auramachina/presentation/AuraUiState.kt": {
+    "mtime": 1787465938.364815,
+    "seen": 1792420522.3311017,
+    "ast_hash": "4eb1b6bdbe104aa3091b437fe513a45e",
+    "semantic_hash": "4eb1b6bdbe104aa3091b437fe513a45e"
+  },
+  "android_app/app/src/main/java/com/auramachina/presentation/AuraViewModel.kt": {
+    "mtime": 1787466025.514873,
+    "seen": 1792420522.331103,
+    "ast_hash": "f4c17eaf5bf806d6845a03a7b527b23d",
+    "semantic_hash": "f4c17eaf5bf806d6845a03a7b527b23d"
+  },
+  "android_app/app/src/main/java/com/auramachina/presentation/MainActivity.kt": {
+    "mtime": 1787465952.426943,
+    "seen": 1792420522.331104,
+    "ast_hash": "75f60e3ee07925b07cf40240861c869f",
+    "semantic_hash": "75f60e3ee07925b07cf40240861c869f"
+  },
+  "android_app/app/src/main/java/com/auramachina/presentation/camera/AuraCameraManager.kt": {
+    "mtime": 1787465932.5166278,
+    "seen": 1792420522.3311052,
+    "ast_hash": "217f4c8f854ee400e7dbbea38eeadff1",
+    "semantic_hash": "217f4c8f854ee400e7dbbea38eeadff1"
+  },
+  "android_app/app/src/main/java/com/auramachina/presentation/overlay/OverlayView.kt": {
+    "mtime": 1787465948.0235355,
+    "seen": 1792420522.331107,
+    "ast_hash": "0c3354c51973fc1a216162cf54c47cf8",
+    "semantic_hash": "0c3354c51973fc1a216162cf54c47cf8"
+  },
+  "android_app/app/src/test/java/com/auramachina/data/fusion/DefaultMultimodalFusionTest.kt": {
+    "mtime": 1787465968.5288193,
+    "seen": 1792420522.331108,
+    "ast_hash": "dec10ed3f34a5091c4e8dcfea09ef524",
+    "semantic_hash": "dec10ed3f34a5091c4e8dcfea09ef524"
+  },
+  "audio_model/prepare_whisper_tflite.py": {
+    "mtime": 1783593562.8597243,
+    "seen": 1792420522.3311093,
+    "ast_hash": "0f9330176c9e423b54fcfb74c28f9738",
+    "semantic_hash": "0f9330176c9e423b54fcfb74c28f9738"
+  },
+  "build.gradle.kts": {
+    "mtime": 1781958062.2948241,
+    "seen": 1792420522.3311105,
+    "ast_hash": "2603e125bccf76f3d65fd6c26b181b52",
+    "semantic_hash": "2603e125bccf76f3d65fd6c26b181b52"
+  },
+  "gradlew": {
+    "mtime": 1783865342.0477371,
+    "seen": 1792420522.3311117,
+    "ast_hash": "780b1d3e23a3b82154795f73df943a14",
+    "semantic_hash": "780b1d3e23a3b82154795f73df943a14"
+  },
+  "knowledge_base/maintenance_chunks.json": {
+    "mtime": 1781958066.1267653,
+    "seen": 1792420522.3311129,
+    "ast_hash": "2ce608e3fa3b86bd4e6c4e4eeb129a7f",
+    "semantic_hash": "2ce608e3fa3b86bd4e6c4e4eeb129a7f"
+  },
+  "llm_rag/build_knowledge_base.py": {
+    "mtime": 1787465171.9598212,
+    "seen": 1792420522.3311143,
+    "ast_hash": "736a9d2cdf834581bf68af69360e295f",
+    "semantic_hash": "736a9d2cdf834581bf68af69360e295f"
+  },
+  "llm_rag/validate_knowledge_base.py": {
+    "mtime": 1781958459.6669214,
+    "seen": 1792420522.3311155,
+    "ast_hash": "e4694562d6b3aca856c2b9315b86d69a",
+    "semantic_hash": "e4694562d6b3aca856c2b9315b86d69a"
+  },
+  "model_prep/aura_model_prep/__init__.py": {
+    "mtime": 1781958459.00298,
+    "seen": 1792420522.3311174,
+    "ast_hash": "e32d1488bd5fdc196ccf4d5c7df8a20b",
+    "semantic_hash": "e32d1488bd5fdc196ccf4d5c7df8a20b"
+  },
+  "model_prep/aura_model_prep/config.py": {
+    "mtime": 1783690715.9582243,
+    "seen": 1792420522.3311186,
+    "ast_hash": "be63a7e79ff6b045e10db2e0a83ac314",
+    "semantic_hash": "be63a7e79ff6b045e10db2e0a83ac314"
+  },
+  "model_prep/aura_model_prep/io.py": {
+    "mtime": 1781958459.1462111,
+    "seen": 1792420522.3311198,
+    "ast_hash": "4f421749e813e300df4500c9e8e5f314",
+    "semantic_hash": "4f421749e813e300df4500c9e8e5f314"
+  },
+  "model_prep/aura_model_prep/manifest.py": {
+    "mtime": 1781958459.227514,
+    "seen": 1792420522.3311212,
+    "ast_hash": "3b5012170d9370e63a0ba32e099c4b75",
+    "semantic_hash": "3b5012170d9370e63a0ba32e099c4b75"
+  },
+  "model_prep/aura_model_prep/tflite_compat.py": {
+    "mtime": 1783593987.6680331,
+    "seen": 1792420522.3311224,
+    "ast_hash": "2140e932a82e74ac33ebf5f9e0d2a129",
+    "semantic_hash": "2140e932a82e74ac33ebf5f9e0d2a129"
+  },
+  "model_prep/scripts/prepare_gemma_task.py": {
+    "mtime": 1783690715.9582243,
+    "seen": 1792420522.3311238,
+    "ast_hash": "ef792738c8ab4df7d9aa44ed478b31f2",
+    "semantic_hash": "ef792738c8ab4df7d9aa44ed478b31f2"
+  },
+  "model_prep/scripts/prepare_minilm_tflite.py": {
+    "mtime": 1783690715.9582243,
+    "seen": 1792420522.331125,
+    "ast_hash": "33020670ab6538b646b8f1252dacf90e",
+    "semantic_hash": "33020670ab6538b646b8f1252dacf90e"
+  },
+  "model_prep/scripts/prepare_yolo_tflite.py": {
+    "mtime": 1781958507.378457,
+    "seen": 1792420522.3311262,
+    "ast_hash": "068d71764c8d324c45191f14ddfeccc7",
+    "semantic_hash": "068d71764c8d324c45191f14ddfeccc7"
+  },
+  "model_prep/scripts/train_yolo.py": {
+    "mtime": 1783526771.9753199,
+    "seen": 1792420522.331128,
+    "ast_hash": "0df33c483778e484f6832baa18ba8b60",
+    "semantic_hash": "0df33c483778e484f6832baa18ba8b60"
+  },
+  "model_prep/scripts/validate_android_assets.py": {
+    "mtime": 1781958507.6049776,
+    "seen": 1792420522.3311298,
+    "ast_hash": "6a4b37195860dd1cb6ee788d147f3b3e",
+    "semantic_hash": "6a4b37195860dd1cb6ee788d147f3b3e"
+  },
+  "pyrightconfig.json": {
+    "mtime": 1783593508.4905336,
+    "seen": 1792420522.331131,
+    "ast_hash": "23944ea5e95616db46940be66f742f59",
+    "semantic_hash": "23944ea5e95616db46940be66f742f59"
+  },
+  "settings.gradle.kts": {
+    "mtime": 1783596582.953843,
+    "seen": 1792420522.3311324,
+    "ast_hash": "26c010d72e17a45291e2a2e34d5d2346",
+    "semantic_hash": "26c010d72e17a45291e2a2e34d5d2346"
+  },
+  "README.md": {
+    "mtime": 1781958551.3895068,
+    "seen": 1792420522.3311334,
+    "ast_hash": "58d95d0b050be0ea161d8c2e3b3b08f1",
+    "semantic_hash": "58d95d0b050be0ea161d8c2e3b3b08f1"
+  },
+  "android_app/app/src/main/assets/labels/k10b_labels.txt": {
+    "mtime": 1787465897.1021757,
+    "seen": 1792420522.3311348,
+    "ast_hash": "06fa285dc063f393e436baa7f27241b6",
+    "semantic_hash": "06fa285dc063f393e436baa7f27241b6"
+  },
+  "android_app/app/src/main/assets/models/vocab.txt": {
+    "mtime": 1784284638.0117855,
+    "seen": 1792420522.331136,
+    "ast_hash": "64800d5d8528ce344256daf115d4965e",
+    "semantic_hash": "64800d5d8528ce344256daf115d4965e"
+  },
+  "audio_model/README.md": {
+    "mtime": 1781958551.008606,
+    "seen": 1792420522.3311374,
+    "ast_hash": "f1a883dc171ba38fe30b7987dab90f99",
+    "semantic_hash": "f1a883dc171ba38fe30b7987dab90f99"
+  },
+  "benchmarks/README.md": {
+    "mtime": 1781958066.2412856,
+    "seen": 1792420522.3311388,
+    "ast_hash": "ce59c90a02f9d7baa235bc0038762d07",
+    "semantic_hash": "ce59c90a02f9d7baa235bc0038762d07"
+  },
+  "docs/ARCHITECTURE.md": {
+    "mtime": 1781958551.3070488,
+    "seen": 1792420522.33114,
+    "ast_hash": "3e913fa731640633376c7439b3455e29",
+    "semantic_hash": "3e913fa731640633376c7439b3455e29"
+  },
+  "docs/CONTRIBUTING.md": {
+    "mtime": 1783593620.6639345,
+    "seen": 1792420522.3311415,
+    "ast_hash": "a8c33ead165b0c1ce316463fac78dc5c",
+    "semantic_hash": "a8c33ead165b0c1ce316463fac78dc5c"
+  },
+  "docs/MODEL_PREPARATION.md": {
+    "mtime": 1781958550.8710282,
+    "seen": 1792420522.331143,
+    "ast_hash": "dea500fbea090aebf33641ec076746de",
+    "semantic_hash": "dea500fbea090aebf33641ec076746de"
+  },
+  "docs/ROADMAP.md": {
+    "mtime": 1781958551.1634364,
+    "seen": 1792420522.331144,
+    "ast_hash": "459e11681980081432dd181c63e61d47",
+    "semantic_hash": "459e11681980081432dd181c63e61d47"
+  },
+  "docs/TESTING.md": {
+    "mtime": 1781958551.2329702,
+    "seen": 1792420522.3311453,
+    "ast_hash": "7d675243c57262e667a6a7f62b6244fc",
+    "semantic_hash": "7d675243c57262e667a6a7f62b6244fc"
+  },
+  "llm_rag/README.md": {
+    "mtime": 1781958551.0940697,
+    "seen": 1792420522.3311465,
+    "ast_hash": "52d0a6f491b9ef131e90e2fcd0b839c4",
+    "semantic_hash": "52d0a6f491b9ef131e90e2fcd0b839c4"
+  },
+  "model_prep/README.md": {
+    "mtime": 1781958550.9388356,
+    "seen": 1792420522.3311477,
+    "ast_hash": "2abd2f40d7fcfc5f467a3d55d4df0317",
+    "semantic_hash": "2abd2f40d7fcfc5f467a3d55d4df0317"
+  },
+  "paper/README.md": {
+    "mtime": 1781958066.6430984,
+    "seen": 1792420522.3311493,
+    "ast_hash": "020fd508991db9eec96f08890afb2928",
+    "semantic_hash": "020fd508991db9eec96f08890afb2928"
+  }
+}

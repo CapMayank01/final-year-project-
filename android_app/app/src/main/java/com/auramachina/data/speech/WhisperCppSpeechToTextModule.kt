@@ -11,14 +11,18 @@ class WhisperCppSpeechToTextModule @Inject constructor(
     private val context: Context
 ) : SpeechToTextModule {
     private var contextPtr: Long = 0
-
-    companion object {
-        init {
-            System.loadLibrary("whisper-jni")
-        }
-    }
+    private var libraryLoaded = false
 
     override suspend fun loadModel(modelPath: String): Boolean = withContext(Dispatchers.IO) {
+        if (!libraryLoaded) {
+            try {
+                System.loadLibrary("whisper-jni")
+                libraryLoaded = true
+            } catch (e: UnsatisfiedLinkError) {
+                e.printStackTrace()
+                return@withContext false
+            }
+        }
         if (contextPtr != 0L) return@withContext true
         try {
             val localFile = if (!modelPath.startsWith("/") && (modelPath.endsWith(".bin") || modelPath.contains("models/"))) {

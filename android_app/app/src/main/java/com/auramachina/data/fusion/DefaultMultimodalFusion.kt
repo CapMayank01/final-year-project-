@@ -37,7 +37,7 @@ class DefaultMultimodalFusion @Inject constructor() : MultimodalFusion {
                 UnifiedElement(
                     id = "component_$index",
                     type = ElementType.DETECTED_COMPONENT,
-                    label = det.label.displayName,
+                    label = det.label,
                     centerX = (box.left + box.right) / 2f,
                     centerY = (box.top + box.bottom) / 2f,
                     boundingBox = box

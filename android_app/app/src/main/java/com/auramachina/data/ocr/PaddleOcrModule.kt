@@ -6,11 +6,11 @@ import android.graphics.Point
 import com.auramachina.domain.model.BoundingBox
 import com.auramachina.domain.model.OcrText
 import com.auramachina.domain.repository.OcrModule
-import com.equationl.paddleocr4android.Ocr
-import com.equationl.paddleocr4android.bean.OcrConfig
+import com.equationl.paddleocr4android.OCR
+import com.equationl.paddleocr4android.OcrConfig
 import com.equationl.paddleocr4android.bean.OcrResult
-import com.equationl.paddleocr4android.bean.OcrResultModel
 import com.equationl.paddleocr4android.callback.OcrInitCallback
+import com.equationl.paddleocr4android.Util.paddle.OcrResultModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -20,7 +20,7 @@ import kotlin.coroutines.resume
 class PaddleOcrModule @Inject constructor(
     private val context: Context
 ) : OcrModule {
-    private var ocrEngine: Ocr? = null
+    private var ocrEngine: OCR? = null
 
     override suspend fun loadModel(): Boolean = withContext(Dispatchers.Main) {
         if (ocrEngine != null) return@withContext true
@@ -28,14 +28,14 @@ class PaddleOcrModule @Inject constructor(
             val config = OcrConfig().apply {
                 modelPath = "models"
             }
-            val engine = Ocr(context)
+            val engine = OCR(context)
             engine.initModel(config, object : OcrInitCallback {
                 override fun onSuccess() {
                     ocrEngine = engine
                     continuation.resume(true)
                 }
 
-                override fun onFail(message: String) {
+                override fun onFail(e: Throwable) {
                     continuation.resume(false)
                 }
             })
@@ -44,15 +44,16 @@ class PaddleOcrModule @Inject constructor(
 
     override suspend fun runOcr(bitmap: Bitmap): List<OcrText> = withContext(Dispatchers.Default) {
         val engine = ocrEngine ?: return@withContext emptyList()
-        val result: OcrResult = engine.runModel(bitmap) ?: return@withContext emptyList()
-        val rawResult: List<OcrResultModel> = result.outputRawResult ?: return@withContext emptyList()
+        val runResult = engine.runSync(bitmap)
+        val result: OcrResult = runResult.getOrNull() ?: return@withContext emptyList()
+        val rawResult: List<OcrResultModel> = result.outputRawResult
         
         val outList = mutableListOf<OcrText>()
         val width = bitmap.width.toFloat()
         val height = bitmap.height.toFloat()
 
         for (item in rawResult) {
-            val text = item.text ?: continue
+            val text = item.label ?: continue
             val confidence = item.confidence
             val pts: List<Point>? = item.points
             
