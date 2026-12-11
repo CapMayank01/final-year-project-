@@ -19,7 +19,6 @@ enum class MachineComponent(val displayName: String) {
     Cylinder("Cylinder"),
     CrankcaseCover("Crankcase Cover"),
     ClutchCover("Clutch Cover"),
-    Gears("Gears"),
     SparkPlug("Spark Plug"),
     Carburetor("Carburetor"),
     AirFilter("Air Filter"),

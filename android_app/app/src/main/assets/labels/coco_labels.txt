@@ -2,7 +2,6 @@ engine
 cylinder
 crankcase_cover
 clutch_cover
-gears
 spark_plug
 carburetor
 air_filter
