@@ -51,5 +51,6 @@ temp/
 _archive/**/*.npy
 _archive/**/*.log
 
+model_archive/
 
 
